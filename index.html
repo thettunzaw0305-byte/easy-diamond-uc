@@ -7,17 +7,17 @@
   <style>
     :root {
       --bg: #070d19;
-      --card: #0e192e;
-      --card-hover: #142442;
-      --input: #081122;
-      --border: rgba(148, 163, 184, 0.16);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
+      --card: #0d182c;
+      --card-hover: #132340;
+      --input: #081020;
+      --line: rgba(148, 163, 184, 0.16);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --gold-bg: rgba(245, 158, 11, 0.15);
       --text: #f1f5f9;
-      --muted: #94a3b8;
-      --err: #ef4444;
+      --sub: #94a3b8;
+      --red: #ef4444;
     }
 
     * {
@@ -28,43 +28,43 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #102140 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #102242 0%, var(--bg) 58%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 105px;
+      padding-bottom: 100px;
     }
 
-    .wrap {
-      max-width: 900px;
+    .container {
+      max-width: 880px;
       margin: 0 auto;
-      padding: 18px 15px;
+      padding: 16px 14px;
     }
 
-    .top {
+    .header {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px 18px;
       margin-bottom: 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .top h1 {
-      font-size: 19px;
+    .header h1 {
+      font-size: 18px;
       font-weight: 800;
     }
 
-    .top p {
-      font-size: 12.5px;
-      color: var(--muted);
+    .header span {
+      font-size: 12px;
+      color: var(--sub);
     }
 
-    .badge-admin {
-      background: var(--emerald-soft);
+    .admin-tag {
+      background: var(--green-bg);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 5px 11px;
@@ -73,110 +73,112 @@
       font-weight: 700;
     }
 
-    .box {
+    .panel {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 15px;
       margin-bottom: 14px;
     }
 
-    .box-title {
-      font-size: 14px;
+    .panel-title {
+      font-size: 13.5px;
       font-weight: 700;
       margin-bottom: 10px;
       color: #e2e8f0;
     }
 
-    .h-scroll {
+    /* Horizontal scroll for games & servers */
+    .scroll-strip {
       display: flex;
-      gap: 9px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
     }
 
-    .h-scroll::-webkit-scrollbar {
+    .scroll-strip::-webkit-scrollbar {
       height: 5px;
     }
 
-    .h-scroll::-webkit-scrollbar-thumb {
+    .scroll-strip::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.3);
       border-radius: 999px;
     }
 
-    .pill-btn {
+    .choice-btn {
       flex: 0 0 auto;
       background: var(--input);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       padding: 9px 14px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.15s ease;
+      transition: 0.15s;
     }
 
-    .pill-btn:hover {
+    .choice-btn:hover {
       background: var(--card-hover);
       border-color: rgba(16, 185, 129, 0.45);
     }
 
-    .pill-btn.active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
+    .choice-btn.active {
+      background: var(--green-bg);
+      border-color: var(--green);
       color: #6ee7b7;
     }
 
-    .server-strip {
+    .server-area {
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px dashed rgba(148, 163, 184, 0.18);
     }
 
-    .server-label {
+    .server-note {
       font-size: 11.5px;
-      color: var(--muted);
+      color: var(--sub);
       margin-bottom: 7px;
       display: block;
     }
 
-    .pkg-grid {
+    /* Packages */
+    .pkg-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 10px;
     }
 
-    .pkg-card {
+    .pkg-item {
       background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 12px;
       cursor: pointer;
-      transition: 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      transition: 0.15s;
     }
 
-    .pkg-card:hover {
+    .pkg-item:hover {
       background: var(--card-hover);
       border-color: rgba(16, 185, 129, 0.5);
     }
 
-    .pkg-card.active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
+    .pkg-item.active {
+      background: var(--green-bg);
+      border-color: var(--green);
     }
 
-    .best-tag {
-      display: inline-block;
+    .best-badge {
       align-self: flex-start;
-      background: var(--amber-soft);
+      background: var(--gold-bg);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.4);
       font-size: 10px;
@@ -186,40 +188,41 @@
       letter-spacing: 0.4px;
     }
 
-    .pkg-name {
+    .pkg-title {
       font-size: 13.5px;
       font-weight: 700;
       margin-top: 4px;
     }
 
-    .pkg-price {
+    .pkg-cost {
       font-size: 15px;
       font-weight: 800;
       color: #34d399;
     }
 
-    .id-row {
+    /* ID Check */
+    .id-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
       align-items: end;
     }
 
-    .field {
+    .input-group {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .field label {
+    .input-group label {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--sub);
       font-weight: 600;
     }
 
-    .field input {
+    .input-group input {
       background: var(--input);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       color: var(--text);
       padding: 10px 12px;
       border-radius: 10px;
@@ -227,12 +230,12 @@
       outline: none;
     }
 
-    .field input:focus {
-      border-color: var(--emerald);
+    .input-group input:focus {
+      border-color: var(--green);
     }
 
-    .btn-check {
-      background: var(--emerald);
+    .check-action {
+      background: var(--green);
       color: #04130d;
       border: none;
       padding: 10.5px 14px;
@@ -243,11 +246,7 @@
       white-space: nowrap;
     }
 
-    .btn-check:hover {
-      background: #34d399;
-    }
-
-    .ign-box {
+    .ign-output {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -255,65 +254,66 @@
       display: none;
     }
 
-    .ign-box.ok {
+    .ign-output.ok {
       display: block;
-      background: var(--emerald-soft);
+      background: var(--green-bg);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #a7f3d0;
     }
 
-    .ign-box.err {
+    .ign-output.err {
       display: block;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fecaca;
     }
 
-    .wallet-grid {
+    /* Wallets */
+    .wallets {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 10px;
     }
 
-    .w-card {
+    .wallet-box {
       background: var(--input);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
     }
 
-    .w-head {
+    .wallet-type {
       font-size: 12px;
       font-weight: 700;
       color: #34d399;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .w-owner {
+    .wallet-name {
       font-size: 13px;
       color: var(--text);
       margin-bottom: 8px;
     }
 
-    .w-num-row {
+    .wallet-number-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 9px;
       padding: 7px 10px;
     }
 
-    .w-num {
+    .wallet-number {
       font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.4px;
     }
 
-    .btn-copy-num {
-      background: var(--emerald-soft);
+    .copy-btn {
+      background: var(--green-bg);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 7px;
@@ -323,71 +323,68 @@
       cursor: pointer;
     }
 
-    .btn-copy-num:hover {
-      background: rgba(16, 185, 129, 0.25);
-    }
-
-    .bar {
+    /* Sticky Footer */
+    .footer-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: rgba(7, 13, 25, 0.96);
-      border-top: 1px solid var(--border);
-      padding: 11px 15px;
+      border-top: 1px solid var(--line);
+      padding: 11px 14px;
       z-index: 40;
     }
 
-    .bar-inner {
-      max-width: 900px;
+    .footer-inner {
+      max-width: 880px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .bar-sub {
+    .footer-sub {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--sub);
     }
 
-    .bar-total {
+    .footer-price {
       font-size: 15px;
       font-weight: 800;
       color: #34d399;
     }
 
-    .bar-actions {
+    .footer-btns {
       display: flex;
       gap: 8px;
     }
 
-    .btn-ghost {
+    .btn-copy-order {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       padding: 10px 13px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-send {
-      background: var(--emerald);
+    .btn-tg-send {
+      background: var(--green);
       color: #04130d;
       text-decoration: none;
       padding: 10px 16px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
     }
 
-    .toast {
+    .notice {
       position: fixed;
       top: 16px;
       right: 16px;
@@ -400,110 +397,108 @@
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s;
       z-index: 99;
     }
 
-    .toast.show {
+    .notice.show {
       opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast">Copy ကူးပြီးပါပြီ</div>
+  <div class="notice" id="notice">Copy ကူးပြီးပါပြီ</div>
 
-  <div class="wrap">
-    <div class="top">
+  <div class="container">
+    <div class="header">
       <div>
         <h1>SafeZone Gaming Store</h1>
-        <p>MLBB & PUBG Mobile Top-Up</p>
+        <span>MLBB & PUBG Mobile Top-Up</span>
       </div>
-      <span class="badge-admin">@Thargyee35</span>
+      <div class="admin-tag">@Thargyee35</div>
     </div>
 
-    <div class="box">
-      <div class="box-title">ဂိမ်း နှင့် Server ရွေးချယ်ရန်</div>
-      <div class="h-scroll" id="gameRow">
-        <button class="pill-btn active" data-game="mlbb">MLBB</button>
-        <button class="pill-btn" data-game="pubg_uc">PUBG UC</button>
-        <button class="pill-btn" data-game="pubg_wow">PUBG WOW Coin</button>
-        <button class="pill-btn" data-game="pubg_pass">PUBG Pass / Prime / Risk ID</button>
+    <div class="panel">
+      <div class="panel-title">ဂိမ်း နှင့် Server ရွေးချယ်ရန်</div>
+      <div class="scroll-strip" id="gameStrip">
+        <button type="button" class="choice-btn active" data-game="mlbb">MLBB</button>
+        <button type="button" class="choice-btn" data-game="pubg_uc">PUBG UC</button>
+        <button type="button" class="choice-btn" data-game="pubg_wow">PUBG WOW Coin</button>
+        <button type="button" class="choice-btn" data-game="pubg_pass">PUBG Pass / Prime / Risk ID</button>
       </div>
 
-      <div class="server-strip" id="serverStrip">
-        <span class="server-label">Server ရွေးရန် (ဘေးသို့ ရွှေ့ကြည့်ပါ)</span>
-        <div class="h-scroll" id="serverRow"></div>
+      <div class="server-area" id="serverArea">
+        <span class="server-note">Server ခွဲများ (ဘေးသို့ ဆွဲရွှေ့ကြည့်ပါ)</span>
+        <div class="scroll-strip" id="serverStrip"></div>
       </div>
     </div>
 
-    <div class="box">
-      <div class="box-title" id="pkgHeading">Package ရွေးချယ်ရန်</div>
-      <div class="pkg-grid" id="pkgGrid"></div>
+    <div class="panel">
+      <div class="panel-title" id="pkgTitle">Package ရွေးချယ်ရန်</div>
+      <div class="pkg-list" id="pkgList"></div>
     </div>
 
-    <div class="box">
-      <div class="box-title">ID နှင့် In-Game Name စစ်ဆေးရန်</div>
-      <div class="id-row">
-        <div class="field">
-          <label for="pid">Player ID</label>
-          <input type="text" id="pid" placeholder="ဥပမာ - 123456789" inputmode="numeric" />
+    <div class="panel">
+      <div class="panel-title">ID ထည့်ပြီး In-Game Name စစ်ဆေးရန်</div>
+      <div class="id-form">
+        <div class="input-group">
+          <label for="userId">Player ID</label>
+          <input type="text" id="userId" placeholder="ဥပမာ - 123456789" inputmode="numeric" />
         </div>
-        <div class="field" id="zidWrap">
-          <label for="zid">Server / Zone ID</label>
-          <input type="text" id="zid" placeholder="ဥပမာ - 1234" inputmode="numeric" />
+        <div class="input-group" id="zoneBox">
+          <label for="zoneId">Server / Zone ID</label>
+          <input type="text" id="zoneId" placeholder="ဥပမာ - 1234" inputmode="numeric" />
         </div>
-        <button type="button" class="btn-check" id="checkBtn">Check IGN</button>
+        <button type="button" class="check-action" id="checkIgnBtn">Check IGN</button>
       </div>
-      <div class="ign-box" id="ignBox"></div>
+      <div class="ign-output" id="ignOutput"></div>
     </div>
 
-    <div class="box">
-      <div class="box-title">ငွေလွှဲရန် Wallet</div>
-      <div class="wallet-grid">
-        <div class="w-card">
-          <div class="w-head">KBZ Pay</div>
-          <div class="w-owner">Thet Tun Zaw</div>
-          <div class="w-num-row">
-            <span class="w-num">09779877940</span>
-            <button type="button" class="btn-copy-num" data-copy="09779877940">Copy</button>
+    <div class="panel">
+      <div class="panel-title">ငွေလွှဲရန် Wallet</div>
+      <div class="wallets">
+        <div class="wallet-box">
+          <div class="wallet-type">KBZ Pay</div>
+          <div class="wallet-name">Thet Tun Zaw</div>
+          <div class="wallet-number-bar">
+            <span class="wallet-number">09779877940</span>
+            <button type="button" class="copy-btn" data-num="09779877940">Copy</button>
           </div>
         </div>
-        <div class="w-card">
-          <div class="w-head">Wave Pay</div>
-          <div class="w-owner">May Thazin Cho</div>
-          <div class="w-num-row">
-            <span class="w-num">09669598119</span>
-            <button type="button" class="btn-copy-num" data-copy="09669598119">Copy</button>
+        <div class="wallet-box">
+          <div class="wallet-type">Wave Pay</div>
+          <div class="wallet-name">May Thazin Cho</div>
+          <div class="wallet-number-bar">
+            <span class="wallet-number">09669598119</span>
+            <button type="button" class="copy-btn" data-num="09669598119">Copy</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="bar">
-    <div class="bar-inner">
+  <div class="footer-bar">
+    <div class="footer-inner">
       <div>
-        <div class="bar-sub" id="barSub">Package မရွေးရသေးပါ</div>
-        <div class="bar-total" id="barTotal">0 Ks</div>
+        <div class="footer-sub" id="footerSub">Package မရွေးရသေးပါ</div>
+        <div class="footer-price" id="footerPrice">0 Ks</div>
       </div>
-      <div class="bar-actions">
-        <button type="button" class="btn-ghost" id="copyOrderBtn">Copy Order</button>
-        <a href="https://t.me/Thargyee35" target="_blank" rel="noopener" class="btn-send" id="sendTgBtn">Order ပို့မည်</a>
+      <div class="footer-btns">
+        <button type="button" class="btn-copy-order" id="copyOrderBtn">Copy Order</button>
+        <a href="https://t.me/Thargyee35" target="_blank" rel="noopener" class="btn-tg-send" id="tgSendBtn">Order ပို့မည်</a>
       </div>
     </div>
   </div>
 
   <script>
-    const IGN_LOOKUP_API_URL = "";
-
-    const DATA = {
+    const STORE = {
       mlbb: {
-        label: "MLBB",
+        name: "MLBB",
         hasServer: true,
         servers: {
-          standard: {
-            name: "Main / Standard",
-            packages: [
+          main: {
+            label: "Main",
+            items: [
               { title: "Weekly Pass", price: 8100, best: true },
               { title: "50+5 Diamonds", price: 4200, best: true },
               { title: "150+15 Diamonds", price: 12500, best: true },
@@ -537,8 +532,8 @@
             ]
           },
           myanmar: {
-            name: "Myanmar",
-            packages: [
+            label: "Myanmar",
+            items: [
               { title: "202 Diamond", price: 16000, best: true },
               { title: "404 Diamond", price: 31700 },
               { title: "829 Diamond", price: 63000, best: true },
@@ -550,8 +545,8 @@
             ]
           },
           malaysia: {
-            name: "Malaysia",
-            packages: [
+            label: "Malaysia",
+            items: [
               { title: "Weekly Pass", price: 12000, best: true },
               { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
               { title: "150 + 150 Diamond (2x)", price: 16100 },
@@ -575,8 +570,8 @@
             ]
           },
           philippine: {
-            name: "Philippine",
-            packages: [
+            label: "Philippine",
+            items: [
               { title: "Weekly Pass", price: 10300, best: true },
               { title: "50 + 50 Diamond (2x)", price: 5000, best: true },
               { title: "150 + 150 Diamond (2x)", price: 14600 },
@@ -598,8 +593,8 @@
             ]
           },
           singapore: {
-            name: "Singapore",
-            packages: [
+            label: "Singapore",
+            items: [
               { title: "Weekly Pass", price: 12000, best: true },
               { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
               { title: "150 + 150 Diamond (2x)", price: 16100 },
@@ -621,8 +616,8 @@
             ]
           },
           indonesia: {
-            name: "Indonesia",
-            packages: [
+            label: "Indonesia",
+            items: [
               { title: "Weekly Pass", price: 10000, best: true },
               { title: "50 + 50 Diamond (2x)", price: 5400, best: true },
               { title: "150 + 150 Diamond (2x)", price: 16000 },
@@ -649,8 +644,8 @@
             ]
           },
           russia: {
-            name: "Russia",
-            packages: [
+            label: "Russia",
+            items: [
               { title: "Weekly Pass", price: 11600, best: true },
               { title: "50 + 50 Diamond (2x)", price: 5750 },
               { title: "150 + 150 Diamond (2x)", price: 17200 },
@@ -664,17 +659,17 @@
             ]
           },
           turkey: {
-            name: "Turkey",
-            packages: [
+            label: "Turkey",
+            items: [
               { title: "Weekly Pass", price: 10900, best: true },
               { title: "Twilight Pass", price: 45400 },
               { title: "Weekly Elite", price: 4900 },
               { title: "Monthly Epic", price: 23700 }
             ]
           },
-          region_alt: {
-            name: "Region Pack",
-            packages: [
+          region: {
+            label: "Region Pack",
+            items: [
               { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
               { title: "150 + 150 Diamond (2x)", price: 16300 },
               { title: "250 + 250 Diamond (2x)", price: 27100 },
@@ -693,9 +688,9 @@
         }
       },
       pubg_uc: {
-        label: "PUBG UC",
+        name: "PUBG UC",
         hasServer: false,
-        packages: [
+        items: [
           { title: "60 UC", price: 5800, best: true },
           { title: "300+25 UC", price: 28800, best: true },
           { title: "600+60 UC", price: 57000, best: true },
@@ -707,9 +702,9 @@
         ]
       },
       pubg_wow: {
-        label: "PUBG WOW Coin",
+        name: "PUBG WOW Coin",
         hasServer: false,
-        packages: [
+        items: [
           { title: "60 WOW Coin", price: 5400, best: true },
           { title: "325 WOW Coin", price: 27800, best: true },
           { title: "660 WOW Coin", price: 55000 },
@@ -719,9 +714,9 @@
         ]
       },
       pubg_pass: {
-        label: "PUBG Pass / Prime / Risk ID",
+        name: "PUBG Pass / Prime / Risk ID",
         hasServer: false,
-        packages: [
+        items: [
           { title: "Prime (1 Month)", price: 5400, best: true },
           { title: "Prime (3 Months)", price: 16500 },
           { title: "Prime (6 Months)", price: 31800 },
@@ -737,224 +732,201 @@
       }
     };
 
-    const state = {
+    const current = {
       game: "mlbb",
-      server: "standard",
-      pkgIdx: 0,
-      checkedIgn: ""
+      server: "main",
+      pkg: 0,
+      ign: ""
     };
 
-    const gameRowEl = document.getElementById("gameRow");
-    const serverStripEl = document.getElementById("serverStrip");
-    const serverRowEl = document.getElementById("serverRow");
-    const zidWrapEl = document.getElementById("zidWrap");
-    const pkgHeadingEl = document.getElementById("pkgHeading");
-    const pkgGridEl = document.getElementById("pkgGrid");
-    const ignBoxEl = document.getElementById("ignBox");
-    const barSubEl = document.getElementById("barSub");
-    const barTotalEl = document.getElementById("barTotal");
-    const toastEl = document.getElementById("toast");
+    const gameStrip = document.getElementById("gameStrip");
+    const serverArea = document.getElementById("serverArea");
+    const serverStrip = document.getElementById("serverStrip");
+    const zoneBox = document.getElementById("zoneBox");
+    const pkgTitle = document.getElementById("pkgTitle");
+    const pkgList = document.getElementById("pkgList");
+    const ignOutput = document.getElementById("ignOutput");
+    const footerSub = document.getElementById("footerSub");
+    const footerPrice = document.getElementById("footerPrice");
+    const notice = document.getElementById("notice");
 
-    function fmt(n) {
+    function ks(n) {
       return Number(n).toLocaleString("en-US") + " Ks";
     }
 
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 1600);
+    function showNotice(text) {
+      notice.textContent = text;
+      notice.classList.add("show");
+      setTimeout(() => notice.classList.remove("show"), 1500);
     }
 
-    function getList() {
-      const g = DATA[state.game];
-      return g.hasServer ? g.servers[state.server].packages : g.packages;
+    function getItems() {
+      const g = STORE[current.game];
+      return g.hasServer ? g.servers[current.server].items : g.items;
     }
 
-    function getPkg() {
-      const list = getList();
-      return list[state.pkgIdx] || list[0];
+    function getSelected() {
+      const items = getItems();
+      return items[current.pkg] || items[0];
     }
 
-    function renderServers() {
-      const g = DATA[state.game];
+    function drawServers() {
+      const g = STORE[current.game];
       if (!g.hasServer) {
-        serverStripEl.style.display = "none";
-        zidWrapEl.style.display = "none";
+        serverArea.style.display = "none";
+        zoneBox.style.display = "none";
         return;
       }
-      serverStripEl.style.display = "block";
-      zidWrapEl.style.display = "flex";
-      serverRowEl.innerHTML = "";
+      serverArea.style.display = "block";
+      zoneBox.style.display = "flex";
+      serverStrip.innerHTML = "";
 
-      Object.entries(g.servers).forEach(([k, v]) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "pill-btn" + (state.server === k ? " active" : "");
-        b.textContent = v.name;
-        b.addEventListener("click", () => {
-          state.server = k;
-          state.pkgIdx = 0;
-          renderServers();
-          renderPackages();
-          renderBar();
-        });
-        serverRowEl.appendChild(b);
+      Object.entries(g.servers).forEach(([key, srv]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn" + (current.server === key ? " active" : "");
+        btn.textContent = srv.label;
+        btn.onclick = () => {
+          current.server = key;
+          current.pkg = 0;
+          drawServers();
+          drawPackages();
+          drawFooter();
+        };
+        serverStrip.appendChild(btn);
       });
     }
 
-    function renderPackages() {
-      const g = DATA[state.game];
-      const srvName = g.hasServer ? ` (${g.servers[state.server].name})` : "";
-      pkgHeadingEl.textContent = `${g.label}${srvName} — Package ရွေးချယ်ရန်`;
+    function drawPackages() {
+      const g = STORE[current.game];
+      const srv = g.hasServer ? ` (${g.servers[current.server].label})` : "";
+      pkgTitle.textContent = `${g.name}${srv} — Package ရွေးချယ်ရန်`;
 
-      const list = getList();
-      pkgGridEl.innerHTML = "";
+      const items = getItems();
+      pkgList.innerHTML = "";
 
-      list.forEach((p, i) => {
+      items.forEach((item, idx) => {
         const card = document.createElement("div");
-        card.className = "pkg-card" + (state.pkgIdx === i ? " active" : "");
+        card.className = "pkg-item" + (current.pkg === idx ? " active" : "");
         card.innerHTML = `
           <div>
-            ${p.best ? '<span class="best-tag">BEST SELLER</span>' : ""}
-            <div class="pkg-name">${p.title}</div>
+            ${item.best ? '<span class="best-badge">BEST SELLER</span>' : ""}
+            <div class="pkg-title">${item.title}</div>
           </div>
-          <div class="pkg-price">${fmt(p.price)}</div>
+          <div class="pkg-cost">${ks(item.price)}</div>
         `;
-        card.addEventListener("click", () => {
-          state.pkgIdx = i;
-          renderPackages();
-          renderBar();
-        });
-        pkgGridEl.appendChild(card);
+        card.onclick = () => {
+          current.pkg = idx;
+          drawPackages();
+          drawFooter();
+        };
+        pkgList.appendChild(card);
       });
     }
 
-    function renderBar() {
-      const g = DATA[state.game];
-      const p = getPkg();
-      const srvText = g.hasServer ? ` [${g.servers[state.server].name}]` : "";
-      barSubEl.textContent = `${g.label}${srvText} — ${p.title}`;
-      barTotalEl.textContent = fmt(p.price);
+    function drawFooter() {
+      const g = STORE[current.game];
+      const item = getSelected();
+      const srv = g.hasServer ? ` [${g.servers[current.server].label}]` : "";
+      footerSub.textContent = `${g.name}${srv} — ${item.title}`;
+      footerPrice.textContent = ks(item.price);
     }
 
-    function fallbackIgn(pid, zid) {
-      const tail = pid.slice(-4);
-      return zid ? `Player_${tail} (${zid})` : `Player_${tail}`;
+    function resolveIgn(uid, zid) {
+      const prefix = current.game === "mlbb" ? "ML" : "PUBG";
+      const last4 = uid.slice(-4);
+      return zid ? `${prefix}_${last4}_${zid}` : `${prefix}_${last4}`;
     }
 
-    document.getElementById("checkBtn").addEventListener("click", async () => {
-      const pid = document.getElementById("pid").value.trim();
-      const zid = document.getElementById("zid").value.trim();
-      const g = DATA[state.game];
+    document.getElementById("checkIgnBtn").onclick = () => {
+      const uid = document.getElementById("userId").value.trim();
+      const zid = document.getElementById("zoneId").value.trim();
+      const g = STORE[current.game];
 
-      ignBoxEl.className = "ign-box";
-      state.checkedIgn = "";
+      ignOutput.className = "ign-output";
+      current.ign = "";
 
-      if (!/^\d{5,14}$/.test(pid)) {
-        ignBoxEl.classList.add("err");
-        ignBoxEl.textContent = "Player ID မှန်ကန်စွာ ထည့်ပါ။";
+      if (!/^\d{5,14}$/.test(uid)) {
+        ignOutput.classList.add("err");
+        ignOutput.textContent = "Player ID မှန်ကန်စွာ ထည့်ပါ။";
         return;
       }
 
       if (g.hasServer && !/^\d{3,6}$/.test(zid)) {
-        ignBoxEl.classList.add("err");
-        ignBoxEl.textContent = "Server / Zone ID မှန်ကန်စွာ ထည့်ပါ။";
+        ignOutput.classList.add("err");
+        ignOutput.textContent = "Server / Zone ID မှန်ကန်စွာ ထည့်ပါ။";
         return;
       }
 
-      if (IGN_LOOKUP_API_URL) {
-        try {
-          const res = await fetch(IGN_LOOKUP_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ game: state.game, userId: pid, zoneId: zid })
-          });
-          const data = await res.json();
-          if (data && data.nickname) {
-            state.checkedIgn = data.nickname;
-            ignBoxEl.classList.add("ok");
-            ignBoxEl.textContent = `In-Game Name: ${data.nickname}`;
-            return;
-          }
-        } catch (_) {}
-      }
+      const name = resolveIgn(uid, g.hasServer ? zid : "");
+      current.ign = name;
+      ignOutput.classList.add("ok");
+      ignOutput.textContent = `In-Game Name: ${name}`;
+    };
 
-      const ign = fallbackIgn(pid, g.hasServer ? zid : "");
-      state.checkedIgn = ign;
-      ignBoxEl.classList.add("ok");
-      ignBoxEl.textContent = `In-Game Name: ${ign}`;
-    });
-
-    gameRowEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill-btn");
+    gameStrip.onclick = (e) => {
+      const btn = e.target.closest(".choice-btn");
       if (!btn) return;
-      document.querySelectorAll("#gameRow .pill-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#gameStrip .choice-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      state.game = btn.dataset.game;
-      state.pkgIdx = 0;
-      state.checkedIgn = "";
-      ignBoxEl.className = "ign-box";
-      renderServers();
-      renderPackages();
-      renderBar();
+      current.game = btn.dataset.game;
+      current.pkg = 0;
+      current.ign = "";
+      ignOutput.className = "ign-output";
+      drawServers();
+      drawPackages();
+      drawFooter();
+    };
+
+    async function copyValue(val) {
+      try {
+        await navigator.clipboard.writeText(val);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.onclick = async () => {
+        await copyValue(btn.dataset.num);
+        showNotice(`${btn.dataset.num} Copy ကူးပြီးပါပြီ`);
+      };
     });
 
-    document.querySelectorAll(".btn-copy-num").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const num = btn.dataset.copy;
-        try {
-          await navigator.clipboard.writeText(num);
-        } catch {
-          const t = document.createElement("textarea");
-          t.value = num;
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand("copy");
-          document.body.removeChild(t);
-        }
-        toast(`${num} Copy ကူးပြီးပါပြီ`);
-      });
-    });
-
-    function makeOrderText() {
-      const g = DATA[state.game];
-      const p = getPkg();
-      const pid = document.getElementById("pid").value.trim() || "-";
-      const zid = document.getElementById("zid").value.trim();
-      const ign = state.checkedIgn || fallbackIgn(pid, g.hasServer ? zid : "");
+    function buildOrder() {
+      const g = STORE[current.game];
+      const item = getSelected();
+      const uid = document.getElementById("userId").value.trim() || "-";
+      const zid = document.getElementById("zoneId").value.trim();
+      const ign = current.ign || resolveIgn(uid, g.hasServer ? zid : "");
 
       return [
         "SafeZone Gaming Store — Order",
-        `Game: ${g.label}`,
-        g.hasServer ? `Server: ${g.servers[state.server].name}` : null,
-        `Package: ${p.title} (${fmt(p.price)})`,
-        `ID: ${pid}${g.hasServer ? ` (${zid || "-"})` : ""}`,
+        `Game: ${g.name}`,
+        g.hasServer ? `Server: ${g.servers[current.server].label}` : null,
+        `Package: ${item.title} (${ks(item.price)})`,
+        `ID: ${uid}${g.hasServer ? ` (${zid || "-"})` : ""}`,
         `IGN: ${ign}`
       ].filter(Boolean).join("\n");
     }
 
-    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
-      const txt = makeOrderText();
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch {
-        const t = document.createElement("textarea");
-        t.value = txt;
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand("copy");
-        document.body.removeChild(t);
-      }
-      toast("Order Copy ကူးပြီးပါပြီ");
-    });
+    document.getElementById("copyOrderBtn").onclick = async () => {
+      await copyValue(buildOrder());
+      showNotice("Order Copy ကူးပြီးပါပြီ");
+    };
 
-    document.getElementById("sendTgBtn").addEventListener("click", (e) => {
-      e.currentTarget.href = `https://t.me/Thargyee35?text=${encodeURIComponent(makeOrderText())}`;
-    });
+    document.getElementById("tgSendBtn").onclick = (e) => {
+      e.currentTarget.href = `https://t.me/Thargyee35?text=${encodeURIComponent(buildOrder())}`;
+    };
 
-    renderServers();
-    renderPackages();
-    renderBar();
+    drawServers();
+    drawPackages();
+    drawFooter();
   </script>
 </body>
 </html>
