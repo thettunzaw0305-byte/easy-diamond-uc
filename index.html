@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Diamond &amp; UC</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #120b0e;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1d1217;
+      border: 1px solid #3c202b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #fb7185;
+    }
+    .admin-pill {
+      background: #2f151e;
+      color: #fda4af;
+      border: 1px solid #63273b;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sub {
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .section-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .game-btn {
+      background: #26161d;
+      border: 1.5px solid #442430;
+      border-radius: 12px;
+      padding: 12px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+    .game-btn.active {
+      border-color: #f43f5e;
+      background: #3b1724;
+    }
+    .game-btn img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .game-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pkg-btn {
+      background: #25151b;
+      border: 1px solid #42222e;
+      border-radius: 10px;
+      padding: 10px;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .pkg-btn.active {
+      border-color: #fb7185;
+      background: #3e1826;
+    }
+    .pkg-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pkg-price {
+      font-size: 13px;
+      color: #fda4af;
+      margin-top: 4px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #492835;
+      background: #130b0e;
+      color: #ffffff;
+      font-size: 
+    
