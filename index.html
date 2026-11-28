@@ -16,8 +16,8 @@
       --green-dark: #15803d;
       --kbz-blue: #2563eb;
       --wave-yellow: #eab308;
-      --red-pill: #dc2626;
       --gold-badge: #facc15;
+      --amber-rule: #f59e0b;
     }
 
     * {
@@ -294,27 +294,14 @@
       border-color: var(--green);
     }
 
-    .ign-display {
+    .ign-note {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-    }
-
-    .ign-display.ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1.5px solid var(--green);
+      font-size: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.45);
       color: #bbf7d0;
-    }
-
-    .ign-display.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.18);
-      border: 1.5px solid #ef4444;
-      color: #fecaca;
     }
 
     .wallet-grid {
@@ -373,6 +360,47 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    /* Guide & Rules */
+    .guide-list,
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-item {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .guide-step {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .rule-item {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3.5px solid var(--amber-rule);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #fde68a;
     }
 
     .bottom {
@@ -498,8 +526,8 @@
 
     <div class="sec">
       <div class="sec-head">
-        <span>ID Auto-Check (Game Name)</span>
-        <span class="hint">ID ရိုက်ထည့်ပြီး Game Name စစ်ပါ</span>
+        <span>အကောင့် ID ဖြည့်သွင်းရန်</span>
+        <span class="hint">Game Name မထည့်နိုင်လည်း Order ပို့နိုင်ပါသည်</span>
       </div>
       <div class="id-grid">
         <div class="field">
@@ -511,11 +539,13 @@
           <input type="text" id="zid" placeholder="ဥပမာ - 1234" inputmode="numeric" />
         </div>
         <div class="field">
-          <label for="ignManual">Game Name (IGN)</label>
-          <input type="text" id="ignManual" placeholder="ဂိမ်းထဲက နာမည်" />
+          <label for="ignManual">Game Name (Optional)</label>
+          <input type="text" id="ignManual" placeholder="မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်" />
         </div>
       </div>
-      <div class="ign-display" id="ignDisplay"></div>
+      <div class="ign-note">
+        ဂိမ်းနာမည် မထည့်နိုင်ပါက ID သာ ဖြည့်ပြီး Order ပို့ပါ — Admin ဘက်မှ ID ဖြင့် စစ်ဆေးပေးပါမည်။
+      </div>
     </div>
 
     <div class="sec">
@@ -542,6 +572,54 @@
         </div>
       </div>
     </div>
+
+    <!-- How to Use -->
+    <div class="sec" id="howToUseSection">
+      <div class="sec-head">
+        <span>ဝယ်ယူနည်း (How to Use)</span>
+        <span class="hint">အဆင့်လိုက် လုပ်ဆောင်ပါ</span>
+      </div>
+      <ul class="guide-list">
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၁</span>
+          <strong>MLBB</strong> သို့မဟုတ် <strong>PUBG</strong> ကို ရွေးပြီး Server / အမျိုးအစား နှင့် ဝယ်ယူလိုသော Package ကို နှိပ်ပါ။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၂</span>
+          <strong>Player ID</strong> (နှင့် MLBB ဖြစ်ပါက <strong>Server / Zone ID</strong>) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။ Game Name မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၃</span>
+          အောက်ခြေမှာ ပြထားသော ဈေးနှုန်းအတိုင်း <strong>KBZ Pay</strong> သို့မဟုတ် <strong>Wave Pay</strong> နံပါတ်ဘေးက <strong>Copy</strong> ကို နှိပ်ပြီး ငွေလွှဲပါ။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၄</span>
+          <strong>Order ပို့မည်</strong> ကို နှိပ်ပြီး Telegram (<strong>@Thargyee35</strong>) ထဲတွင် Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
+        </li>
+      </ul>
+    </div>
+
+    <!-- Store Rules -->
+    <div class="sec" id="storeRulesSection">
+      <div class="sec-head">
+        <span>စည်းကမ်းချက်များ (Store Rules)</span>
+        <span class="hint">Order မတင်မီ ဖတ်ရှုပါ</span>
+      </div>
+      <ul class="rules-list">
+        <li class="rule-item">
+          ဝယ်သူဘက်မှ <strong>Player ID / Server ID</strong> မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ဆိုင်ဘက်မှ ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။
+        </li>
+        <li class="rule-item">
+          ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာ နှစ်မျိုးလုံး ပို့ပေးပြီးမှသာ Order ကို အတည်ပြု ဖြည့်သွင်းပေးပါမည်။
+        </li>
+        <li class="rule-item">
+          ပုံမှန်အားဖြင့် ခဏအတွင်း ဖြည့်သွင်းပေးသော်လည်း Game Server / Network အခက်အခဲရှိချိန်တွင် အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။
+        </li>
+        <li class="rule-item">
+          ဈေးနှုန်းနှင့် Package Stock များသည် ဈေးကွက်အခြေအနေအရ အပြောင်းအလဲ ရှိနိုင်ပါသည်။
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="bottom">
@@ -558,8 +636,6 @@
   </div>
 
   <script>
-    const LIVE_IGN_API = "";
-
     const IMG_ASSETS = {
       diamond: `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70">
@@ -867,8 +943,7 @@
       const state = {
         game: "mlbb",
         sub: "main",
-        idx: 0,
-        gameName: ""
+        idx: 0
       };
 
       const gameRow = document.getElementById("gameRow");
@@ -881,15 +956,12 @@
       const zidInput = document.getElementById("zid");
       const zidField = document.getElementById("zidField");
       const ignManual = document.getElementById("ignManual");
-      const ignDisplay = document.getElementById("ignDisplay");
       const pkgTitle = document.getElementById("pkgTitle");
       const pkgCount = document.getElementById("pkgCount");
       const pkgGrid = document.getElementById("pkgGrid");
       const bSub = document.getElementById("bSub");
       const bPrice = document.getElementById("bPrice");
       const toast = document.getElementById("toast");
-
-      let timer = null;
 
       function fmtKyat(n) {
         return Number(n).toLocaleString("en-US") + " ကျပ်";
@@ -974,70 +1046,6 @@
         bPrice.textContent = fmtKyat(p.price);
       }
 
-      async function checkGameName() {
-        const pid = pidInput.value.trim();
-        const zid = zidInput.value.trim();
-        const typedIgn = ignManual.value.trim();
-        const g = STORE[state.game];
-
-        ignDisplay.className = "ign-display";
-        state.gameName = "";
-
-        if (!pid && !zid && !typedIgn) {
-          return;
-        }
-
-        if (!/^\d{5,14}$/.test(pid)) {
-          ignDisplay.classList.add("err");
-          ignDisplay.textContent = "Player ID ကို ဂဏန်း မှန်ကန်စွာ ထည့်ပါ။";
-          return;
-        }
-
-        if (g.hasZone && !/^\d{3,6}$/.test(zid)) {
-          ignDisplay.classList.add("err");
-          ignDisplay.textContent = "Server / Zone ID ကို ဂဏန်း မှန်ကန်စွာ ထည့်ပါ။";
-          return;
-        }
-
-        if (LIVE_IGN_API) {
-          ignDisplay.classList.add("ok");
-          ignDisplay.textContent = "Game Name ရှာဖွေနေပါသည်...";
-          try {
-            const resp = await fetch(LIVE_IGN_API, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ game: state.game, sub: state.sub, id: pid, zone: zid })
-            });
-            const data = await resp.json();
-            const fetched = data && (data.ign || data.nickname || data.name);
-            if (fetched) {
-              state.gameName = fetched;
-              ignManual.value = fetched;
-              ignDisplay.textContent = `Game Name: ${fetched}`;
-              return;
-            }
-          } catch (_) {}
-        }
-
-        if (typedIgn) {
-          state.gameName = typedIgn;
-          ignDisplay.classList.add("ok");
-          ignDisplay.textContent = `Game Name: ${typedIgn}`;
-        } else {
-          ignDisplay.classList.add("ok");
-          ignDisplay.textContent = `Game Name: (Game Name ကွက်တွင် ရိုက်ထည့်ပါ / API ချိတ်ပါ)`;
-        }
-      }
-
-      function scheduleCheck() {
-        clearTimeout(timer);
-        timer = setTimeout(checkGameName, 250);
-      }
-
-      pidInput.addEventListener("input", scheduleCheck);
-      zidInput.addEventListener("input", scheduleCheck);
-      ignManual.addEventListener("input", scheduleCheck);
-
       gameRow.addEventListener("click", (e) => {
         const btn = e.target.closest(".tab-btn");
         if (!btn) return;
@@ -1052,7 +1060,6 @@
         renderSub();
         renderPkg();
         renderBottom();
-        scheduleCheck();
       });
 
       async function copyText(val) {
@@ -1081,7 +1088,7 @@
         const p = currentPkg();
         const pid = pidInput.value.trim() || "-";
         const zid = zidInput.value.trim();
-        const ign = state.gameName || ignManual.value.trim() || "-";
+        const ign = ignManual.value.trim() || "Admin စစ်ဆေးပေးရန်";
 
         return [
           "SafeZone Gaming Store — Order",
