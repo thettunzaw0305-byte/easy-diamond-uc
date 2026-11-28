@@ -6,14 +6,14 @@
   <title>SafeZone Gaming Store</title>
   <style>
     :root {
-      --bg: #0b1320;
-      --panel: #132033;
-      --panel-2: #192a42;
-      --line: rgba(226, 232, 240, 0.14);
+      --bg: #0a121e;
+      --panel: #122033;
+      --panel-2: #182b45;
+      --line: rgba(226, 232, 240, 0.15);
       --text: #f8fafc;
-      --muted: #9fb0c7;
-      --green: #16a34a;
-      --green-bright: #22c55e;
+      --muted: #a3b5cd;
+      --green: #22c55e;
+      --green-dark: #15803d;
       --kbz-blue: #2563eb;
       --wave-yellow: #eab308;
       --red-pill: #dc2626;
@@ -28,7 +28,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #172840 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #182c47 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 105px;
@@ -65,7 +65,7 @@
     .admin-pill {
       background: rgba(34, 197, 94, 0.18);
       color: #86efac;
-      border: 1.5px solid var(--green-bright);
+      border: 1.5px solid var(--green);
       padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
@@ -82,7 +82,6 @@
       overflow: hidden;
     }
 
-    /* Clear visible game banner/logo inside active game/package area */
     .game-showcase {
       margin-top: 10px;
       padding: 10px 12px;
@@ -97,7 +96,7 @@
 
     .game-showcase-logo {
       height: 44px;
-      max-width: 170px;
+      max-width: 175px;
       object-fit: contain;
       border-radius: 8px;
     }
@@ -164,7 +163,6 @@
       display: block;
     }
 
-    /* 3-Column Package Cards */
     .cards-3col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -179,7 +177,7 @@
 
     .pkg-box {
       position: relative;
-      background: linear-gradient(180deg, #1b2c44 0%, #0f1928 100%);
+      background: linear-gradient(180deg, #1d304b 0%, #0f1a29 100%);
       border: 1.5px solid #ef4444;
       border-radius: 14px;
       padding: 12px 8px 9px;
@@ -199,7 +197,7 @@
     }
 
     .pkg-box.active {
-      border: 2px solid var(--green-bright);
+      border: 2px solid var(--green);
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
     }
 
@@ -225,8 +223,7 @@
       justify-content: center;
     }
 
-    .pkg-art img,
-    .pkg-art svg {
+    .pkg-art img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
@@ -264,7 +261,6 @@
       color: #052e16;
     }
 
-    /* ID Auto-Check */
     .id-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -295,7 +291,7 @@
     }
 
     .field input:focus {
-      border-color: var(--green-bright);
+      border-color: var(--green);
     }
 
     .ign-display {
@@ -310,7 +306,7 @@
     .ign-display.ok {
       display: block;
       background: rgba(34, 197, 94, 0.16);
-      border: 1.5px solid var(--green-bright);
+      border: 1.5px solid var(--green);
       color: #bbf7d0;
     }
 
@@ -321,7 +317,6 @@
       color: #fecaca;
     }
 
-    /* Wallets - Vivid Blue border for KBZ Pay, Vivid Yellow border for Wave Pay */
     .wallet-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -345,14 +340,7 @@
     .w-title {
       font-size: 12.5px;
       font-weight: 800;
-    }
-
-    .w-box.kbz .w-title {
-      color: #60a5fa;
-    }
-
-    .w-box.wave .w-title {
-      color: #facc15;
+      color: var(--text);
     }
 
     .w-name {
@@ -365,7 +353,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(11, 19, 32, 0.85);
+      background: rgba(10, 18, 30, 0.85);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 6px 10px;
@@ -379,7 +367,7 @@
     .btn-cp {
       background: rgba(34, 197, 94, 0.2);
       color: #86efac;
-      border: 1px solid var(--green-bright);
+      border: 1px solid var(--green);
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 11px;
@@ -387,13 +375,12 @@
       cursor: pointer;
     }
 
-    /* Bottom Bar */
     .bottom {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(11, 19, 32, 0.97);
+      background: rgba(10, 18, 30, 0.97);
       border-top: 1px solid var(--line);
       padding: 10px 12px;
       z-index: 50;
@@ -437,7 +424,7 @@
     }
 
     .btn-ord-tg {
-      background: var(--green-bright);
+      background: var(--green);
       color: #052e16;
       text-decoration: none;
       padding: 9px 15px;
@@ -450,7 +437,7 @@
       position: fixed;
       top: 14px;
       right: 14px;
-      background: #15803d;
+      background: var(--green-dark);
       color: #f0fdf4;
       border: 1.5px solid #4ade80;
       padding: 8px 14px;
@@ -480,7 +467,6 @@
       <div class="admin-pill">@Thargyee35</div>
     </div>
 
-    <!-- Game Selector + Visible Logo Banner -->
     <div class="sec">
       <div class="sec-head">
         <span>ဂိမ်းရွေးချယ်ရန်</span>
@@ -502,7 +488,6 @@
       </div>
     </div>
 
-    <!-- 3-Column Packages -->
     <div class="sec">
       <div class="sec-head">
         <span id="pkgTitle">ဝယ်ယူလိုသည့် ပမာဏကို နှိပ်ပါ</span>
@@ -511,7 +496,6 @@
       <div class="cards-3col" id="pkgGrid"></div>
     </div>
 
-    <!-- ID Auto-Check (Displays Game Name) -->
     <div class="sec">
       <div class="sec-head">
         <span>ID Auto-Check (Game Name)</span>
@@ -534,7 +518,6 @@
       <div class="ign-display" id="ignDisplay"></div>
     </div>
 
-    <!-- Wallets (Blue border for KBZ Pay, Yellow border for Wave Pay) -->
     <div class="sec">
       <div class="sec-head">
         <span>ငွေလွှဲရန် Wallet</span>
@@ -561,7 +544,6 @@
     </div>
   </div>
 
-  <!-- Bottom Bar -->
   <div class="bottom">
     <div class="bottom-in">
       <div>
@@ -576,10 +558,8 @@
   </div>
 
   <script>
-    // Set your live IGN lookup API URL if available
     const LIVE_IGN_API = "";
 
-    // Crisp, vivid data-URI graphics matching the 5 uploaded reference images
     const IMG_ASSETS = {
       diamond: `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70">
@@ -1045,7 +1025,7 @@
           ignDisplay.textContent = `Game Name: ${typedIgn}`;
         } else {
           ignDisplay.classList.add("ok");
-          ignDisplay.textContent = `Game Name: (ဘေးက Game Name ကွက်တွင် ဖြည့်ပါ / API ချိတ်ပါ)`;
+          ignDisplay.textContent = `Game Name: (Game Name ကွက်တွင် ရိုက်ထည့်ပါ / API ချိတ်ပါ)`;
         }
       }
 
