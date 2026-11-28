@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeZone Gaming Store | Instant Diamond & UC Top-Up</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-input: #1a2333;
+      --border: #263349;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --gold: #f59e0b;
+      --tg-blue: #229ed9;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132238 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, #111e32 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      background: var(--accent-glow);
+      filter: blur(30px);
+      border-radius: 50%;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .trust-pill {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #cbd5e1;
+    }
+
+    /* Game Selector */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .game-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .game-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.04));
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: var(--accent);
+      color: #042f2e;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Package Grid */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pkg-item {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pkg-item.selected {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(26, 35, 51, 0.95));
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18);
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pkg-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.25;
+    }
+
+    .pkg-price {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .pkg-tag {
+      position: absolute;
+      top: -7px;
+      right: 8px;
+      background: var(--gold);
+      color: #1c1917;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Form Inputs */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Payment Box */
+    .wallet-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px dashed rgba(16, 185, 129, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wallet-info small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .wallet-info strong {
+      font-size: 0.95rem;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-copy-num {
+      background: var(--accent);
+      color: #042f2e;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Order Summary & Action Buttons */
+    .order-preview {
+      background: #0b111e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #042f2e;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-tg {
+      width: 100%;
+      background: linear-gradient(135deg, #229ed9, #1b86ba);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>SafeZone Gaming Store</h1>
+          <p>Fast, Safe &amp; Official Top-Up Service</p>
+        </div>
+      </div>
+      <div class="trust-bar">
+        <span class="trust-pill">⚡ 3-10 Mins Delivery</span>
+        <span class="trust-pill">📞 09779877940</span>
+        <span class="trust-pill">✈️ @Thargyee35</span>
+      </div>
+    </div>
+
+    <!-- Game Selection -->
+    <div class="game-tabs">
+      <button class="game-btn active" id="tab-mlbb" onclick="selectGame('mlbb')">
+        <!-- MLBB Diamond SVG Logo -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+          <polygon points="12,2 16,9 12,22 8,9" fill="#0284c7" opacity="0.65"/>
+        </svg>
+        Mobile Legends
+      </button>
+
+      <button class="game-btn" id="tab-pubg" onclick="selectGame('pubg')">
+        <!-- PUBG UC Helmet/Crate SVG Logo -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="16" rx="4" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5"/>
+          <path d="M7 10h10M9 14h6" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        PUBG Mobile
+      </button>
+    </div>
+
+    <!-- Step 1: Package Selection -->
+    <div class="card">
+      <div class="section-title">
+        <span class="step-num">1</span>
+        <span id="pkg-heading">MLBB Diamond Package ရွေးချယ်ပါ</span>
+      </div>
+      <div class="pkg-grid" id="pkg-grid"></div>
+    </div>
+
+    <!-- Step 2: Player Info -->
+    <div class="card">
+      <div class="section-title">
+        <span class="step-num">2</span>
+        <span>Game ID ဖြည့်သွင်းပါ</span>
+      </div>
+      <div class="input-row" id="id-fields">
+        <div class="field">
+          <label>Player ID</label>
+          <input type="text" id="playerId" placeholder="ဥပမာ - 123456789" oninput="updateSummary()" />
+        </div>
+        <div class="field" id="server-field">
+          <label>Server ID</label>
+          <input type="text" id="serverId" placeholder="ဥပမာ - 2053" oninput="updateSummary()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="card">
+      <div class="section-title">
+        <span class="step-num">3</span>
+        <span>ငွေပေးချေမှု ရွေးချယ်ပါ</span>
+      </div>
+      <div class="input-row single">
+        <div class="field">
+          <label>ငွေလွှဲမည့် Wallet</label>
+          <select id="walletSelect" onchange="updateWallet()">
+            <option value="kpay">KBZ Pay (Thet Tun Zaw)</option>
+            <option value="wave">Wave Pay (May Thazin Cho)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="wallet-box">
+        <div class="wallet-info">
+          <small id="walletName">KBZ Pay - Thet Tun Zaw</small>
+          <strong id="walletNumber">09779877940</strong>
+        </div>
+        <button class="btn-copy-num" onclick="copyWallet()">နံပါတ် Copy</button>
+      </div>
+
+      <div class="input-row single" style="margin-top: 12px; margin-bottom: 0;">
+        <div class="field">
+          <label>ငွေလွှဲသူ နာမည် (သို့) နောက်ဆုံး ၄ လုံး</label>
+          <input type="text" id="senderInfo" placeholder="ဥပမာ - Mg Mg / 7940" oninput="updateSummary()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Order Submit -->
+    <div class="card">
+      <div class="section-title">
+        <span class="step-num">4</span>
+        <span>Order စာသား Copy ကူးပြီး Telegram ပို့ပါ</span>
+      </div>
+      <div class="order-preview" id="orderPreview"></div>
+
+      <button class="btn-primary" onclick="copyOrder()">📋 Order စာသား Copy ကူးမည်</button>
+
+      <button class="btn-tg" onclick="openTelegramDirect()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        Telegram (@Thargyee35) သို့ တိုက်ရိုက်ပို့ရန်
+      </button>
+
+      <div class="toast" id="toastMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const packages = {
+      mlbb: [
+        { name: "Weekly Diamond Pass", price: "8,500 Ks", tag: "HOT" },
+        { name: "86 Diamonds", price: "6,200 Ks" },
+        { name: "172 Diamonds", price: "12,300 Ks" },
+        { name: "257 Diamonds", price: "18,200 Ks" },
+        { name: "344 Diamonds", price: "24,500 Ks" },
+        { name: "514 Diamonds", price: "36,500 Ks" }
+      ],
+      pubg: [
+        { name: "60 UC", price: "4,300 Ks" },
+        { name: "325 UC", price: "21,000 Ks", tag: "POPULAR" },
+        { name: "660 UC", price: "41,500 Ks" },
+        { name: "1800 UC", price: "102,000 Ks" }
+      ]
+    };
+
+    const wallets = {
+      kpay: { label: "KBZ Pay - Thet Tun Zaw", number: "09779877940", short: "KBZ Pay" },
+      wave: { label: "Wave Pay - May Thazin Cho", number: "09669598119", short: "Wave Pay" }
+    };
+
+    let currentGame = "mlbb";
+    let selectedPkgIndex = 0;
+
+    function renderPackages() {
+      const grid = document.getElementById("pkg-grid");
+      grid.innerHTML = "";
+      packages[currentGame].forEach((pkg, idx) => {
+        const div = document.createElement("div");
+        div.className = "pkg-item" + (idx === selectedPkgIndex ? " selected" : "");
+        div.onclick = () => {
+          selectedPkgIndex = idx;
+          renderPackages();
+          updateSummary();
+        };
+
+        const iconSvg = currentGame === "mlbb"
+          ? `<svg width="16" height="16" viewBox="0 0 24 24"><polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8"/></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b"/></svg>`;
+
+        div.innerHTML = `
+          ${pkg.tag ? `<span class="pkg-tag">${pkg.tag}</span>` : ""}
+          <div class="pkg-top">
+            ${iconSvg}
+            <div class="pkg-name">${pkg.name}</div>
+          </div>
+          <div class="pkg-price">${pkg.price}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function selectGame(game) {
+      currentGame = game;
+      selectedPkgIndex = 0;
+      document.getElementById("tab-mlbb").classList.toggle("active", game === "mlbb");
+      document.getElementById("tab-pubg").classList.toggle("active", game === "pubg");
+
+      const serverField = document.getElementById("server-field");
+      const idFields = document.getElementById("id-fields");
+      const pkgHeading = document.getElementById("pkg-heading");
+
+      if (game === "mlbb") {
+        serverField.style.display = "block";
+        idFields.classList.remove("single");
+        pkgHeading.textContent = "MLBB Diamond Package ရွေးချယ်ပါ";
+      } else {
+        serverField.style.display = "none";
+        idFields.classList.add("single");
+        pkgHeading.textContent = "PUBG Mobile UC Package ရွေးချယ်ပါ";
+      }
+
+      renderPackages();
+      updateSummary();
+    }
+
+    function updateWallet() {
+      const key = document.getElementById("walletSelect").value;
+      document.getElementById("walletName").textContent = wallets[key].label;
+      document.getElementById("walletNumber").textContent = wallets[key].number;
+      updateSummary();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { el.textContent = ""; }, 3000);
+    }
+
+    function copyWallet() {
+      const num = document.getElementById("walletNumber").textContent;
+      navigator.clipboard.writeText(num);
+      showToast("✅ " + num + " ကို Copy ကူးပြီးပါပြီ");
+    }
+
+    function getOrderText() {
+      const gameTitle = currentGame === "mlbb" ? "Mobile Legends" : "PUBG Mobile";
+      const pkg = packages[currentGame][selectedPkgIndex];
+      const pid = document.getElementById("playerId").value.trim() || "-";
+      const sid = document.getElementById("serverId").value.trim() || "-";
+      const walletKey = document.getElementById("walletSelect").value;
+      const sender = document.getElementById("senderInfo").value.trim() || "-";
+
+      let text = `🛡️ SafeZone Gaming Store Order\n`;
+      text += `Game: ${gameTitle}\n`;
+      text += `Package: ${pkg.name} (${pkg.price})\n`;
+      text += `Player ID: ${pid}\n`;
+      if (currentGame === "mlbb") {
+        text += `Server ID: ${sid}\n`;
+      }
+      text += `Payment: ${wallets[walletKey].short}\n`;
+      text += `Sender: ${sender}`;
+      return text;
+    }
+
+    function updateSummary() {
+      document.getElementById("orderPreview").textContent = getOrderText();
+    }
+
+    function copyOrder() {
+      navigator.clipboard.writeText(getOrderText());
+      showToast("✅ Order စာသား Copy ကူးပြီးပါပြီ - Telegram မှာ Paste ချပို့ပါ");
+    }
+
+    function openTelegramDirect() {
+      navigator.clipboard.writeText(getOrderText());
+      showToast("📋 Order Copy ကူးပြီး Telegram ဖွင့်နေပါသည်...");
+      // Try direct Telegram app protocol first, fallback to https://t.me
+      window.location.href = "tg://resolve?domain=Thargyee35";
+      setTimeout(() => {
+        window.open("https://t.me/Thargyee35", "_blank");
+      }, 900);
+    }
+
+    // Initial render
+    renderPackages();
+    updateSummary();
+  </script>
+</body>
+</html>
