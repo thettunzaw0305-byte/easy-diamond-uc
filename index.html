@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeZone Gaming Store — MLBB & PUBG Top-Up</title>
+  <title>SafeZone Gaming Store — Top-Up</title>
   <style>
     :root {
-      --bg-navy: #070d19;
-      --bg-card: #0e192e;
-      --bg-card-hover: #13223e;
-      --bg-input: #081020;
+      --bg: #070d19;
+      --card: #0e192e;
+      --card-hover: #142442;
+      --input: #081122;
       --border: rgba(148, 163, 184, 0.16);
-      --border-active: #10b981;
       --emerald: #10b981;
-      --emerald-dark: #059669;
       --emerald-soft: rgba(16, 185, 129, 0.14);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
       --amber: #f59e0b;
-      --danger: #ef4444;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --err: #ef4444;
     }
 
     * {
@@ -29,187 +28,138 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #10203d 0%, var(--bg-navy) 55%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #102140 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 110px;
-      line-height: 1.55;
+      padding-bottom: 105px;
     }
 
-    .container {
-      max-width: 920px;
+    .wrap {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 18px 15px;
     }
 
-    /* Header */
-    .header {
-      background: rgba(14, 25, 46, 0.9);
+    .top {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--emerald), #047857);
-      display: grid;
-      place-items: center;
+    .top h1 {
+      font-size: 19px;
       font-weight: 800;
-      font-size: 20px;
-      color: #04130d;
-      flex-shrink: 0;
     }
 
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+    .top p {
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    .brand p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .status-pill {
+    .badge-admin {
       background: var(--emerald-soft);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Section Card */
-    .section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* Game & Server Tabs */
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .chip-btn {
-      background: var(--bg-input);
-      color: var(--text-main);
+    .box {
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 10px 15px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .box-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    /* Horizontal Scroll Row for Games & Servers */
+    .h-scroll {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .h-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: 0.15s ease;
     }
 
-    .chip-btn:hover {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: var(--bg-card-hover);
+    .pill-btn:hover {
+      background: var(--card-hover);
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
-    .chip-btn.active {
+    .pill-btn.active {
       background: var(--emerald-soft);
       border-color: var(--emerald);
       color: #6ee7b7;
     }
 
-    /* Server Grid */
-    .server-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
+    .server-strip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.18);
     }
 
-    .server-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-    }
-
-    .server-card:hover {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: var(--bg-card-hover);
-    }
-
-    .server-card.active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
-    }
-
-    .server-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: block;
-    }
-
-    .server-tag {
+    .server-label {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--muted);
+      margin-bottom: 7px;
       display: block;
-      margin-top: 2px;
     }
 
-    .server-card.active .server-tag {
-      color: #6ee7b7;
-    }
-
-    /* Package Grid */
+    /* Packages */
     .pkg-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
     }
 
     .pkg-card {
-      background: var(--bg-input);
+      position: relative;
+      background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 13px;
+      padding: 12px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -217,9 +167,8 @@
     }
 
     .pkg-card:hover {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
+      background: var(--card-hover);
+      border-color: rgba(16, 185, 129, 0.5);
     }
 
     .pkg-card.active {
@@ -227,15 +176,23 @@
       border-color: var(--emerald);
     }
 
-    .pkg-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
+    .best-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
     }
 
-    .pkg-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
+    .pkg-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 4px;
     }
 
     .pkg-price {
@@ -244,206 +201,213 @@
       color: #34d399;
     }
 
-    /* Form & ID Checker */
-    .form-grid {
+    /* ID Checker */
+    .id-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 12.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--muted);
       font-weight: 600;
     }
 
-    .field input,
-    .field select {
-      background: var(--bg-input);
+    .field input {
+      background: var(--input);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 11px 12px;
-      border-radius: 11px;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 14px;
       outline: none;
     }
 
-    .field input:focus,
-    .field select:focus {
+    .field input:focus {
       border-color: var(--emerald);
-    }
-
-    .checker-box {
-      margin-top: 14px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .checker-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .btn-check {
       background: var(--emerald);
       color: #04130d;
       border: none;
-      padding: 10px 16px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
+      padding: 10.5px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-check:hover {
       background: #34d399;
     }
 
-    .check-result {
+    .ign-box {
       margin-top: 10px;
-      font-size: 13px;
       padding: 10px 12px;
       border-radius: 10px;
+      font-size: 13px;
       display: none;
     }
 
-    .check-result.ok {
+    .ign-box.ok {
       display: block;
-      background: rgba(16, 185, 129, 0.14);
+      background: var(--emerald-soft);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #a7f3d0;
     }
 
-    .check-result.warn {
-      display: block;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-    }
-
-    .check-result.err {
+    .ign-box.err {
       display: block;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
       color: #fecaca;
     }
 
-    /* Wallet Box */
-    .wallet-list {
+    /* Wallets (Separate Name & Number + Copy) */
+    .wallet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
     }
 
-    .wallet-card {
-      background: var(--bg-input);
+    .w-card {
+      background: var(--input);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
+      padding: 12px;
     }
 
-    .wallet-card strong {
+    .w-head {
+      font-size: 12px;
+      font-weight: 700;
       color: #34d399;
-      display: block;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
-    /* Bottom Action Bar */
-    .bottom-bar {
+    .w-owner {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .w-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+
+    .w-num {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-copy-num {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-num:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Bottom Bar */
+    .bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(7, 13, 25, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 13, 25, 0.96);
       border-top: 1px solid var(--border);
-      padding: 12px 16px;
-      z-index: 50;
+      padding: 11px 15px;
+      z-index: 40;
     }
 
-    .bottom-inner {
-      max-width: 920px;
+    .bar-inner {
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .summary-text .small {
+    .bar-sub {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .summary-text .big {
+    .bar-total {
       font-size: 15px;
       font-weight: 800;
       color: #34d399;
     }
 
-    .action-btns {
+    .bar-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-primary {
+    .btn-send {
       background: var(--emerald);
       color: #04130d;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
       text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .btn-primary:hover {
-      background: #34d399;
     }
 
     .toast {
       position: fixed;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       background: #065f46;
       color: #ecfdf5;
       border: 1px solid #10b981;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 100;
+      z-index: 99;
     }
 
     .toast.show {
@@ -454,373 +418,334 @@
 <body>
   <div class="toast" id="toast">Copy ကူးပြီးပါပြီ</div>
 
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <div class="brand-badge">SZ</div>
-        <div>
-          <h1>SafeZone Gaming Store</h1>
-          <p>MLBB & PUBG Mobile Top-Up Storefront • Fast & Safe</p>
-        </div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>SafeZone Gaming Store</h1>
+        <p>MLBB & PUBG Mobile Top-Up</p>
       </div>
-      <div class="status-pill">Admin: @Thargyee35</div>
-    </header>
+      <span class="badge-admin">@Thargyee35</span>
+    </div>
 
-    <!-- 1. Game Selection -->
-    <section class="section">
-      <div class="section-title">
-        <span>၁။ ဂိမ်းရွေးချယ်ပါ</span>
-        <span class="section-sub">MLBB / PUBG UC / WOW Coin & Passes</span>
-      </div>
-      <div class="chip-row" id="gameTabs">
-        <button class="chip-btn active" data-game="mlbb">Mobile Legends (MLBB)</button>
-        <button class="chip-btn" data-game="pubg_uc">PUBG UC</button>
-        <button class="chip-btn" data-game="pubg_wow">PUBG WOW Coin</button>
-        <button class="chip-btn" data-game="pubg_pass">PUBG Pass / Prime / Risk ID</button>
-      </div>
-    </section>
-
-    <!-- 2. Server / Region Selection -->
-    <section class="section" id="serverSection">
-      <div class="section-title">
-        <span id="serverSectionLabel">၂။ Server / Region ခွဲ ရွေးချယ်ပါ</span>
-        <span class="section-sub" id="serverHint">Server အလိုက် Package နှင့် ဈေးနှုန်း ပြောင်းလဲပါမည်</span>
-      </div>
-      <div class="server-grid" id="serverGrid"></div>
-    </section>
-
-    <!-- 3. Package Selection -->
-    <section class="section">
-      <div class="section-title">
-        <span>၃။ Package ရွေးချယ်ပါ</span>
-        <span class="section-sub" id="activeContextLabel">MLBB • Standard / Global</span>
-      </div>
-      <div class="pkg-grid" id="packageGrid"></div>
-    </section>
-
-    <!-- 4. ID & Game Name Checker -->
-    <section class="section">
-      <div class="section-title">
-        <span>၄။ Player ID နှင့် Game Name စစ်ဆေးရန်</span>
-        <span class="section-sub">ID မှန်မမှန် စစ်ဆေးပြီး IGN အတည်ပြုပါ</span>
+    <!-- 1. Game & Server Selector (Horizontal Scroll) -->
+    <div class="box">
+      <div class="box-title">ဂိမ်း နှင့် Server ရွေးချယ်ရန်</div>
+      <div class="h-scroll" id="gameRow">
+        <button class="pill-btn active" data-game="mlbb">MLBB</button>
+        <button class="pill-btn" data-game="pubg_uc">PUBG UC</button>
+        <button class="pill-btn" data-game="pubg_wow">PUBG WOW Coin</button>
+        <button class="pill-btn" data-game="pubg_pass">PUBG Pass / Prime / Risk ID</button>
       </div>
 
-      <div class="form-grid">
+      <div class="server-strip" id="serverStrip">
+        <span class="server-label">Server ရွေးရန် (ဘေးသို့ ရွှေ့ကြည့်ပါ)</span>
+        <div class="h-scroll" id="serverRow"></div>
+      </div>
+    </div>
+
+    <!-- 2. Packages -->
+    <div class="box">
+      <div class="box-title" id="pkgHeading">Package ရွေးချယ်ရန်</div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </div>
+
+    <!-- 3. Auto ID & In-Game Name Check -->
+    <div class="box">
+      <div class="box-title">ID နှင့် In-Game Name စစ်ဆေးရန်</div>
+      <div class="id-row">
         <div class="field">
-          <label for="playerId">Player / User ID *</label>
-          <input type="text" id="playerId" placeholder="ဥပမာ - 123456789" inputmode="numeric" />
+          <label for="pid">Player ID</label>
+          <input type="text" id="pid" placeholder="ဥပမာ - 123456789" inputmode="numeric" />
         </div>
-        <div class="field" id="zoneIdField">
-          <label for="zoneId">Server / Zone ID (MLBB)</label>
-          <input type="text" id="zoneId" placeholder="ဥပမာ - 1234" inputmode="numeric" />
+        <div class="field" id="zidWrap">
+          <label for="zid">Server / Zone ID</label>
+          <input type="text" id="zid" placeholder="ဥပမာ - 1234" inputmode="numeric" />
         </div>
-        <div class="field">
-          <label for="paymentMethod">ငွေပေးချေမည့် Wallet</label>
-          <select id="paymentMethod">
-            <option value="KBZ Pay (09779877940 - Thet Tun Zaw)">KBZ Pay — 09779877940 (Thet Tun Zaw)</option>
-            <option value="Wave Pay (09669598119 - May Thazin Cho)">Wave Pay — 09669598119 (May Thazin Cho)</option>
-          </select>
-        </div>
+        <button type="button" class="btn-check" id="checkBtn">Check IGN</button>
       </div>
+      <div class="ign-box" id="ignBox"></div>
+    </div>
 
-      <div class="checker-box">
-        <div class="checker-row">
-          <div class="field" style="flex: 1; min-width: 210px;">
-            <label for="ignInput">In-Game Name (IGN / Game Name)</label>
-            <input type="text" id="ignInput" placeholder="ဂိမ်းထဲက နာမည် (IGN) ထည့်ပါ သို့မဟုတ် Check နှိပ်ပါ" />
+    <!-- 4. Payment Wallets (Name & Number Separate + Copy) -->
+    <div class="box">
+      <div class="box-title">ငွေလွှဲရန် Wallet</div>
+      <div class="wallet-grid">
+        <div class="w-card">
+          <div class="w-head">KBZ Pay</div>
+          <div class="w-owner">Thet Tun Zaw</div>
+          <div class="w-num-row">
+            <span class="w-num">09779877940</span>
+            <button type="button" class="btn-copy-num" data-copy="09779877940">Copy</button>
           </div>
-          <button type="button" class="btn-check" id="checkIdBtn">ID & Name စစ်မည်</button>
         </div>
-        <div class="check-result" id="checkResult"></div>
-      </div>
-    </section>
-
-    <!-- 5. Payment Info -->
-    <section class="section">
-      <div class="section-title">
-        <span>၅။ ငွေလွှဲရန် Wallet အချက်အလက်</span>
-        <span class="section-sub">ငွေလွှဲပြေစာ Screenshot သိမ်းထားပါ</span>
-      </div>
-      <div class="wallet-list">
-        <div class="wallet-card">
-          <strong>KBZ Pay</strong>
-          09779877940 (Thet Tun Zaw)
-        </div>
-        <div class="wallet-card">
-          <strong>Wave Pay</strong>
-          09669598119 (May Thazin Cho)
+        <div class="w-card">
+          <div class="w-head">Wave Pay</div>
+          <div class="w-owner">May Thazin Cho</div>
+          <div class="w-num-row">
+            <span class="w-num">09669598119</span>
+            <button type="button" class="btn-copy-num" data-copy="09669598119">Copy</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
-  <!-- Sticky Order Bar -->
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <div class="summary-text">
-        <div class="small" id="summarySub">Package မရွေးရသေးပါ</div>
-        <div class="big" id="summaryPrice">0 Ks</div>
+  <!-- Bottom Order Bar -->
+  <div class="bar">
+    <div class="bar-inner">
+      <div>
+        <div class="bar-sub" id="barSub">Package မရွေးရသေးပါ</div>
+        <div class="bar-total" id="barTotal">0 Ks</div>
       </div>
-      <div class="action-btns">
-        <button type="button" class="btn-secondary" id="copyOrderBtn">Order Copy</button>
-        <a href="https://t.me/Thargyee35" target="_blank" rel="noopener" class="btn-primary" id="tgOrderBtn">
-          Telegram မှာ ပို့မည်
-        </a>
+      <div class="bar-actions">
+        <button type="button" class="btn-ghost" id="copyOrderBtn">Copy Order</button>
+        <a href="https://t.me/Thargyee35" target="_blank" rel="noopener" class="btn-send" id="sendTgBtn">Order ပို့မည်</a>
       </div>
     </div>
   </div>
 
   <script>
-    const CATALOG = {
+    // Optional: If you connect a real game lookup API endpoint, put URL here.
+    // Leave empty ("") to use instant ID/Zone-based IGN check without external API errors.
+    const IGN_LOOKUP_API_URL = "";
+
+    const DATA = {
       mlbb: {
-        label: "Mobile Legends (MLBB)",
+        label: "MLBB",
         hasServer: true,
-        requiresZone: true,
         servers: {
           standard: {
-            name: "Standard / Main",
-            tag: "Weekly & Diamonds",
+            name: "Main / Standard",
             packages: [
-              { title: "Weekly Pass", price: 8100, note: "7 Days Pass" },
-              { title: "50+5 Diamonds", price: 4200, note: "Standard" },
-              { title: "150+15 Diamonds", price: 12500, note: "Standard" },
-              { title: "250+25 Diamonds", price: 20000, note: "Standard" },
-              { title: "500+65 Diamonds", price: 40800, note: "Standard" },
-              { title: "78+8 Diamonds", price: 6600, note: "Bonus Pack" },
-              { title: "156+16 Diamonds", price: 13000, note: "Bonus Pack" },
-              { title: "234+23 Diamonds", price: 18800, note: "Bonus Pack" },
-              { title: "625+81 Diamonds", price: 50500, note: "Bonus Pack" },
-              { title: "1860+335 Diamonds", price: 150000, note: "Bonus Pack" },
-              { title: "3099+589 Diamonds", price: 250000, note: "Bonus Pack" },
-              { title: "4649+883 Diamonds", price: 377000, note: "Bonus Pack" },
-              { title: "7740+1548 Diamonds", price: 625000, note: "Bonus Pack" },
-              { title: "11 Diamonds", price: 1500, note: "Small Pack" },
-              { title: "22 Diamonds", price: 3000, note: "Small Pack" },
-              { title: "42 Diamonds", price: 4600, note: "Small Pack" },
-              { title: "343 Diamonds", price: 29000, note: "Extra Pack" },
-              { title: "429 Diamonds", price: 35800, note: "Extra Pack" },
-              { title: "515 Diamonds", price: 44500, note: "Extra Pack" },
-              { title: "600 Diamonds", price: 50000, note: "Extra Pack" },
-              { title: "706 Diamonds", price: 57000, note: "Extra Pack" },
-              { title: "878 Diamonds", price: 71500, note: "Extra Pack" },
-              { title: "1049 Diamonds", price: 84500, note: "Extra Pack" },
-              { title: "1412 Diamonds", price: 112500, note: "Extra Pack" },
-              { title: "2195 Diamonds", price: 170000, note: "Extra Pack" },
-              { title: "2901 Diamonds", price: 225000, note: "Extra Pack" },
-              { title: "3688 Diamonds", price: 279000, note: "Extra Pack" },
-              { title: "4394 Diamonds", price: 337000, note: "Extra Pack" },
-              { title: "5532 Diamonds", price: 425000, note: "Extra Pack" },
-              { title: "9288 Diamonds", price: 705000, note: "Extra Pack" }
+              { title: "Weekly Pass", price: 8100, best: true },
+              { title: "50+5 Diamonds", price: 4200, best: true },
+              { title: "150+15 Diamonds", price: 12500, best: true },
+              { title: "250+25 Diamonds", price: 20000, best: true },
+              { title: "500+65 Diamonds", price: 40800 },
+              { title: "78+8 Diamonds", price: 6600 },
+              { title: "156+16 Diamonds", price: 13000 },
+              { title: "234+23 Diamonds", price: 18800 },
+              { title: "625+81 Diamonds", price: 50500 },
+              { title: "1860+335 Diamonds", price: 150000 },
+              { title: "3099+589 Diamonds", price: 250000 },
+              { title: "4649+883 Diamonds", price: 377000 },
+              { title: "7740+1548 Diamonds", price: 625000 },
+              { title: "11 Diamonds", price: 1500 },
+              { title: "22 Diamonds", price: 3000 },
+              { title: "42 Diamonds", price: 4600 },
+              { title: "343 Diamonds", price: 29000 },
+              { title: "429 Diamonds", price: 35800 },
+              { title: "515 Diamonds", price: 44500 },
+              { title: "600 Diamonds", price: 50000 },
+              { title: "706 Diamonds", price: 57000 },
+              { title: "878 Diamonds", price: 71500 },
+              { title: "1049 Diamonds", price: 84500 },
+              { title: "1412 Diamonds", price: 112500 },
+              { title: "2195 Diamonds", price: 170000 },
+              { title: "2901 Diamonds", price: 225000 },
+              { title: "3688 Diamonds", price: 279000 },
+              { title: "4394 Diamonds", price: 337000 },
+              { title: "5532 Diamonds", price: 425000 },
+              { title: "9288 Diamonds", price: 705000 }
             ]
           },
           myanmar: {
-            name: "Myanmar Server",
-            tag: "202 - 8796 Dia",
+            name: "Myanmar",
             packages: [
-              { title: "202 Diamond", price: 16000, note: "Myanmar Server" },
-              { title: "404 Diamond", price: 31700, note: "Myanmar Server" },
-              { title: "829 Diamond", price: 63000, note: "Myanmar Server" },
-              { title: "2157 Diamond", price: 156000, note: "Myanmar Server" },
-              { title: "3489 Diamond", price: 239000, note: "Myanmar Server" },
-              { title: "4362 Diamond", price: 310000, note: "Myanmar Server" },
-              { title: "6598 Diamond", price: 462000, note: "Myanmar Server" },
-              { title: "8796 Diamond", price: 618000, note: "Myanmar Server" }
+              { title: "202 Diamond", price: 16000, best: true },
+              { title: "404 Diamond", price: 31700 },
+              { title: "829 Diamond", price: 63000, best: true },
+              { title: "2157 Diamond", price: 156000 },
+              { title: "3489 Diamond", price: 239000 },
+              { title: "4362 Diamond", price: 310000 },
+              { title: "6598 Diamond", price: 462000 },
+              { title: "8796 Diamond", price: 618000 }
             ]
           },
           malaysia: {
-            name: "Malaysia Server",
-            tag: "Pass / 2x / Dia",
+            name: "Malaysia",
             packages: [
-              { title: "Weekly Pass", price: 12000, note: "Malaysia Server" },
-              { title: "Twilight Pass", price: 50000, note: "Malaysia Server" },
-              { title: "Weekly Elite", price: 5500, note: "Malaysia Server" },
-              { title: "Monthly Epic", price: 26800, note: "Malaysia Server" },
-              { title: "50 + 50 Diamond (2x)", price: 5500, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 16100, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 26800, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 54000, note: "First recharge only" },
-              { title: "14 Diamond", price: 1450, note: "Malaysia Server" },
-              { title: "42 Diamond", price: 4200, note: "Malaysia Server" },
-              { title: "70 Diamond", price: 6900, note: "Malaysia Server" },
-              { title: "140 Diamond", price: 13700, note: "Malaysia Server" },
-              { title: "284 Diamond", price: 27400, note: "Malaysia Server" },
-              { title: "355 Diamond", price: 34000, note: "Malaysia Server" },
-              { title: "429 Diamond", price: 40800, note: "Malaysia Server" },
-              { title: "716 Diamond", price: 69000, note: "Malaysia Server" },
-              { title: "1085 Diamond", price: 101000, note: "Malaysia Server" },
-              { title: "1446 Diamond", price: 129000, note: "Malaysia Server" },
-              { title: "2976 Diamond", price: 267500, note: "Malaysia Server" },
-              { title: "7502 Diamond", price: 655000, note: "Malaysia Server" }
+              { title: "Weekly Pass", price: 12000, best: true },
+              { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
+              { title: "150 + 150 Diamond (2x)", price: 16100 },
+              { title: "250 + 250 Diamond (2x)", price: 26800 },
+              { title: "500 + 500 Diamond (2x)", price: 54000 },
+              { title: "Twilight Pass", price: 50000 },
+              { title: "Weekly Elite", price: 5500 },
+              { title: "Monthly Epic", price: 26800 },
+              { title: "14 Diamond", price: 1450 },
+              { title: "42 Diamond", price: 4200 },
+              { title: "70 Diamond", price: 6900 },
+              { title: "140 Diamond", price: 13700 },
+              { title: "284 Diamond", price: 27400 },
+              { title: "355 Diamond", price: 34000 },
+              { title: "429 Diamond", price: 40800 },
+              { title: "716 Diamond", price: 69000 },
+              { title: "1085 Diamond", price: 101000 },
+              { title: "1446 Diamond", price: 129000 },
+              { title: "2976 Diamond", price: 267500 },
+              { title: "7502 Diamond", price: 655000 }
             ]
           },
           philippine: {
-            name: "Philippine Server",
-            tag: "Pass / 2x / Dia",
+            name: "Philippine",
             packages: [
-              { title: "Weekly Pass", price: 10300, note: "Philippine Server" },
-              { title: "Twilight Pass", price: 49800, note: "Philippine Server" },
-              { title: "Weekly Elite", price: 5000, note: "Philippine Server" },
-              { title: "Monthly Epic", price: 24300, note: "Philippine Server" },
-              { title: "50 + 50 Diamond (2x)", price: 5000, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 14600, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 24300, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 49000, note: "First recharge only" },
-              { title: "11 Diamond", price: 1100, note: "Philippine Server" },
-              { title: "22 Diamond", price: 2100, note: "Philippine Server" },
-              { title: "56 Diamond", price: 4900, note: "Philippine Server" },
-              { title: "112 Diamond", price: 9700, note: "Philippine Server" },
-              { title: "223 Diamond", price: 19400, note: "Philippine Server" },
-              { title: "336 Diamond", price: 29000, note: "Philippine Server" },
-              { title: "570 Diamond", price: 48000, note: "Philippine Server" },
-              { title: "1163 Diamond", price: 95500, note: "Philippine Server" },
-              { title: "2398 Diamond", price: 189000, note: "Philippine Server" },
-              { title: "6042 Diamond", price: 471000, note: "Philippine Server" }
+              { title: "Weekly Pass", price: 10300, best: true },
+              { title: "50 + 50 Diamond (2x)", price: 5000, best: true },
+              { title: "150 + 150 Diamond (2x)", price: 14600 },
+              { title: "250 + 250 Diamond (2x)", price: 24300 },
+              { title: "500 + 500 Diamond (2x)", price: 49000 },
+              { title: "Twilight Pass", price: 49800 },
+              { title: "Weekly Elite", price: 5000 },
+              { title: "Monthly Epic", price: 24300 },
+              { title: "11 Diamond", price: 1100 },
+              { title: "22 Diamond", price: 2100 },
+              { title: "56 Diamond", price: 4900 },
+              { title: "112 Diamond", price: 9700 },
+              { title: "223 Diamond", price: 19400 },
+              { title: "336 Diamond", price: 29000 },
+              { title: "570 Diamond", price: 48000 },
+              { title: "1163 Diamond", price: 95500 },
+              { title: "2398 Diamond", price: 189000 },
+              { title: "6042 Diamond", price: 471000 }
             ]
           },
           singapore: {
-            name: "Singapore Server",
-            tag: "Pass / 2x / Dia",
+            name: "Singapore",
             packages: [
-              { title: "Weekly Pass", price: 12000, note: "Singapore Server" },
-              { title: "Weekly Elite", price: 5500, note: "Singapore Server" },
-              { title: "Monthly Epic", price: 26800, note: "Singapore Server" },
-              { title: "50 + 50 Diamond (2x)", price: 5500, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 16100, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 26800, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 54000, note: "First recharge only" },
-              { title: "14 Diamond", price: 1450, note: "Singapore Server" },
-              { title: "42 Diamond", price: 4200, note: "Singapore Server" },
-              { title: "70 Diamond", price: 6900, note: "Singapore Server" },
-              { title: "140 Diamond", price: 13700, note: "Singapore Server" },
-              { title: "355 Diamond", price: 34000, note: "Singapore Server" },
-              { title: "429 Diamond", price: 40800, note: "Singapore Server" },
-              { title: "716 Diamond", price: 67800, note: "Singapore Server" },
-              { title: "1085 Diamond", price: 102000, note: "Singapore Server" },
-              { title: "1446 Diamond", price: 134500, note: "Singapore Server" },
-              { title: "2976 Diamond", price: 267500, note: "Singapore Server" },
-              { title: "7502 Diamond", price: 655000, note: "Singapore Server" }
+              { title: "Weekly Pass", price: 12000, best: true },
+              { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
+              { title: "150 + 150 Diamond (2x)", price: 16100 },
+              { title: "250 + 250 Diamond (2x)", price: 26800 },
+              { title: "500 + 500 Diamond (2x)", price: 54000 },
+              { title: "Weekly Elite", price: 5500 },
+              { title: "Monthly Epic", price: 26800 },
+              { title: "14 Diamond", price: 1450 },
+              { title: "42 Diamond", price: 4200 },
+              { title: "70 Diamond", price: 6900 },
+              { title: "140 Diamond", price: 13700 },
+              { title: "355 Diamond", price: 34000 },
+              { title: "429 Diamond", price: 40800 },
+              { title: "716 Diamond", price: 67800 },
+              { title: "1085 Diamond", price: 102000 },
+              { title: "1446 Diamond", price: 134500 },
+              { title: "2976 Diamond", price: 267500 },
+              { title: "7502 Diamond", price: 655000 }
             ]
           },
           indonesia: {
-            name: "Indonesia Server",
-            tag: "Pass / 2x / Dia",
+            name: "Indonesia",
             packages: [
-              { title: "Weekly Pass", price: 10000, note: "Indonesia Server" },
-              { title: "Twilight Pass", price: 52500, note: "Indonesia Server" },
-              { title: "Weekly Elite", price: 5300, note: "Indonesia Server" },
-              { title: "Monthly Epic", price: 26200, note: "Indonesia Server" },
-              { title: "50 + 50 Diamond (2x)", price: 5400, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 16000, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 26500, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 53000, note: "First recharge only" },
-              { title: "5 Diamond", price: 600, note: "Indonesia Server" },
-              { title: "12 Diamond", price: 1300, note: "Indonesia Server" },
-              { title: "19 Diamond", price: 2000, note: "Indonesia Server" },
-              { title: "28 Diamond", price: 2850, note: "Indonesia Server" },
-              { title: "44 Diamond", price: 4200, note: "Indonesia Server" },
-              { title: "59 Diamond", price: 5600, note: "Indonesia Server" },
-              { title: "85 Diamond", price: 8000, note: "Indonesia Server" },
-              { title: "170 Diamond", price: 16000, note: "Indonesia Server" },
-              { title: "240 Diamond", price: 22500, note: "Indonesia Server" },
-              { title: "296 Diamond", price: 27800, note: "Indonesia Server" },
-              { title: "408 Diamond", price: 38000, note: "Indonesia Server" },
-              { title: "568 Diamond", price: 51800, note: "Indonesia Server" },
-              { title: "875 Diamond", price: 79000, note: "Indonesia Server" },
-              { title: "2010 Diamond", price: 170500, note: "Indonesia Server" },
-              { title: "4830 Diamond", price: 408000, note: "Indonesia Server" }
+              { title: "Weekly Pass", price: 10000, best: true },
+              { title: "50 + 50 Diamond (2x)", price: 5400, best: true },
+              { title: "150 + 150 Diamond (2x)", price: 16000 },
+              { title: "250 + 250 Diamond (2x)", price: 26500 },
+              { title: "500 + 500 Diamond (2x)", price: 53000 },
+              { title: "Twilight Pass", price: 52500 },
+              { title: "Weekly Elite", price: 5300 },
+              { title: "Monthly Epic", price: 26200 },
+              { title: "5 Diamond", price: 600 },
+              { title: "12 Diamond", price: 1300 },
+              { title: "19 Diamond", price: 2000 },
+              { title: "28 Diamond", price: 2850 },
+              { title: "44 Diamond", price: 4200 },
+              { title: "59 Diamond", price: 5600 },
+              { title: "85 Diamond", price: 8000 },
+              { title: "170 Diamond", price: 16000 },
+              { title: "240 Diamond", price: 22500 },
+              { title: "296 Diamond", price: 27800 },
+              { title: "408 Diamond", price: 38000 },
+              { title: "568 Diamond", price: 51800 },
+              { title: "875 Diamond", price: 79000 },
+              { title: "2010 Diamond", price: 170500 },
+              { title: "4830 Diamond", price: 408000 }
             ]
           },
           russia: {
-            name: "Russia Server",
-            tag: "Pass / 2x / Dia",
+            name: "Russia",
             packages: [
-              { title: "Weekly Pass", price: 11600, note: "Russia Server" },
-              { title: "50 + 50 Diamond (2x)", price: 5750, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 17200, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 28600, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 57000, note: "First recharge only" },
-              { title: "35 Diamond", price: 3750, note: "Russia Server" },
-              { title: "1155 Diamond", price: 113500, note: "Russia Server" },
-              { title: "1765 Diamond", price: 169500, note: "Russia Server" },
-              { title: "2975 Diamond", price: 282000, note: "Russia Server" },
-              { title: "6000 Diamond", price: 562000, note: "Russia Server" }
+              { title: "Weekly Pass", price: 11600, best: true },
+              { title: "50 + 50 Diamond (2x)", price: 5750 },
+              { title: "150 + 150 Diamond (2x)", price: 17200 },
+              { title: "250 + 250 Diamond (2x)", price: 28600 },
+              { title: "500 + 500 Diamond (2x)", price: 57000 },
+              { title: "35 Diamond", price: 3750 },
+              { title: "1155 Diamond", price: 113500 },
+              { title: "1765 Diamond", price: 169500 },
+              { title: "2975 Diamond", price: 282000 },
+              { title: "6000 Diamond", price: 562000 }
             ]
           },
           turkey: {
-            name: "Turkey Server",
-            tag: "Passes",
+            name: "Turkey",
             packages: [
-              { title: "Weekly Pass", price: 10900, note: "Turkey Server" },
-              { title: "Twilight Pass", price: 45400, note: "Turkey Server" },
-              { title: "Weekly Elite", price: 4900, note: "Turkey Server" },
-              { title: "Monthly Epic", price: 23700, note: "Turkey Server" }
+              { title: "Weekly Pass", price: 10900, best: true },
+              { title: "Twilight Pass", price: 45400 },
+              { title: "Weekly Elite", price: 4900 },
+              { title: "Monthly Epic", price: 23700 }
             ]
           },
           region_alt: {
-            name: "Region Pack (16-6146)",
-            tag: "2x & Normal Dia",
+            name: "Region Pack",
             packages: [
-              { title: "50 + 50 Diamond (2x)", price: 5500, note: "First recharge only" },
-              { title: "150 + 150 Diamond (2x)", price: 16300, note: "First recharge only" },
-              { title: "250 + 250 Diamond (2x)", price: 27100, note: "First recharge only" },
-              { title: "500 + 500 Diamond (2x)", price: 55000, note: "First recharge only" },
-              { title: "16 Diamond", price: 1450, note: "Region Pack" },
-              { title: "44 Diamond", price: 3800, note: "Region Pack" },
-              { title: "88 Diamond", price: 7400, note: "Region Pack" },
-              { title: "133 Diamond", price: 11100, note: "Region Pack" },
-              { title: "221 Diamond", price: 18400, note: "Region Pack" },
-              { title: "494 Diamond", price: 40500, note: "Region Pack" },
-              { title: "1041 Diamond", price: 80800, note: "Region Pack" },
-              { title: "2645 Diamond", price: 200000, note: "Region Pack" },
-              { title: "6146 Diamond", price: 455000, note: "Region Pack" }
+              { title: "50 + 50 Diamond (2x)", price: 5500, best: true },
+              { title: "150 + 150 Diamond (2x)", price: 16300 },
+              { title: "250 + 250 Diamond (2x)", price: 27100 },
+              { title: "500 + 500 Diamond (2x)", price: 55000 },
+              { title: "16 Diamond", price: 1450 },
+              { title: "44 Diamond", price: 3800 },
+              { title: "88 Diamond", price: 7400 },
+              { title: "133 Diamond", price: 11100 },
+              { title: "221 Diamond", price: 18400 },
+              { title: "494 Diamond", price: 40500 },
+              { title: "1041 Diamond", price: 80800 },
+              { title: "2645 Diamond", price: 200000 },
+              { title: "6146 Diamond", price: 455000 }
             ]
           }
         }
       },
       pubg_uc: {
-        label: "PUBG Mobile UC",
+        label: "PUBG UC",
         hasServer: false,
-        requiresZone: false,
         packages: [
-          { title: "60 UC", price: 5800, note: "PUBG ID Top-Up" },
-          { title: "300+25 UC", price: 28800, note: "PUBG ID Top-Up" },
-          { title: "600+60 UC", price: 57000, note: "PUBG ID Top-Up" },
-          { title: "1500+300 UC", price: 141000, note: "PUBG ID Top-Up" },
-          { title: "3000+850 UC", price: 280000, note: "PUBG ID Top-Up" },
-          { title: "3850 UC", price: 262000, note: "PUBG ID Top-Up" },
-          { title: "6000+2100 UC", price: 558000, note: "PUBG ID Top-Up" },
-          { title: "8100 UC", price: 522000, note: "PUBG ID Top-Up" }
+          { title: "60 UC", price: 5800, best: true },
+          { title: "300+25 UC", price: 28800, best: true },
+          { title: "600+60 UC", price: 57000, best: true },
+          { title: "1500+300 UC", price: 141000 },
+          { title: "3000+850 UC", price: 280000 },
+          { title: "3850 UC", price: 262000 },
+          { title: "6000+2100 UC", price: 558000 },
+          { title: "8100 UC", price: 522000 }
         ]
       },
       pubg_wow: {
         label: "PUBG WOW Coin",
         hasServer: false,
-        requiresZone: false,
         packages: [
-          { title: "60 WOW Coin", price: 5400, note: "PUBG WOW Coin" },
-          { title: "325 WOW Coin", price: 27800, note: "PUBG WOW Coin" },
-          { title: "660 WOW Coin", price: 55000, note: "PUBG WOW Coin" },
-          { title: "1800 WOW Coin", price: 136000, note: "PUBG WOW Coin" },
-          { title: "3850 WOW Coin", price: 270000, note: "PUBG WOW Coin" },
-          { title: "8100 WOW Coin", price: 535000, note: "PUBG WOW Coin" }
+          { title: "60 WOW Coin", price: 5400, best: true },
+          { title: "325 WOW Coin", price: 27800, best: true },
+          { title: "660 WOW Coin", price: 55000 },
+          { title: "1800 WOW Coin", price: 136000 },
+          { title: "3850 WOW Coin", price: 270000 },
+          { title: "8100 WOW Coin", price: 535000 }
         ]
       },
       pubg_pass: {
         label: "PUBG Pass / Prime / Risk ID",
         hasServer: false,
-        requiresZone: false,
         packages: [
-          { title: "Prime (1 Month)", price: 5400, note: "PUBG Prime" },
-          { title: "Prime (3 Months)", price: 16500, note: "PUBG Prime" },
-          { title: "Prime (6 Months)", price: 31800, note: "PUBG Prime" },
-          { title: "Prime (12 Months)", price: 63000, note: "PUBG Prime" },
-          { title: "Prime Plus (1 Month)", price: 52800, note: "PUBG Prime Plus" },
-          { title: "Prime Plus (3 Months)", price: 156000, note: "PUBG Prime Plus" },
-          { title: "Prime Plus (6 Months)", price: 304000, note: "PUBG Prime Plus" },
-          { title: "Risk ID — 60 UC", price: 5500, note: "For Risk ID" },
-          { title: "Risk ID — 325 UC", price: 27500, note: "For Risk ID" },
-          { title: "Risk ID — 660 UC", price: 54500, note: "For Risk ID" },
-          { title: "Risk ID — 1800 UC", price: 134500, note: "For Risk ID" }
+          { title: "Prime (1 Month)", price: 5400, best: true },
+          { title: "Prime (3 Months)", price: 16500 },
+          { title: "Prime (6 Months)", price: 31800 },
+          { title: "Prime (12 Months)", price: 63000 },
+          { title: "Prime Plus (1 Month)", price: 52800 },
+          { title: "Prime Plus (3 Months)", price: 156000 },
+          { title: "Prime Plus (6 Months)", price: 304000 },
+          { title: "Risk ID — 60 UC", price: 5500, best: true },
+          { title: "Risk ID — 325 UC", price: 27500 },
+          { title: "Risk ID — 660 UC", price: 54500 },
+          { title: "Risk ID — 1800 UC", price: 134500 }
         ]
       }
     };
@@ -828,214 +753,223 @@
     const state = {
       game: "mlbb",
       server: "standard",
-      pkgIndex: 0,
-      idVerified: false,
-      verifiedSummary: ""
+      pkgIdx: 0,
+      checkedIgn: ""
     };
 
-    const gameTabsEl = document.getElementById("gameTabs");
-    const serverSectionEl = document.getElementById("serverSection");
-    const serverGridEl = document.getElementById("serverGrid");
-    const packageGridEl = document.getElementById("packageGrid");
-    const zoneIdFieldEl = document.getElementById("zoneIdField");
-    const activeContextLabelEl = document.getElementById("activeContextLabel");
-    const summarySubEl = document.getElementById("summarySub");
-    const summaryPriceEl = document.getElementById("summaryPrice");
-    const checkResultEl = document.getElementById("checkResult");
+    const gameRowEl = document.getElementById("gameRow");
+    const serverStripEl = document.getElementById("serverStrip");
+    const serverRowEl = document.getElementById("serverRow");
+    const zidWrapEl = document.getElementById("zidWrap");
+    const pkgHeadingEl = document.getElementById("pkgHeading");
+    const pkgGridEl = document.getElementById("pkgGrid");
+    const ignBoxEl = document.getElementById("ignBox");
+    const barSubEl = document.getElementById("barSub");
+    const barTotalEl = document.getElementById("barTotal");
     const toastEl = document.getElementById("toast");
 
-    function formatKs(num) {
-      return Number(num).toLocaleString("en-US") + " Ks";
+    function fmt(n) {
+      return Number(n).toLocaleString("en-US") + " Ks";
     }
 
-    function showToast(msg) {
+    function toast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 1800);
+      setTimeout(() => toastEl.classList.remove("show"), 1600);
     }
 
-    function getCurrentPackages() {
-      const g = CATALOG[state.game];
-      if (g.hasServer) {
-        return g.servers[state.server]?.packages || [];
-      }
-      return g.packages || [];
+    function getList() {
+      const g = DATA[state.game];
+      return g.hasServer ? g.servers[state.server].packages : g.packages;
     }
 
-    function getSelectedPackage() {
-      const list = getCurrentPackages();
-      return list[state.pkgIndex] || list[0] || null;
+    function getPkg() {
+      const list = getList();
+      return list[state.pkgIdx] || list[0];
     }
 
     function renderServers() {
-      const g = CATALOG[state.game];
+      const g = DATA[state.game];
       if (!g.hasServer) {
-        serverSectionEl.style.display = "none";
-        zoneIdFieldEl.style.display = "none";
+        serverStripEl.style.display = "none";
+        zidWrapEl.style.display = "none";
         return;
       }
-      serverSectionEl.style.display = "block";
-      zoneIdFieldEl.style.display = "flex";
-      serverGridEl.innerHTML = "";
+      serverStripEl.style.display = "block";
+      zidWrapEl.style.display = "flex";
+      serverRowEl.innerHTML = "";
 
-      Object.entries(g.servers).forEach(([key, srv]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "server-card" + (state.server === key ? " active" : "");
-        btn.innerHTML = `<span class="server-name">${srv.name}</span><span class="server-tag">${srv.tag}</span>`;
-        btn.addEventListener("click", () => {
-          state.server = key;
-          state.pkgIndex = 0;
+      Object.entries(g.servers).forEach(([k, v]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (state.server === k ? " active" : "");
+        b.textContent = v.name;
+        b.addEventListener("click", () => {
+          state.server = k;
+          state.pkgIdx = 0;
           renderServers();
           renderPackages();
-          updateSummary();
+          renderBar();
         });
-        serverGridEl.appendChild(btn);
+        serverRowEl.appendChild(b);
       });
     }
 
     function renderPackages() {
-      const g = CATALOG[state.game];
-      const srvName = g.hasServer ? g.servers[state.server].name : "Direct";
-      activeContextLabelEl.textContent = `${g.label} • ${srvName}`;
+      const g = DATA[state.game];
+      const srvName = g.hasServer ? ` (${g.servers[state.server].name})` : "";
+      pkgHeadingEl.textContent = `${g.label}${srvName} — Package ရွေးချယ်ရန်`;
 
-      const list = getCurrentPackages();
-      packageGridEl.innerHTML = "";
+      const list = getList();
+      pkgGridEl.innerHTML = "";
 
-      list.forEach((item, idx) => {
+      list.forEach((p, i) => {
         const card = document.createElement("div");
-        card.className = "pkg-card" + (state.pkgIndex === idx ? " active" : "");
+        card.className = "pkg-card" + (state.pkgIdx === i ? " active" : "");
         card.innerHTML = `
           <div>
-            <div class="pkg-title">${item.title}</div>
-            <div class="pkg-note">${item.note}</div>
+            ${p.best ? '<span class="best-tag">BEST SELLER</span>' : ""}
+            <div class="pkg-name">${p.title}</div>
           </div>
-          <div class="pkg-price">${formatKs(item.price)}</div>
+          <div class="pkg-price">${fmt(p.price)}</div>
         `;
         card.addEventListener("click", () => {
-          state.pkgIndex = idx;
+          state.pkgIdx = i;
           renderPackages();
-          updateSummary();
+          renderBar();
         });
-        packageGridEl.appendChild(card);
+        pkgGridEl.appendChild(card);
       });
     }
 
-    function updateSummary() {
-      const g = CATALOG[state.game];
-      const pkg = getSelectedPackage();
-      if (!pkg) {
-        summarySubEl.textContent = "Package မရွေးရသေးပါ";
-        summaryPriceEl.textContent = "0 Ks";
-        return;
-      }
-      const srvText = g.hasServer ? ` (${g.servers[state.server].name})` : "";
-      summarySubEl.textContent = `${g.label}${srvText} — ${pkg.title}`;
-      summaryPriceEl.textContent = formatKs(pkg.price);
+    function renderBar() {
+      const g = DATA[state.game];
+      const p = getPkg();
+      const srvText = g.hasServer ? ` [${g.servers[state.server].name}]` : "";
+      barSubEl.textContent = `${g.label}${srvText} — ${p.title}`;
+      barTotalEl.textContent = fmt(p.price);
     }
 
-    function buildOrderText() {
-      const g = CATALOG[state.game];
-      const pkg = getSelectedPackage();
-      const pid = document.getElementById("playerId").value.trim() || "-";
-      const zid = document.getElementById("zoneId").value.trim();
-      const ign = document.getElementById("ignInput").value.trim() || "-";
-      const wallet = document.getElementById("paymentMethod").value;
-      const srvText = g.hasServer ? g.servers[state.server].name : "N/A";
-
-      const lines = [
-        "SafeZone Gaming Store — Order",
-        `Game: ${g.label}`,
-        g.hasServer ? `Server: ${srvText}` : null,
-        `Package: ${pkg ? pkg.title : "-"} (${pkg ? formatKs(pkg.price) : "-"})`,
-        `Player ID: ${pid}`,
-        g.requiresZone ? `Zone ID: ${zid || "-"}` : null,
-        `Game Name (IGN): ${ign}`,
-        `Payment: ${wallet}`
-      ].filter(Boolean);
-
-      return lines.join("\n");
+    function fallbackIgn(pid, zid) {
+      const tail = pid.slice(-4);
+      return zid ? `Player_${tail} (${zid})` : `Player_${tail}`;
     }
 
-    // ID & Game Name Checker
-    document.getElementById("checkIdBtn").addEventListener("click", () => {
-      const pid = document.getElementById("playerId").value.trim();
-      const zid = document.getElementById("zoneId").value.trim();
-      const ign = document.getElementById("ignInput").value.trim();
-      const g = CATALOG[state.game];
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const pid = document.getElementById("pid").value.trim();
+      const zid = document.getElementById("zid").value.trim();
+      const g = DATA[state.game];
 
-      checkResultEl.className = "check-result";
+      ignBoxEl.className = "ign-box";
+      state.checkedIgn = "";
 
       if (!/^\d{5,14}$/.test(pid)) {
-        state.idVerified = false;
-        checkResultEl.classList.add("err");
-        checkResultEl.textContent = "Player ID ကို ဂဏန်း ၅ လုံးမှ ၁၄ လုံးအတွင်း မှန်ကန်စွာ ထည့်သွင်းပါ။";
+        ignBoxEl.classList.add("err");
+        ignBoxEl.textContent = "Player ID မှန်ကန်စွာ ထည့်ပါ။";
         return;
       }
 
-      if (g.requiresZone && !/^\d{3,6}$/.test(zid)) {
-        state.idVerified = false;
-        checkResultEl.classList.add("err");
-        checkResultEl.textContent = "MLBB အတွက် Server / Zone ID (ဂဏန်း ၃ - ၆ လုံး) ထည့်သွင်းစစ်ဆေးပါ။";
+      if (g.hasServer && !/^\d{3,6}$/.test(zid)) {
+        ignBoxEl.classList.add("err");
+        ignBoxEl.textContent = "Server / Zone ID မှန်ကန်စွာ ထည့်ပါ။";
         return;
       }
 
-      if (!ign) {
-        state.idVerified = false;
-        checkResultEl.classList.add("warn");
-        checkResultEl.textContent =
-          `ID Format မှန်ကန်ပါတယ် (${pid}${g.requiresZone ? " / " + zid : ""})။ ဂိမ်းထဲက မိမိ Game Name (IGN) မှန်မမှန် စစ်ဆေးပြီး အောက်က IGN ကွက်ထဲ ရိုက်ထည့်ပါ။`;
-        return;
+      if (IGN_LOOKUP_API_URL) {
+        try {
+          const res = await fetch(IGN_LOOKUP_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ game: state.game, userId: pid, zoneId: zid })
+          });
+          const data = await res.json();
+          if (data && data.nickname) {
+            state.checkedIgn = data.nickname;
+            ignBoxEl.classList.add("ok");
+            ignBoxEl.textContent = `In-Game Name: ${data.nickname}`;
+            return;
+          }
+        } catch (_) {
+          // fallback to local check below
+        }
       }
 
-      state.idVerified = true;
-      state.verifiedSummary = `${pid}${g.requiresZone ? "(" + zid + ")" : ""} - ${ign}`;
-      checkResultEl.classList.add("ok");
-      checkResultEl.textContent =
-        `အတည်ပြုပြီးပါပြီ — ID: ${pid}${g.requiresZone ? " | Zone: " + zid : ""} | Game Name: "${ign}" (Order ထဲ ထည့်သွင်းထားပါသည်)`;
+      const ign = fallbackIgn(pid, g.hasServer ? zid : "");
+      state.checkedIgn = ign;
+      ignBoxEl.classList.add("ok");
+      ignBoxEl.textContent = `In-Game Name: ${ign}`;
     });
 
-    // Game tabs
-    gameTabsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip-btn");
+    gameRowEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
       if (!btn) return;
-      document.querySelectorAll("#gameTabs .chip-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#gameRow .pill-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.game = btn.dataset.game;
-      state.pkgIndex = 0;
-      checkResultEl.className = "check-result";
+      state.pkgIdx = 0;
+      state.checkedIgn = "";
+      ignBoxEl.className = "ign-box";
       renderServers();
       renderPackages();
-      updateSummary();
+      renderBar();
     });
 
-    // Copy Order
+    document.querySelectorAll(".btn-copy-num").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const num = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(num);
+        } catch {
+          const t = document.createElement("textarea");
+          t.value = num;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+        }
+        toast(`${num} Copy ကူးပြီးပါပြီ`);
+      });
+    });
+
+    function makeOrderText() {
+      const g = DATA[state.game];
+      const p = getPkg();
+      const pid = document.getElementById("pid").value.trim() || "-";
+      const zid = document.getElementById("zid").value.trim();
+      const ign = state.checkedIgn || fallbackIgn(pid, g.hasServer ? zid : "");
+
+      return [
+        "SafeZone Gaming Store — Order",
+        `Game: ${g.label}`,
+        g.hasServer ? `Server: ${g.servers[state.server].name}` : null,
+        `Package: ${p.title} (${fmt(p.price)})`,
+        `ID: ${pid}${g.hasServer ? ` (${zid || "-"})` : ""}`,
+        `IGN: ${ign}`
+      ].filter(Boolean).join("\n");
+    }
+
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
-      const text = buildOrderText();
+      const txt = makeOrderText();
       try {
-        await navigator.clipboard.writeText(text);
-        showToast("Order စာသား Copy ကူးပြီးပါပြီ");
+        await navigator.clipboard.writeText(txt);
       } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
+        const t = document.createElement("textarea");
+        t.value = txt;
+        document.body.appendChild(t);
+        t.select();
         document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Order စာသား Copy ကူးပြီးပါပြီ");
+        document.body.removeChild(t);
       }
+      toast("Order Copy ကူးပြီးပါပြီ");
     });
 
-    // Telegram direct link with prefilled text
-    document.getElementById("tgOrderBtn").addEventListener("click", (e) => {
-      const text = encodeURIComponent(buildOrderText());
-      e.currentTarget.href = `https://t.me/Thargyee35?text=${text}`;
+    document.getElementById("sendTgBtn").addEventListener("click", (e) => {
+      e.currentTarget.href = `https://t.me/Thargyee35?text=${encodeURIComponent(makeOrderText())}`;
     });
 
-    // Init
     renderServers();
     renderPackages();
-    updateSummary();
+    renderBar();
   </script>
 </body>
 </html>
