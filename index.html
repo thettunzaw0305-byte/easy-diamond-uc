@@ -82,6 +82,11 @@
       overflow: hidden;
     }
 
+    .sec.rules-card {
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, #1b2232 0%, #121a28 100%);
+    }
+
     .game-showcase {
       margin-top: 10px;
       padding: 10px 12px;
@@ -388,19 +393,29 @@
       border: 1px solid var(--green);
       font-size: 11px;
       font-weight: 800;
-      padding: 1px 7px;
+      padding: 1px 8px;
       border-radius: 999px;
       margin-right: 6px;
     }
 
     .rule-item {
-      background: rgba(245, 158, 11, 0.08);
-      border-left: 3.5px solid var(--amber-rule);
-      border-radius: 8px;
-      padding: 9px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--amber-rule);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 12.5px;
       line-height: 1.55;
-      color: #fde68a;
+      color: #fef08a;
+    }
+
+    .rule-sign {
+      flex: 0 0 auto;
+      font-size: 15px;
+      line-height: 1.4;
     }
 
     .bottom {
@@ -495,6 +510,33 @@
       <div class="admin-pill">@Thargyee35</div>
     </div>
 
+    <!-- How to Use (Placed above Game Selector) -->
+    <div class="sec" id="howToUseSection">
+      <div class="sec-head">
+        <span>ဝယ်ယူနည်း (How to Use)</span>
+        <span class="hint">အဆင့်လိုက် လုပ်ဆောင်ပါ</span>
+      </div>
+      <ul class="guide-list">
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၁</span>
+          MLBB သို့မဟုတ် PUBG ကို ရွေးပြီး Server / အမျိုးအစား နှင့် ဝယ်ယူလိုသော Package ကို နှိပ်ပါ။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၂</span>
+          MLBB ဖြစ်ပါက ( Server / ID) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။ Game Name မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၃</span>
+          အောက်ခြေမှာ ပြထားသော ဈေးနှုန်းအတိုင်း KBZ Pay သို့မဟုတ် Wave Pay နံပါတ်ဘေးက Copy ကို နှိပ်ပြီး ငွေလွှဲနိုင်ပါသည်။
+        </li>
+        <li class="guide-item">
+          <span class="guide-step">အဆင့် ၄</span>
+          ငွေလွှဲပီးပါက Order ပို့မည် ကို နှိပ်ပြီး Telegram Admin (@Thargyee35) ကို Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
+        </li>
+      </ul>
+    </div>
+
+    <!-- Game Selector -->
     <div class="sec">
       <div class="sec-head">
         <span>ဂိမ်းရွေးချယ်ရန်</span>
@@ -516,6 +558,7 @@
       </div>
     </div>
 
+    <!-- Packages -->
     <div class="sec">
       <div class="sec-head">
         <span id="pkgTitle">ဝယ်ယူလိုသည့် ပမာဏကို နှိပ်ပါ</span>
@@ -524,6 +567,7 @@
       <div class="cards-3col" id="pkgGrid"></div>
     </div>
 
+    <!-- ID Input -->
     <div class="sec">
       <div class="sec-head">
         <span>အကောင့် ID ဖြည့်သွင်းရန်</span>
@@ -548,6 +592,7 @@
       </div>
     </div>
 
+    <!-- Wallets -->
     <div class="sec">
       <div class="sec-head">
         <span>ငွေလွှဲရန် Wallet</span>
@@ -573,50 +618,28 @@
       </div>
     </div>
 
-    <!-- How to Use -->
-    <div class="sec" id="howToUseSection">
-      <div class="sec-head">
-        <span>ဝယ်ယူနည်း (How to Use)</span>
-        <span class="hint">အဆင့်လိုက် လုပ်ဆောင်ပါ</span>
-      </div>
-      <ul class="guide-list">
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၁</span>
-          <strong>MLBB</strong> သို့မဟုတ် <strong>PUBG</strong> ကို ရွေးပြီး Server / အမျိုးအစား နှင့် ဝယ်ယူလိုသော Package ကို နှိပ်ပါ။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၂</span>
-          <strong>Player ID</strong> (နှင့် MLBB ဖြစ်ပါက <strong>Server / Zone ID</strong>) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။ Game Name မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၃</span>
-          အောက်ခြေမှာ ပြထားသော ဈေးနှုန်းအတိုင်း <strong>KBZ Pay</strong> သို့မဟုတ် <strong>Wave Pay</strong> နံပါတ်ဘေးက <strong>Copy</strong> ကို နှိပ်ပြီး ငွေလွှဲပါ။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၄</span>
-          <strong>Order ပို့မည်</strong> ကို နှိပ်ပြီး Telegram (<strong>@Thargyee35</strong>) ထဲတွင် Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
-        </li>
-      </ul>
-    </div>
-
     <!-- Store Rules -->
-    <div class="sec" id="storeRulesSection">
+    <div class="sec rules-card" id="storeRulesSection">
       <div class="sec-head">
-        <span>စည်းကမ်းချက်များ (Store Rules)</span>
+        <span>📌 စည်းကမ်းချက်များ (Store Rules)</span>
         <span class="hint">Order မတင်မီ ဖတ်ရှုပါ</span>
       </div>
       <ul class="rules-list">
         <li class="rule-item">
-          ဝယ်သူဘက်မှ <strong>Player ID / Server ID</strong> မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ဆိုင်ဘက်မှ ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။
+          <span class="rule-sign">⚠️</span>
+          <span>ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက SafeZone Gaming Store Official ဘက်မှ ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။</span>
         </li>
         <li class="rule-item">
-          ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာ နှစ်မျိုးလုံး ပို့ပေးပြီးမှသာ Order ကို အတည်ပြု ဖြည့်သွင်းပေးပါမည်။
+          <span class="rule-sign">🧾</span>
+          <span>ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာ နှစ်မျိုးလုံး ပို့ပေးပြီးမှသာ Order ကို အတည်ပြု ဖြည့်သွင်းပေးပါမည်။</span>
         </li>
         <li class="rule-item">
-          ပုံမှန်အားဖြင့် ခဏအတွင်း ဖြည့်သွင်းပေးသော်လည်း Game Server / Network အခက်အခဲရှိချိန်တွင် အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။
+          <span class="rule-sign">⏳</span>
+          <span>ပုံမှန်အားဖြင့် ခဏအတွင်း ဖြည့်သွင်းပေးသော်လည်း Game Server / Network အခက်အခဲရှိချိန်တွင် အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။</span>
         </li>
         <li class="rule-item">
-          ဈေးနှုန်းနှင့် Package Stock များသည် ဈေးကွက်အခြေအနေအရ အပြောင်းအလဲ ရှိနိုင်ပါသည်။
+          <span class="rule-sign">💹</span>
+          <span>ဈေးနှုန်းနှင့် Package Stock များသည် ဈေးကွက်အခြေအနေအရ အပြောင်းအလဲ ရှိနိုင်ပါသည်။</span>
         </li>
       </ul>
     </div>
