@@ -164,32 +164,6 @@
       padding: 16px;
     }
 
-    /* Game Switcher */
-    .game-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .game-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .game-btn.active {
-      background: rgba(45, 212, 191, 0.14);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
     /* Cards */
     .card {
       background: var(--surface);
@@ -225,6 +199,32 @@
       flex-shrink: 0;
     }
 
+    /* Game Switcher */
+    .game-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .game-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .game-btn.active {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     .inputs-col {
       display: grid;
       grid-template-columns: 1fr;
@@ -242,7 +242,7 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     input {
@@ -260,28 +260,28 @@
       border-color: var(--accent);
     }
 
-    /* Horizontal Swipe Server Selector */
-    .server-scroll-wrap {
+    /* Compact Server Selector */
+    .server-list-box {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent-dark) transparent;
-      -webkit-overflow-scrolling: touch;
+      max-height: 86px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
     }
 
     .server-chip {
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--muted);
       border: 1.5px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
+      border-radius: 10px;
+      padding: 6px 12px;
       font-size: 12.5px;
       font-weight: 800;
-      white-space: nowrap;
       cursor: pointer;
-      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
@@ -294,11 +294,9 @@
     /* Category Jump Chips */
     .jump-chips-wrap {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
       margin-bottom: 14px;
-      -webkit-overflow-scrolling: touch;
     }
 
     .jump-chip {
@@ -306,12 +304,10 @@
       color: var(--accent);
       border: 1px solid rgba(45, 212, 191, 0.35);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 800;
-      white-space: nowrap;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .jump-chip:hover {
@@ -638,6 +634,20 @@
 
   <!-- Main Wrap -->
   <div class="wrap">
+    <!-- How to Use (Placed Above Game Switcher) -->
+    <div class="card" id="howToUseSection">
+      <div class="card-title">
+        <span class="step-badge">📘</span>
+        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း</span>
+      </div>
+      <ul class="note-list">
+        <li><strong>၁။</strong> အောက်ပါ <strong>Mobile Legends</strong> သို့မဟုတ် <strong>PUBG Mobile</strong> ကို ရွေးချယ်ပြီး User ID / Zone ID (သို့မဟုတ် Player ID) နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
+        <li><strong>၂။</strong> Category ခလုတ်များကို နှိပ်၍ ကိုယ်ဝယ်လိုသော ကဏ္ဍသို့ တိုက်ရိုက်သွားပြီး Package Card ကို ရွေးချယ်ပါ။</li>
+        <li><strong>၃။</strong> KBZPay သို့မဟုတ် WavePay နံပါတ် <strong>09779877940 (Thet Tun Zaw)</strong> သို့ ကျသင့်ငွေ လွှဲပြီး ပြေစာ Screenshot ရိုက်ထားပါ။</li>
+        <li><strong>၄။</strong> အောက်ခြေရှိ <strong>Telegram သို့ပို့ရန်</strong> ခလုတ်ကို နှိပ်ပြီး အော်ဒါစာသားနှင့် ငွေလွှဲပြေစာ Screenshot ကို Admin ထံ ပို့ပေးပါ။</li>
+      </ul>
+    </div>
+
     <!-- Game Switcher -->
     <div class="game-switch">
       <button type="button" class="game-btn active" data-game="MLBB" onclick="switchGame('MLBB')">
@@ -672,13 +682,13 @@
         </div>
 
         <div>
-          <label>Server ရွေးချယ်ပါ (ဘေးတိုက်ရွေ့၍ ရွေးပါ)</label>
-          <div class="server-scroll-wrap" id="serverScrollContainer"></div>
+          <label>Server ရွေးချယ်ပါ</label>
+          <div class="server-list-box" id="serverListContainer"></div>
         </div>
       </div>
     </div>
 
-    <!-- Game-Specific Quick Jump Buttons (Below Account Info) -->
+    <!-- Game-Specific Quick Jump Buttons -->
     <div class="jump-chips-wrap" id="categoryJumpBar"></div>
 
     <!-- Dynamic Game Sections Container -->
@@ -691,20 +701,6 @@
         <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
       </div>
       <div class="pay-list" id="paymentList"></div>
-    </div>
-
-    <!-- How to Use -->
-    <div class="card" id="howToUseSection">
-      <div class="card-title">
-        <span class="step-badge">📘</span>
-        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း</span>
-      </div>
-      <ul class="note-list">
-        <li><strong>၁။</strong> ဂိမ်း (Mobile Legends / PUBG Mobile) ကို ရွေးချယ်ပြီး အကောင့်အချက်အလက်ကွက်တွင် ID / Zone ID (သို့မဟုတ် Player ID) နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
-        <li><strong>၂။</strong> အပေါ်ရှိ Category ခလုတ်များကို နှိပ်၍ ကိုယ်ဝယ်လိုသော ကဏ္ဍသို့ တိုက်ရိုက်သွားပြီး Package Card ကို ရွေးချယ်ပါ။</li>
-        <li><strong>၃။</strong> KBZPay သို့မဟုတ် WavePay နံပါတ် <strong>09779877940 (Thet Tun Zaw)</strong> သို့ ကျသင့်ငွေ လွှဲပြီး ပြေစာ Screenshot ရိုက်ထားပါ။</li>
-        <li><strong>၄။</strong> အောက်ခြေရှိ <strong>Telegram သို့ပို့ရန်</strong> ခလုတ်ကို နှိပ်ပြီး အော်ဒါစာသားနှင့် ငွေလွှဲပြေစာ Screenshot ကို Admin ထံ ပို့ပေးပါ။</li>
-      </ul>
     </div>
 
     <!-- Terms & Rules -->
@@ -805,11 +801,11 @@
     function classifyCategory(game, pkgName) {
       const lower = (pkgName || "").toLowerCase();
       if (game === "MLBB") {
+        if (lower.includes("+") || lower.includes("2x")) return "diamond_2x";
         if (lower.includes("weekly") && lower.includes("elite")) return "weekly_elite";
         if (lower.includes("weekly")) return "weekly_pass";
         if (lower.includes("twilight")) return "twilight_pass";
         if (lower.includes("epic")) return "monthly_epic";
-        if (lower.includes("2x")) return "diamond_2x";
         return "packages";
       } else {
         if (lower.includes("wow")) return "wow_coin";
@@ -968,12 +964,12 @@
     }
 
     function populateServers() {
-      const container = document.getElementById("serverScrollContainer");
+      const container = document.getElementById("serverListContainer");
       const servers = [...new Set(
         allItems.filter(item => item.game === currentGame).map(item => item.server)
       )];
 
-      const list = servers.length > 0 ? servers : ["Global Server"];
+      const list = servers.length > 0 ? servers : ["Global"];
       if (!list.includes(currentServer)) {
         currentServer = list[0];
       }
