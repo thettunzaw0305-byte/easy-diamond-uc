@@ -560,7 +560,7 @@
       <div class="brand-left">
         <img
           id="storeLogoImg"
-          src="logo.png"
+          src=""
           alt="SafeZone Gaming Store Logo"
           class="store-logo"
         />
@@ -727,7 +727,7 @@
   <script>
     const TG_USERNAME = "safezonegamingofficial";
 
-    const FALLBACK_LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(`
+    const STORE_LOGO_DATA = `data:image/svg+xml;utf8,${encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -1065,11 +1065,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const storeLogoImg = document.getElementById("storeLogoImg");
       if (storeLogoImg) {
-        storeLogoImg.addEventListener("error", () => {
-          if (storeLogoImg.src !== FALLBACK_LOGO) {
-            storeLogoImg.src = FALLBACK_LOGO;
-          }
-        });
+        storeLogoImg.src = STORE_LOGO_DATA;
       }
 
       const state = {
