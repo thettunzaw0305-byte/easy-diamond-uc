@@ -81,9 +81,9 @@
     .nav-brand { font-size: 16px; font-weight: 900; letter-spacing: 0.4px; }
     .nav-sub { font-size: 11px; color: #e9d5ff; }
 
-    .nav-right { display: flex; align-items: center; gap: 6px; }
+    .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .theme-btn {
+    .theme-btn, .share-btn {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -171,6 +171,36 @@
     .copy-mini-btn { color: #ffffff; border: none; border-radius: 6px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .copy-mini-btn.kpay-btn { background: var(--kbz-blue); }
     .copy-mini-btn.wave-btn { background: var(--wave-yellow); }
+
+    .share-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .share-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--sub-box);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .share-action-btn {
+      background: var(--purple-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
     .info-article {
       background: var(--card-bg);
@@ -325,6 +355,7 @@
       </div>
     </div>
     <div class="nav-right">
+      <button type="button" class="share-btn" id="topShareBtn">🔗 Share</button>
       <button type="button" class="theme-btn" id="themeToggleBtn">🌙 Night</button>
       <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="nav-pill">@safezonegamingofficial</a>
     </div>
@@ -374,7 +405,7 @@
     <section class="step-card">
       <div class="step-head">
         <div class="step-num">3</div>
-        <div class="step-title">ငွေပေးချေရန် Wallet (KBZ Pay / Wave Pay)</div>
+        <div class="step-title">ငွေပေးချေရန် Wallet နှင့် Link Share</div>
       </div>
       <div class="wallet-box">
         <div class="w-card">
@@ -393,6 +424,11 @@
             <button type="button" class="copy-mini-btn wave-btn" data-cp="09779877940" data-label="Wave Pay">Copy</button>
           </div>
         </div>
+      </div>
+
+      <div class="share-box">
+        <input type="text" id="shareLinkInput" class="share-input" readonly />
+        <button type="button" class="share-action-btn" id="copyShareLinkBtn">Copy Link</button>
       </div>
     </section>
 
@@ -1072,11 +1108,11 @@
       document.body.classList.toggle("night-mode", isNight);
       themeBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
       localStorage.setItem("sz_night_mode", isNight ? "1" : "0");
+      syncShareLinkField();
     }
     themeBtn.addEventListener("click", () => {
       applyTheme(!document.body.classList.contains("night-mode"));
     });
-    applyTheme(localStorage.getItem("sz_night_mode") === "1");
 
     let activeGame = "mlbb";
     let selectedItem = null;
@@ -1119,6 +1155,28 @@
       }
     }
 
+    function buildShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("game", activeGame);
+      url.searchParams.set("server", document.getElementById("serverRegion").value);
+      if (selectedItem) {
+        url.searchParams.set("pkg", selectedItem.title);
+      }
+      const pid = document.getElementById("playerId").value.trim();
+      const zid = document.getElementById("zoneId").value.trim();
+      if (pid) url.searchParams.set("pid", pid);
+      else url.searchParams.delete("pid");
+      if (zid && activeGame === "mlbb") url.searchParams.set("zid", zid);
+      else url.searchParams.delete("zid");
+      url.searchParams.set("theme", document.body.classList.contains("night-mode") ? "night" : "day");
+      return url.toString();
+    }
+
+    function syncShareLinkField() {
+      const input = document.getElementById("shareLinkInput");
+      if (input) input.value = buildShareUrl();
+    }
+
     function updateBottomBar() {
       if (!selectedItem) return;
       const srvKey = document.getElementById("serverRegion").value;
@@ -1127,9 +1185,10 @@
       const gameTag = activeGame === "mlbb" ? "MLBB" : "PUBG";
       document.getElementById("sumTitle").textContent = `${gameTag} • ${srvLabel} • ${selectedItem.title}`;
       document.getElementById("sumPrice").textContent = fmt(sellPrice(selectedItem.cost));
+      syncShareLinkField();
     }
 
-    function renderStore() {
+    function renderStore(preferredPkgTitle) {
       document.getElementById("heroTitle").textContent = activeGame === "mlbb"
         ? "Mobile Legends: Bang Bang"
         : "PUBG Mobile Official UC";
@@ -1179,9 +1238,14 @@
         const gridEl = secDiv.querySelector(".pkg-grid");
         sec.items.forEach((item, itemIdx) => {
           const finalAmt = sellPrice(item.cost);
-          const isFirstSelected = idx === 0 && itemIdx === 0;
+          const isMatched = preferredPkgTitle
+            ? item.title === preferredPkgTitle
+            : (idx === 0 && itemIdx === 0);
+          if (isMatched) selectedItem = item;
+
           const card = document.createElement("div");
-          card.className = "pkg-card" + (isFirstSelected ? " active" : "");
+          card.className = "pkg-card" + (isMatched ? " active" : "");
+          card.dataset.pkgTitle = item.title;
           card.innerHTML = `
             <div class="top-ribbon">${sec.ribbon}</div>
             <div class="pkg-body">
@@ -1204,6 +1268,12 @@
         });
       });
 
+      if (preferredPkgTitle && selectedItem) {
+        document.querySelectorAll(".pkg-card").forEach((el) => {
+          el.classList.toggle("active", el.dataset.pkgTitle === selectedItem.title);
+        });
+      }
+
       updateBottomBar();
     }
 
@@ -1217,7 +1287,9 @@
       renderStore();
     });
 
-    document.getElementById("serverRegion").addEventListener("change", renderStore);
+    document.getElementById("serverRegion").addEventListener("change", () => renderStore());
+    document.getElementById("playerId").addEventListener("input", syncShareLinkField);
+    document.getElementById("zoneId").addEventListener("input", syncShareLinkField);
 
     async function copyText(text) {
       try {
@@ -1231,6 +1303,22 @@
         document.body.removeChild(ta);
       }
     }
+
+    async function handleShareLink() {
+      const link = buildShareUrl();
+      document.getElementById("shareLinkInput").value = link;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "SafeZone Gaming Store", url: link });
+          return;
+        } catch {}
+      }
+      await copyText(link);
+      showToast("Share Link Copy ပြီးပါပြီ");
+    }
+
+    document.getElementById("topShareBtn").addEventListener("click", handleShareLink);
+    document.getElementById("copyShareLinkBtn").addEventListener("click", handleShareLink);
 
     document.querySelectorAll(".copy-mini-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -1278,8 +1366,33 @@
       e.currentTarget.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderText())}`;
     });
 
+    // URL Parameter မှ Share Link အခြေအနေ ပြန်ဖတ်ခြင်း
+    const params = new URLSearchParams(window.location.search);
+    const paramTheme = params.get("theme");
+    if (paramTheme === "night") applyTheme(true);
+    else if (paramTheme === "day") applyTheme(false);
+    else applyTheme(localStorage.getItem("sz_night_mode") === "1");
+
+    const paramGame = params.get("game");
+    if (paramGame === "pubg" || paramGame === "mlbb") {
+      activeGame = paramGame;
+      document.querySelectorAll(".game-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.game === activeGame);
+      });
+    }
+
     populateServerOptions();
-    renderStore();
+
+    const paramServer = params.get("server");
+    const currentMap = activeGame === "mlbb" ? MLBB_DATA : PUBG_DATA;
+    if (paramServer && currentMap[paramServer]) {
+      document.getElementById("serverRegion").value = paramServer;
+    }
+
+    if (params.get("pid")) document.getElementById("playerId").value = params.get("pid");
+    if (params.get("zid")) document.getElementById("zoneId").value = params.get("zid");
+
+    renderStore(params.get("pkg") || "");
   </script>
 </body>
 </html>
