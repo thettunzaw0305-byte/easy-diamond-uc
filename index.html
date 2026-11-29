@@ -14,7 +14,6 @@
       --primary-glow: rgba(59, 130, 246, 0.35);
       --accent: #06b6d4;
       --success: #10b981;
-      --warning: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
@@ -40,7 +39,7 @@
       padding: 16px;
     }
 
-    /* Top Header */
+    /* Header */
     .header {
       display: flex;
       align-items: center;
@@ -111,7 +110,7 @@
       white-space: nowrap;
     }
 
-    /* Hero Banner */
+    /* Hero */
     .hero-card {
       background: linear-gradient(135deg, #172554 0%, #0f172a 70%, #091326 100%);
       border: 1px solid rgba(59, 130, 246, 0.28);
@@ -170,7 +169,6 @@
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
-      transition: transform 0.15s ease;
     }
 
     .tg-quick-btn.admin {
@@ -225,18 +223,11 @@
     .section-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 12px;
       color: #fff;
-    }
-
-    .section-title-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .step-num {
@@ -396,8 +387,8 @@
       flex-shrink: 0;
     }
 
-    /* How to Buy Guide */
-    .guide-list {
+    /* Guide & Rules Lists */
+    .info-list {
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -406,14 +397,14 @@
       color: #cbd5e1;
     }
 
-    .guide-list li {
+    .info-list li {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
     }
 
-    .guide-list strong {
+    .info-list strong {
       color: #fff;
     }
 
@@ -543,7 +534,7 @@
       </div>
     </header>
 
-    <!-- Hero Banner -->
+    <!-- Hero -->
     <div class="hero-card">
       <div class="hero-title" id="heroGameTitle">Mobile Legends: Bang Bang</div>
       <div class="hero-desc">Game ID နဲ့ Server မှန်အောင်ဖြည့်၊ Package ရွေးပြီး Telegram မှတစ်ဆင့် အမြန်ဆုံး ဝယ်ယူနိုင်ပါတယ်။</div>
@@ -552,10 +543,10 @@
         <span id="statusText">ဈေးနှုန်းစာရင်းများ ချိတ်ဆက်နေပါသည်...</span>
       </div>
       <div class="tg-links-row">
-        <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgAdminLink" class="tg-quick-btn admin">
+        <a href="#" target="_blank" id="tgAdminLink" class="tg-quick-btn admin">
           ✈️ Telegram Admin
         </a>
-        <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgChannelLink" class="tg-quick-btn channel">
+        <a href="#" target="_blank" id="tgChannelLink" class="tg-quick-btn channel">
           📢 Telegram Channel
         </a>
       </div>
@@ -574,10 +565,8 @@
     <!-- Step 1: Account Info -->
     <div class="section-card">
       <div class="section-header">
-        <div class="section-title-left">
-          <span class="step-num">1</span>
-          <span>အကောင့်အချက်အလက် ဖြည့်ပါ</span>
-        </div>
+        <span class="step-num">1</span>
+        <span>အကောင့်အချက်အလက် ဖြည့်ပါ</span>
       </div>
       <div class="form-grid">
         <div class="form-row-2" id="mlbbInputs">
@@ -606,10 +595,8 @@
     <!-- Step 2: Packages -->
     <div class="section-card">
       <div class="section-header">
-        <div class="section-title-left">
-          <span class="step-num">2</span>
-          <span>Package ရွေးချယ်ပါ</span>
-        </div>
+        <span class="step-num">2</span>
+        <span>Package ရွေးချယ်ပါ</span>
       </div>
       <div class="pkg-grid" id="packageGrid">
         <div class="empty-state">Google Sheet မှ ဈေးနှုန်းများ ရယူနေပါသည်...</div>
@@ -619,30 +606,40 @@
     <!-- Step 3: Payment Info -->
     <div class="section-card">
       <div class="section-header">
-        <div class="section-title-left">
-          <span class="step-num">3</span>
-          <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
-        </div>
+        <span class="step-num">3</span>
+        <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
       </div>
       <p style="font-size: 12px; color: var(--text-muted);">
-        အောက်ပါ ဖုန်းနံပါတ်များသို့ ငွေလွှဲပြီး ပြေစာ Screenshot နှင့်အတူ Telegram Admin ထံ ပို့ပေးပါ။
+        ငွေလွှဲပြီးနောက် Transaction ID ပါဝင်သော ပြေစာ Screenshot ကို သိမ်းဆည်းထားပါ။
       </p>
       <div class="pay-cards" id="paymentCards"></div>
     </div>
 
-    <!-- Step 4: How to Buy Guide -->
+    <!-- Step 4: How to Use -->
     <div class="section-card">
       <div class="section-header">
-        <div class="section-title-left">
-          <span class="step-num">4</span>
-          <span>ဝယ်ယူနည်း လမ်းညွှန်</span>
-        </div>
+        <span class="step-num">4</span>
+        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း လမ်းညွှန်</span>
       </div>
-      <ul class="guide-list">
-        <li><strong>၁။</strong> ဂိမ်း (MLBB / PUBG) ရွေးပြီး Game ID၊ Zone ID နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
-        <li><strong>၂။</strong> ဝယ်လိုသော Package (သို့မဟုတ် 2x Pack) ကို နှိပ်ရွေးပါ။</li>
-        <li><strong>၃။</strong> KPay / WavePay နံပါတ်သို့ ကျသင့်ငွေ လွှဲပြီး ပြေစာ Screenshot ယူထားပါ။</li>
-        <li><strong>၄။</strong> အောက်ခြေက <strong>Telegram မှာဝယ်မယ်</strong> ခလုတ် (သို့မဟုတ် Copy) နှိပ်ပြီး အော်ဒါစာသားနှင့် ပြေစာကို Admin ထံ ပို့လိုက်ပါ။</li>
+      <ul class="info-list">
+        <li><strong>အဆင့် ၁ — ဂိမ်းနှင့် အကောင့်ဖြည့်ခြင်း:</strong> MLBB သို့မဟုတ် PUBG ရွေးချယ်ပြီး User ID / Zone ID (သို့မဟုတ် Player ID) နှင့် Server ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။</li>
+        <li><strong>အဆင့် ၂ — Package ရွေးခြင်း:</strong> ဝယ်လိုသော Package Card ကို နှိပ်ရွေးပါ (2x Pack များကိုလည်း သက်ဆိုင်ရာ Card တွင် ရွေးချယ်နိုင်ပါသည်)။</li>
+        <li><strong>အဆင့် ၃ — ငွေလွှဲခြင်း:</strong> KBZPay သို့မဟုတ် WavePay နံပါတ်ကို Copy ကူး၍ ကျသင့်ငွေအတိအကျ လွှဲပြီး ပြေစာ Screenshot ရိုက်ထားပါ။</li>
+        <li><strong>အဆင့် ၄ — အော်ဒါပို့ခြင်း:</strong> အောက်ခြေ Checkout Bar မှ <strong>Telegram မှာဝယ်မယ်</strong> (သို့မဟုတ် <strong>Copy</strong>) နှိပ်ပြီး အော်ဒါစာသားနှင့် ပြေစာ Screenshot ကို Admin ထံ တိုက်ရိုက်ပို့ပါ။</li>
+      </ul>
+    </div>
+
+    <!-- Step 5: Terms & Rules -->
+    <div class="section-card">
+      <div class="section-header">
+        <span class="step-num">5</span>
+        <span>ဝယ်ယူမှု စည်းကမ်းချက်များ</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>ID မှန်ကန်မှု:</strong> ဝယ်သူဘက်မှ ဖြည့်သွင်းလိုက်သော User ID / Zone ID / Player ID မှားယွင်းမှုကြောင့် အခြားအကောင့်သို့ ဝင်သွားပါက ပြန်လည်ပြင်ဆင်ခြင်း၊ ပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။</li>
+        <li><strong>ငွေလွှဲပြေစာ:</strong> ငွေလွှဲပြေစာ Screenshot မပါဘဲ အော်ဒါစစ်ဆေးပေးခြင်း မပြုလုပ်ပါ။</li>
+        <li><strong>Top-Up ကြာချိန်:</strong> ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ထည့်သွင်းပေးပြီး Server / Network အခြေအနေအရ အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။</li>
+        <li><strong>ဈေးနှုန်းပြောင်းလဲမှု:</strong> ဂိမ်းဈေးကွက်နှင့် ငွေလဲနှုန်းအလိုက် ဈေးနှုန်းများ အပြောင်းအလဲ ရှိနိုင်ပါသည်။</li>
       </ul>
     </div>
 
@@ -661,7 +658,7 @@
         <div class="final-price" id="sumPrice">0 ကျပ်</div>
         <div class="checkout-actions">
           <button type="button" class="btn-copy-order" onclick="copyOrderText()">📋 Copy</button>
-          <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgOrderBtn" class="btn-tg-order" onclick="handleOrderClick(event)">
+          <a href="#" target="_blank" id="tgOrderBtn" class="btn-tg-order" onclick="handleOrderClick(event)">
             ✈️ Telegram မှာဝယ်မယ်
           </a>
         </div>
@@ -670,16 +667,15 @@
   </div>
 
   <script>
-    // ====== STORE SETTINGS (လိုအပ်သလို ကိုယ်တိုင် ပြင်နိုင်သည်) ======
     const TG_USERNAME = "safezonegamingofficial";
-    const TG_CHANNEL_USERNAME = "safezonegamingofficial"; // Channel username ရှိရင် ပြောင်းထည့်ပါ
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
+    const TG_CHANNEL_USERNAME = "safezonegamingofficial";
 
     const PAY_ACCOUNTS = [
-      { method: "💙 KBZPay (KPay)", number: "09-XXXXXXXXX", holder: "SafeZone Gaming Store" },
-      { method: "💛 WavePay", number: "09-XXXXXXXXX", holder: "SafeZone Gaming Store" }
+      { method: "💙 KBZPay (KPay)", number: "09779877940", holder: "Thet Tun Zaw" },
+      { method: "💛 WavePay", number: "09779877940", holder: "Thet Tun Zaw" }
     ];
-    // ================================================================
+
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
 
     let allItems = [];
     let currentGame = "MLBB";
@@ -687,7 +683,7 @@
 
     function renderPaymentCards() {
       const container = document.getElementById("paymentCards");
-      container.innerHTML = PAY_ACCOUNTS.map((acc, index) => `
+      container.innerHTML = PAY_ACCOUNTS.map(acc => `
         <div class="pay-box">
           <div>
             <div class="pay-label">${acc.method}</div>
