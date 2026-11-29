@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeZone Gaming Store — Prototype</title>
+  <title>SafeZone Gaming Store</title>
   <style>
     :root {
       --bg: #f6f3fa;
@@ -13,6 +13,7 @@
       --lime-footer: #c7f464;
       --lime-border: #9ad82e;
       --card-bg: #ffffff;
+      --sub-box: #faf7ff;
       --line: #e2dce8;
       --text: #1e152b;
       --muted: #5c5368;
@@ -20,6 +21,28 @@
       --green-cta: #16a34a;
       --kbz-blue: #2563eb;
       --wave-yellow: #ca8a04;
+      --price-strip-bg: #fff7ed;
+      --price-strip-line: #ffedd5;
+      --brand-box-bg: #f5effb;
+    }
+
+    body.night-mode {
+      --bg: #0f0a19;
+      --purple-dark: #190633;
+      --purple-mid: #2b0d54;
+      --purple-btn: #7c3aed;
+      --lime-footer: #1a2e05;
+      --lime-border: #3f6212;
+      --card-bg: #1a1229;
+      --sub-box: #241938;
+      --line: #31234a;
+      --text: #f5f3ff;
+      --muted: #c4b5fd;
+      --pink-price: #f472b6;
+      --green-cta: #22c55e;
+      --price-strip-bg: #241636;
+      --price-strip-line: #3b2457;
+      --brand-box-bg: #140d21;
     }
 
     * {
@@ -35,7 +58,8 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 128px;
+      padding-bottom: 132px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .top-nav {
@@ -45,7 +69,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -57,13 +81,27 @@
     .nav-brand { font-size: 16px; font-weight: 900; letter-spacing: 0.4px; }
     .nav-sub { font-size: 11px; color: #e9d5ff; }
 
+    .nav-right { display: flex; align-items: center; gap: 6px; }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .nav-pill {
       background: #ffffff;
       color: var(--purple-dark);
       text-decoration: none;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -89,8 +127,8 @@
     .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
 
     .game-switch-bar { display: flex; gap: 8px; margin-bottom: 14px; }
-    .game-btn { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
-    .game-btn.active { background: var(--purple-dark); color: #ffffff; border-color: var(--purple-dark); }
+    .game-btn { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card-bg); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .game-btn.active { background: var(--purple-dark); color: #ffffff; border-color: var(--purple-btn); }
 
     .step-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(30,21,43,0.05); }
     .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -99,54 +137,176 @@
 
     .id-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-bottom: 12px; }
     .id-row.single-col { grid-template-columns: 1fr; }
-    .id-input { width: 100%; padding: 12px 13px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 15px; font-weight: 700; color: var(--text); background: #ffffff; outline: none; }
-    .id-input:focus { border-color: var(--purple-btn); box-shadow: 0 0 0 3px rgba(109,40,217,0.14); }
+    .id-input { width: 100%; padding: 12px 13px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 15px; font-weight: 700; color: var(--text); background: var(--sub-box); outline: none; }
+    .id-input:focus { border-color: var(--purple-btn); box-shadow: 0 0 0 3px rgba(109,40,217,0.16); }
 
-    .server-select { width: 100%; padding: 12px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 800; color: var(--text); background: #ffffff; margin-bottom: 12px; outline: none; }
-    .help-box { font-size: 12.5px; line-height: 1.65; color: var(--muted); background: #faf7ff; border: 1px solid #ede9fe; border-radius: 12px; padding: 12px; }
+    .server-select { width: 100%; padding: 12px 10px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 800; color: var(--text); background: var(--sub-box); margin-bottom: 12px; outline: none; }
+    .help-box { font-size: 12.5px; line-height: 1.7; color: var(--muted); background: var(--sub-box); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 
     .quick-filter-title { font-size: 14.5px; font-weight: 900; margin-bottom: 10px; color: var(--text); }
     .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .jump-chip { display: flex; align-items: center; gap: 6px; background: #ffffff; border: 1.5px solid #d8b4fe; border-radius: 12px; padding: 10px 8px; text-align: left; font-size: 12px; font-weight: 800; color: var(--text); cursor: pointer; }
-    .jump-chip.selected { border-color: var(--purple-btn); background: #f3e8ff; color: var(--purple-dark); }
+    .jump-chip { display: flex; align-items: center; gap: 6px; background: var(--sub-box); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: left; font-size: 12px; font-weight: 800; color: var(--text); cursor: pointer; }
+    .jump-chip.selected { border-color: var(--purple-btn); background: rgba(124, 58, 237, 0.16); }
 
-    .cat-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ece6f2; border-radius: 12px; }
-    .cat-heading { font-size: 15px; font-weight: 900; color: var(--purple-dark); margin-bottom: 4px; }
+    .cat-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); border-radius: 12px; }
+    .cat-heading { font-size: 15px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
     .cat-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
 
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .pkg-card { position: relative; background: #ffffff; border: 1.5px solid #e2dce8; border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
-    .pkg-card.active { border: 2px solid var(--purple-btn); box-shadow: 0 0 0 3px rgba(109,40,217,0.16); }
-    .top-ribbon { background: #a855f7; color: #ffffff; font-size: 10.5px; font-weight: 800; text-align: center; padding: 4px 6px; }
+    .pkg-card { position: relative; background: var(--card-bg); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+    .pkg-card.active { border: 2px solid var(--purple-btn); box-shadow: 0 0 0 3px rgba(109,40,217,0.18); }
+    .top-ribbon { background: var(--purple-btn); color: #ffffff; font-size: 10.5px; font-weight: 800; text-align: center; padding: 4px 6px; }
     .pkg-body { padding: 12px 10px 8px; text-align: center; }
     .pkg-name { font-size: 14px; font-weight: 900; color: var(--text); line-height: 1.3; }
     .pkg-bonus { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .pkg-art { font-size: 26px; margin: 8px auto 2px; line-height: 1; }
-    .pkg-price-box { background: #fff7ed; border-top: 1px solid #ffedd5; padding: 8px 10px; text-align: right; }
+    .pkg-price-box { background: var(--price-strip-bg); border-top: 1px solid var(--price-strip-line); padding: 8px 10px; text-align: right; }
     .pkg-price { font-size: 15px; font-weight: 900; color: var(--pink-price); }
 
     .wallet-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
-    .w-card { border-radius: 12px; padding: 12px; border: 1.5px solid; }
-    .w-card.kpay { background: #eff6ff; border-color: #93c5fd; }
-    .w-card.wave { background: #fefce8; border-color: #fde047; }
-    .w-label { font-size: 13px; font-weight: 900; color: var(--purple-dark); }
+    .w-card { border-radius: 12px; padding: 12px; border: 1.5px solid var(--line); background: var(--sub-box); }
+    .w-label { font-size: 13px; font-weight: 900; color: var(--text); }
     .w-acc { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
-    .w-line { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 10px; font-size: 13.5px; font-weight: 800; }
+    .w-line { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13.5px; font-weight: 800; color: var(--text); }
     .copy-mini-btn { color: #ffffff; border: none; border-radius: 6px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .copy-mini-btn.kpay-btn { background: var(--kbz-blue); }
     .copy-mini-btn.wave-btn { background: var(--wave-yellow); }
 
-    .lime-footer { background: var(--lime-footer); color: #161813; padding: 22px 16px; border-top: 2px solid var(--lime-border); }
-    .footer-inner { max-width: 780px; margin: 0 auto; }
-    .contact-pill-btn { display: inline-flex; align-items: center; gap: 6px; background: #d9f99d; color: #14532d; border: 1.5px solid #65a30d; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 800; text-decoration: none; }
+    .info-article {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      line-height: 1.8;
+      font-size: 13.5px;
+      color: var(--text);
+    }
 
-    .bottom-checkout { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #ddd6fe; box-shadow: 0 -6px 20px rgba(30,21,43,0.14); padding: 10px 14px 12px; z-index: 50; }
+    .info-article h2 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .info-article p { margin-bottom: 10px; color: var(--muted); }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--text);
+      border: none;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .faq-content {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item.open .faq-content { display: block; padding-top: 12px; }
+
+    .lime-footer {
+      background: var(--lime-footer);
+      color: var(--text);
+      padding: 22px 16px;
+      border-top: 2px solid var(--lime-border);
+    }
+
+    .footer-inner { max-width: 780px; margin: 0 auto; }
+    .footer-block { margin-bottom: 16px; }
+    .footer-title { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+    .contact-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1.5px solid var(--lime-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .country-box {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-row { display: flex; gap: 10px; margin-top: 8px; }
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .brand-bottom {
+      background: var(--brand-box-bg);
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .brand-bottom p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .legal-line { font-size: 11px; color: var(--muted); line-height: 1.6; max-width: 640px; margin: 0 auto 14px; }
+
+    .bottom-checkout {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgba(30,21,43,0.16);
+      padding: 10px 14px 12px;
+      z-index: 50;
+    }
+
     .checkout-inner { max-width: 780px; margin: 0 auto; }
     .checkout-summary { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .checkout-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .final-price { font-size: 20px; font-weight: 900; color: var(--pink-price); }
     .checkout-actions { display: flex; gap: 7px; }
-    .btn-copy-order { background: #f3e8ff; color: var(--purple-dark); border: 1.5px solid #c084fc; border-radius: 999px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-copy-order { background: var(--sub-box); color: var(--text); border: 1.5px solid var(--purple-btn); border-radius: 999px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-pay-now { background: var(--green-cta); color: #ffffff; text-decoration: none; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 900; }
 
     .toast { position: fixed; top: 64px; right: 14px; background: var(--purple-dark); color: #ffffff; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 100; }
@@ -161,21 +321,24 @@
       <img id="navLogo" alt="SafeZone Logo" class="nav-logo" />
       <div>
         <div class="nav-brand">SafeZone Store</div>
-        <div class="nav-sub">Prototype Price &amp; Order Preview</div>
+        <div class="nav-sub">Instant Top-Up Myanmar</div>
       </div>
     </div>
-    <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="nav-pill">@safezonegamingofficial</a>
+    <div class="nav-right">
+      <button type="button" class="theme-btn" id="themeToggleBtn">🌙 Night</button>
+      <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="nav-pill">@safezonegamingofficial</a>
+    </div>
   </header>
 
   <main class="wrap">
     <div class="hero-card">
       <img id="heroThumb" alt="Game Banner" class="hero-thumb" />
       <div>
-        <span class="hero-tag">PROTOTYPE</span>
+        <span class="hero-tag">TRENDING</span>
         <div class="hero-title" id="heroTitle">Mobile Legends: Bang Bang</div>
         <div class="hero-stat">
           <span class="dot-live"></span>
-          <span>အမြတ်ထည့်တွက်ပြီး ငယ်စဉ်ကြီးလိုက် စီထားပါသည်။</span>
+          <span>လွန်ခဲ့သောတစ်နာရီတွင် ဝယ်ယူမှုများ ပုံမှန်ဝင်နေပါသည်။</span>
         </div>
       </div>
     </div>
@@ -188,7 +351,7 @@
     <section class="step-card">
       <div class="step-head">
         <div class="step-num">1</div>
-        <div class="step-title">အသုံးပြုသူ ID နှင့် Server ရွေးချယ်ပါ</div>
+        <div class="step-title">အသုံးပြုသူ ID ထည့်သွင်းပါ</div>
       </div>
       <div class="id-row" id="idRowBox">
         <input type="text" id="playerId" class="id-input" placeholder="Player ID (ဥပမာ - 29306623)" inputmode="numeric" />
@@ -201,9 +364,9 @@
     <section class="step-card">
       <div class="step-head">
         <div class="step-num">2</div>
-        <div class="step-title">Package ရွေးချယ်ပါ (ငယ်စဉ်ကြီးလိုက်)</div>
+        <div class="step-title">ငွေဖြည့်သွင်းမည် ကိုရွေးချယ်ပါ</div>
       </div>
-      <div class="quick-filter-title">အမျိုးအစားအလိုက် သွားရန်</div>
+      <div class="quick-filter-title">အရာအားလုံးကိုအရောက်ရှာဖွေပါ</div>
       <div class="quick-grid" id="quickJumpGrid"></div>
       <div id="sectionsContainer"></div>
     </section>
@@ -214,7 +377,7 @@
         <div class="step-title">ငွေပေးချေရန် Wallet (KBZ Pay / Wave Pay)</div>
       </div>
       <div class="wallet-box">
-        <div class="w-card kpay">
+        <div class="w-card">
           <div class="w-label">KBZ Pay</div>
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
@@ -222,7 +385,7 @@
             <button type="button" class="copy-mini-btn kpay-btn" data-cp="09779877940" data-label="KBZ Pay">Copy</button>
           </div>
         </div>
-        <div class="w-card wave">
+        <div class="w-card">
           <div class="w-label">Wave Pay</div>
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
@@ -232,15 +395,79 @@
         </div>
       </div>
     </section>
+
+    <article class="info-article">
+      <h2>SafeZone Store - မြန်မာနိုင်ငံတွင် ဂိမ်း Diamond / UC ဝယ်ယူရန် အကောင်းဆုံး နည်းလမ်း။</h2>
+      <p>
+        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond၊ UC၊ Pass နှင့် Pack များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ဝယ်ယူနိုင်ပါသည်။
+      </p>
+      <p>
+        ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။ Package မှားဝယ်မိပါက Top-up မဖြည့်ခင် Admin ထံ ချက်ချင်း ဆက်သွယ် ပြောင်းလဲနိုင်ပါသည်။
+      </p>
+    </article>
+
+    <div class="faq-item open">
+      <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>စိန်ကိုဘယ်လိုဖြည့်မလဲ?</span>
+        <span>⌄</span>
+      </button>
+      <div class="faq-content">
+        ၁။ Server နှင့် သင်၏ Player ID / Server ID ကို မှန်ကန်စွာ ထည့်သွင်းပါ။<br />
+        ၂။ ဝယ်ယူလိုသော Package ကို ရွေးချယ်ပါ။<br />
+        ၃။ KBZ Pay / Wave Pay သို့ ငွေလွှဲပြီး <strong>Copy Order</strong> နှိပ်၍ Telegram (@safezonegamingofficial) သို့ Screenshot နှင့်အတူ ပို့ပေးပါ။
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>ငွေဖြည့်ပြီးနောက် စိန် / UC ဘယ်အချိန် ရရှိမလဲ?</span>
+        <span>⌄</span>
+      </button>
+      <div class="faq-content">
+        ငွေလွှဲပြေစာနှင့် Order စာ လက်ခံရရှိပြီးနောက် အမြန်ဆုံး ဝန်ဆောင်မှုပေးပါသည်။ ပုံမှန်အားဖြင့် မိနစ်အနည်းငယ်အတွင်း ဖြည့်သွင်းပေးပါသည်။
+      </div>
+    </div>
   </main>
 
   <footer class="lime-footer">
     <div class="footer-inner">
-      <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="contact-pill-btn">
-        💬 Admin (@safezonegamingofficial) ↗
-      </a>
+      <div class="footer-block">
+        <div class="footer-title">အကူညီလိုအပ်ပါသလား?</div>
+        <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="contact-pill-btn">
+          💬 ဆက်သွယ်ရန် (@safezonegamingofficial) ↗
+        </a>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-title">နိုင်ငံ</div>
+        <div class="country-box">
+          <span>🇲🇲</span>
+          <span>မြန်မာ (Myanmar)</span>
+        </div>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-title">ကျွန်ုပ်တို့နှင့်အတူ အချိန်နှင့်တပြေးညီ အချက်အလက်များ ရယူပါ။</div>
+        <div class="social-row">
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#0284c7;">✈</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#1877f2;">f</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#db2777;">◎</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#111827;">♪</a>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <div class="brand-bottom">
+    <p>© Copyright SafeZone Gaming Store</p>
+    <p class="legal-line">
+      ဈေးကွက်နှင့် မိတ်ဖက်များ · ဂိမ်းကစားသူများအတွက် · စည်းမျဉ်းဥပဒေများ · သတင်းအချက်အလက်လုံခြုံမှု မူဝါဒ · ငွေလွှဲပြေစာနှင့်အတူ ဝန်ဆောင်မှုပေးပါသည်။
+    </p>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:var(--card-bg);border:1.5px solid var(--line);padding:6px 14px;border-radius:10px;">
+      <img id="footerLogoImg" alt="SafeZone Badge" style="width:26px;height:26px;border-radius:6px;" />
+      <span style="font-weight:900;font-size:15px;letter-spacing:1px;color:var(--text);">SAFEZONE</span>
+    </div>
+  </div>
 
   <div class="bottom-checkout">
     <div class="checkout-inner">
@@ -258,7 +485,6 @@
   <script>
     const TG_USERNAME = "safezonegamingofficial";
 
-    // အရင်းဈေးအလိုက် အမြတ် (Profit) သတ်မှတ်ချက်
     function calcProfit(cost) {
       if (cost < 5000) return 350;
       if (cost < 15000) return 650;
@@ -278,7 +504,6 @@
       return roundTo50(Number(cost) + calcProfit(Number(cost)));
     }
 
-    // ငယ်စဉ်ကြီးလိုက် စီထားသော MLBB အရင်းဈေးစာရင်းများ
     const MLBB_DATA = {
       global: {
         label: "Global Server",
@@ -288,7 +513,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Global Server)",
-            desc: "အရင်းဈေးနည်းမှ များသို့ ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Weekly Elite, Weekly Pass, Monthly Epic နှင့် Twilight Pass များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 3640 },
@@ -302,7 +527,7 @@
             jumpLabel: "2x Bonus",
             jumpIcon: "💎",
             title: "2x Diamond & Bonus Packs (Global Server)",
-            desc: "ပမာဏ ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus နှင့် Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 5 Diamond", sub: "Bonus Pack", cost: 3640 },
@@ -327,8 +552,8 @@
             id: "mlbb-global-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Global Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "11 Diamond မှ 9288 Diamond အထိ ငယ်စဉ်ကြီးလိုက်။",
+            title: "Diamonds (Global Server)",
+            desc: "11 Diamond မှ 9288 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "11 Diamond", sub: "Diamond", cost: 1350 },
@@ -364,8 +589,8 @@
             id: "mlbb-mm-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Myanmar Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "202 Diamond မှ 8796 Diamond အထိ။",
+            title: "Diamonds (Myanmar Server)",
+            desc: "202 Diamond မှ 8796 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "202 Diamond", sub: "Diamond", cost: 14950 },
@@ -388,7 +613,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Malaysia Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Malaysia Server Pass Package များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 5100 },
@@ -402,7 +627,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Malaysia Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -415,8 +640,8 @@
             id: "mlbb-my-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Malaysia Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "14 Diamond မှ 7502 Diamond အထိ။",
+            title: "Diamonds (Malaysia Server)",
+            desc: "14 Diamond မှ 7502 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "14 Diamond", sub: "Diamond", cost: 1290 },
@@ -443,7 +668,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Philippines Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Philippines Server Pass Package များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 4590 },
@@ -457,7 +682,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Philippines Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 4650 },
@@ -470,8 +695,8 @@
             id: "mlbb-ph-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Philippines Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "11 Diamond မှ 6042 Diamond အထိ။",
+            title: "Diamonds (Philippines Server)",
+            desc: "11 Diamond မှ 6042 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "11 Diamond", sub: "Diamond", cost: 960 },
@@ -496,7 +721,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Singapore Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Singapore Server Pass Package များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 5100 },
@@ -509,7 +734,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Singapore Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -522,8 +747,8 @@
             id: "mlbb-sg-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Singapore Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "14 Diamond မှ 7502 Diamond အထိ။",
+            title: "Diamonds (Singapore Server)",
+            desc: "14 Diamond မှ 7502 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "14 Diamond", sub: "Diamond", cost: 1290 },
@@ -549,7 +774,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Indonesia Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Indonesia Server Pass Package များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 4990 },
@@ -563,7 +788,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Indonesia Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 4990 },
@@ -576,8 +801,8 @@
             id: "mlbb-id-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Indonesia Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "5 Diamond မှ 4830 Diamond အထိ။",
+            title: "Diamonds (Indonesia Server)",
+            desc: "5 Diamond မှ 4830 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "5 Diamond", sub: "Diamond", cost: 510 },
@@ -607,7 +832,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Russia Server)",
-            desc: "Weekly Pass",
+            desc: "Weekly Pass Package",
             ribbon: "PASS",
             items: [{ title: "Weekly Pass", sub: "Pass", cost: 10690 }]
           },
@@ -616,7 +841,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Russia Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5320 },
@@ -629,8 +854,8 @@
             id: "mlbb-ru-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Russia Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "35 Diamond မှ 6000 Diamond အထိ။",
+            title: "Diamonds (Russia Server)",
+            desc: "35 Diamond မှ 6000 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "35 Diamond", sub: "Diamond", cost: 3420 },
@@ -650,7 +875,7 @@
             jumpLabel: "Passes",
             jumpIcon: "🎟️",
             title: "Passes (Turkey Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "Turkey Server Pass Package များ။",
             ribbon: "PASS",
             items: [
               { title: "Weekly Elite", sub: "Pass", cost: 4480 },
@@ -664,7 +889,7 @@
             jumpLabel: "2x Diamond",
             jumpIcon: "💎",
             title: "2x Diamond (Turkey Server)",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            desc: "2x Bonus Pack များ။",
             ribbon: "2X BONUS",
             items: [
               { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -677,8 +902,8 @@
             id: "mlbb-tr-dm",
             jumpLabel: "Diamonds",
             jumpIcon: "💎",
-            title: "Diamonds (Turkey Server — ငယ်စဉ်ကြီးလိုက်)",
-            desc: "16 Diamond မှ 6146 Diamond အထိ။",
+            title: "Diamonds (Turkey Server)",
+            desc: "16 Diamond မှ 6146 Diamond အထိ Package များ။",
             ribbon: "DIAMOND",
             items: [
               { title: "16 Diamond", sub: "Diamond", cost: 1290 },
@@ -696,7 +921,6 @@
       }
     };
 
-    // ငယ်စဉ်ကြီးလိုက် စီထားသော PUBG UC စာရင်းများ
     const PUBG_DATA = {
       global: {
         label: "Global Server",
@@ -705,8 +929,8 @@
             id: "pubg-global-uc",
             jumpLabel: "Global UC",
             jumpIcon: "🪙",
-            title: "Global Server UC (ငယ်စဉ်ကြီးလိုက်)",
-            desc: "60 UC မှ 8100 UC အထိ။",
+            title: "Global Server UC",
+            desc: "60 UC မှ 8100 UC အထိ Package များ။",
             ribbon: "GLOBAL UC",
             items: [
               { title: "60 UC", sub: "Global UC", cost: 4990 },
@@ -721,8 +945,8 @@
             id: "pubg-global-bonus",
             jumpLabel: "Bonus Packs",
             jumpIcon: "🎁",
-            title: "300+25 ~ 6000+2100 UC Packs",
-            desc: "ငယ်စဉ်ကြီးလိုက်။",
+            title: "Bonus UC Packs",
+            desc: "300+25 UC မှ 6000+2100 UC အထိ Pack များ။",
             ribbon: "UC PACK",
             items: [
               { title: "300+25 UC", sub: "Bonus Pack", cost: 25312 },
@@ -741,8 +965,8 @@
             id: "pubg-wow",
             jumpLabel: "WOW Coin",
             jumpIcon: "✨",
-            title: "WOW Coin (ငယ်စဉ်ကြီးလိုက်)",
-            desc: "60 WOW Coin မှ 8100 WOW Coin အထိ။",
+            title: "WOW Coin",
+            desc: "60 WOW Coin မှ 8100 WOW Coin အထိ Package များ။",
             ribbon: "WOW COIN",
             items: [
               { title: "60 WOW Coin", sub: "WOW Coin", cost: 5040 },
@@ -762,8 +986,8 @@
             id: "pubg-pass",
             jumpLabel: "Pass & Prime",
             jumpIcon: "🎟️",
-            title: "Pass, Packs & Prime (ငယ်စဉ်ကြီးလိုက်)",
-            desc: "အရင်းဈေးနည်းမှ များသို့။",
+            title: "Pass, Packs & Prime",
+            desc: "Elite Pass, Prime, Prime Plus နှင့် Special Pack များ။",
             ribbon: "PASS / PRIME",
             items: [
               { title: "First Purchase Pack", sub: "Pack", cost: 4930 },
@@ -794,8 +1018,8 @@
             id: "pubg-risk",
             jumpLabel: "Risk ID UC",
             jumpIcon: "🛡️",
-            title: "For Risk ID (ငယ်စဉ်ကြီးလိုက်)",
-            desc: "60 UC မှ 8100 UC အထိ။",
+            title: "For Risk ID",
+            desc: "Risk ID အတွက် UC Package များ။",
             ribbon: "RISK ID",
             items: [
               { title: "60 UC (Risk ID)", sub: "Risk ID", cost: 5100 },
@@ -815,8 +1039,8 @@
             id: "pubg-tw",
             jumpLabel: "Taiwan UC",
             jumpIcon: "🇹🇼",
-            title: "Taiwan Server UC (ငယ်စဉ်ကြီးလိုက်)",
-            desc: "63 UC မှ 8400 UC အထိ။",
+            title: "Taiwan Server UC",
+            desc: "Taiwan Server UC Package များ။",
             ribbon: "TAIWAN UC",
             items: [
               { title: "63 UC", sub: "Taiwan UC", cost: 4970 },
@@ -841,6 +1065,18 @@
 
     document.getElementById("navLogo").src = LOGO_SVG;
     document.getElementById("heroThumb").src = LOGO_SVG;
+    document.getElementById("footerLogoImg").src = LOGO_SVG;
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(isNight) {
+      document.body.classList.toggle("night-mode", isNight);
+      themeBtn.textContent = isNight ? "☀️ Day" : "🌙 Night";
+      localStorage.setItem("sz_night_mode", isNight ? "1" : "0");
+    }
+    themeBtn.addEventListener("click", () => {
+      applyTheme(!document.body.classList.contains("night-mode"));
+    });
+    applyTheme(localStorage.getItem("sz_night_mode") === "1");
 
     let activeGame = "mlbb";
     let selectedItem = null;
@@ -873,11 +1109,13 @@
       if (isMlbb) {
         idRowBox.classList.remove("single-col");
         zoneInput.style.display = "block";
-        helpText.innerHTML = "MLBB အတွက် <strong>Player ID</strong> နှင့် <strong>Server ID</strong> ထည့်ပြီး Server ရွေးချယ်ပါ။";
+        helpText.innerHTML =
+          'သင်၏ အသုံးပြုသူ ID ကို ကြည့်ရှုနိုင်ရန်အတွက် ဂိမ်းအတွင်း ပင်မမျက်နှာပြင်၏ အပေါ်ဘက် ဘယ်ဘက်ထောင့်ရှိ ကိုယ်စားပြုပုံကို နှိပ်လိုက်ပါ။ ထို့နောက် "အခြေခံအချက်အလက်" သို့ သွားပါ။ ဥပမာ- <strong>12345678(1234)</strong>။';
       } else {
         idRowBox.classList.add("single-col");
         zoneInput.style.display = "none";
-        helpText.innerHTML = "PUBG Mobile အတွက် <strong>Player ID</strong> ထည့်ပြီး Server / Category ရွေးချယ်ပါ။";
+        helpText.innerHTML =
+          "PUBG Mobile အတွက် သင်၏ <strong>Player ID</strong> ကိုသာ မှန်ကန်စွာ ထည့်သွင်းပါ။ လိုအပ်သော Category / Server ကို ရွေးချယ်နိုင်ပါသည်။";
       }
     }
 
@@ -894,7 +1132,7 @@
     function renderStore() {
       document.getElementById("heroTitle").textContent = activeGame === "mlbb"
         ? "Mobile Legends: Bang Bang"
-        : "PUBG Mobile UC & Packs";
+        : "PUBG Mobile Official UC";
 
       updateIdFields();
 
