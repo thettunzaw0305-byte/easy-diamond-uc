@@ -32,6 +32,13 @@
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 105px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .wrap {
@@ -44,13 +51,29 @@
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .store-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(74, 222, 128, 0.55);
+      background: #091320;
+      flex: 0 0 auto;
     }
 
     .top h1 {
@@ -390,7 +413,6 @@
       white-space: nowrap;
     }
 
-    /* Guide & Rules */
     .guide-list,
     .rules-list {
       list-style: none;
@@ -535,14 +557,16 @@
 
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>SafeZone Gaming Store</h1>
-        <p>MLBB & PUBG Mobile Top-Up</p>
+      <div class="brand-left">
+        <img src="logo.png" alt="SafeZone Gaming Store Logo" class="store-logo" />
+        <div>
+          <h1>SafeZone Gaming Store</h1>
+          <p>MLBB & PUBG Mobile Top-Up</p>
+        </div>
       </div>
       <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="admin-pill">@safezonegamingofficial</a>
     </div>
 
-    <!-- How to Use -->
     <div class="sec" id="howToUseSection">
       <div class="sec-head">
         <span>ဝယ်ယူနည်း (How to Use)</span>
@@ -568,7 +592,6 @@
       </ul>
     </div>
 
-    <!-- Game Selector -->
     <div class="sec">
       <div class="sec-head">
         <span>ဂိမ်းရွေးချယ်ရန်</span>
@@ -590,7 +613,6 @@
       </div>
     </div>
 
-    <!-- Packages -->
     <div class="sec">
       <div class="sec-head">
         <span id="pkgTitle">ဝယ်ယူလိုသည့် ပမာဏကို နှိပ်ပါ</span>
@@ -599,7 +621,6 @@
       <div class="cards-3col" id="pkgGrid"></div>
     </div>
 
-    <!-- ID Input -->
     <div class="sec">
       <div class="sec-head">
         <span>အကောင့် ID ဖြည့်သွင်းရန်</span>
@@ -624,7 +645,6 @@
       </div>
     </div>
 
-    <!-- Wallets -->
     <div class="sec">
       <div class="sec-head">
         <span>ငွေလွှဲရန် Wallet</span>
@@ -656,7 +676,6 @@
       </div>
     </div>
 
-    <!-- Store Rules -->
     <div class="sec rules-card" id="storeRulesSection">
       <div class="sec-head">
         <span>📌 စည်းကမ်းချက်များ (Store Rules)</span>
@@ -756,17 +775,17 @@
       `)}`
     };
 
-    const STORE = {
-      mlbb: {
+    const STORE = Object.freeze({
+      mlbb: Object.freeze({
         name: "MLBB",
         logo: IMG_ASSETS.mlbbLogo,
         note: "Mobile Legends: Bang Bang",
         subTitle: "Server ခွဲများ (ဘေးသို့ ဆွဲရွှေ့ကြည့်ပါ)",
         hasZone: true,
-        groups: {
-          main: {
+        groups: Object.freeze({
+          main: Object.freeze({
             label: "Main",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 8100, best: true, art: "weekly" },
               { title: "50+5 Diamond", price: 4200, best: true, art: "diamond" },
               { title: "150+15 Diamond", price: 12500, best: true, art: "diamond" },
@@ -797,11 +816,11 @@
               { title: "4394 Diamond", price: 337000, art: "diamond" },
               { title: "5532 Diamond", price: 425000, art: "diamond" },
               { title: "9288 Diamond", price: 705000, art: "diamond" }
-            ]
-          },
-          myanmar: {
+            ])
+          }),
+          myanmar: Object.freeze({
             label: "Myanmar",
-            items: [
+            items: Object.freeze([
               { title: "202 Diamond", price: 16000, best: true, art: "diamond" },
               { title: "404 Diamond", price: 31700, art: "diamond" },
               { title: "829 Diamond", price: 63000, best: true, art: "diamond" },
@@ -810,11 +829,11 @@
               { title: "4362 Diamond", price: 310000, art: "diamond" },
               { title: "6598 Diamond", price: 462000, art: "diamond" },
               { title: "8796 Diamond", price: 618000, art: "diamond" }
-            ]
-          },
-          malaysia: {
+            ])
+          }),
+          malaysia: Object.freeze({
             label: "Malaysia",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 12000, best: true, art: "weekly" },
               { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
               { title: "150+150 (2x)", price: 16100, art: "diamond" },
@@ -835,11 +854,11 @@
               { title: "1446 Diamond", price: 129000, art: "diamond" },
               { title: "2976 Diamond", price: 267500, art: "diamond" },
               { title: "7502 Diamond", price: 655000, art: "diamond" }
-            ]
-          },
-          philippine: {
+            ])
+          }),
+          philippine: Object.freeze({
             label: "Philippine",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 10300, best: true, art: "weekly" },
               { title: "50+50 (2x)", price: 5000, best: true, art: "diamond" },
               { title: "150+150 (2x)", price: 14600, art: "diamond" },
@@ -858,11 +877,11 @@
               { title: "1163 Diamond", price: 95500, art: "diamond" },
               { title: "2398 Diamond", price: 189000, art: "diamond" },
               { title: "6042 Diamond", price: 471000, art: "diamond" }
-            ]
-          },
-          singapore: {
+            ])
+          }),
+          singapore: Object.freeze({
             label: "Singapore",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 12000, best: true, art: "weekly" },
               { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
               { title: "150+150 (2x)", price: 16100, art: "diamond" },
@@ -881,11 +900,11 @@
               { title: "1446 Diamond", price: 134500, art: "diamond" },
               { title: "2976 Diamond", price: 267500, art: "diamond" },
               { title: "7502 Diamond", price: 655000, art: "diamond" }
-            ]
-          },
-          indonesia: {
+            ])
+          }),
+          indonesia: Object.freeze({
             label: "Indonesia",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 10000, best: true, art: "weekly" },
               { title: "50+50 (2x)", price: 5400, best: true, art: "diamond" },
               { title: "150+150 (2x)", price: 16000, art: "diamond" },
@@ -909,11 +928,11 @@
               { title: "875 Diamond", price: 79000, art: "diamond" },
               { title: "2010 Diamond", price: 170500, art: "diamond" },
               { title: "4830 Diamond", price: 408000, art: "diamond" }
-            ]
-          },
-          russia: {
+            ])
+          }),
+          russia: Object.freeze({
             label: "Russia",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 11600, best: true, art: "weekly" },
               { title: "50+50 (2x)", price: 5750, art: "diamond" },
               { title: "150+150 (2x)", price: 17200, art: "diamond" },
@@ -924,20 +943,20 @@
               { title: "1765 Diamond", price: 169500, art: "diamond" },
               { title: "2975 Diamond", price: 282000, art: "diamond" },
               { title: "6000 Diamond", price: 562000, art: "diamond" }
-            ]
-          },
-          turkey: {
+            ])
+          }),
+          turkey: Object.freeze({
             label: "Turkey",
-            items: [
+            items: Object.freeze([
               { title: "Weekly Pass", price: 10900, best: true, art: "weekly" },
               { title: "Twilight Pass", price: 45400, art: "weekly" },
               { title: "Weekly Elite", price: 4900, art: "weekly" },
               { title: "Monthly Epic", price: 23700, art: "weekly" }
-            ]
-          },
-          region: {
+            ])
+          }),
+          region: Object.freeze({
             label: "Region Pack",
-            items: [
+            items: Object.freeze([
               { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
               { title: "150+150 (2x)", price: 16300, art: "diamond" },
               { title: "250+250 (2x)", price: 27100, art: "diamond" },
@@ -951,20 +970,20 @@
               { title: "1041 Diamond", price: 80800, art: "diamond" },
               { title: "2645 Diamond", price: 200000, art: "diamond" },
               { title: "6146 Diamond", price: 455000, art: "diamond" }
-            ]
-          }
-        }
-      },
-      pubg: {
+            ])
+          })
+        })
+      }),
+      pubg: Object.freeze({
         name: "PUBG",
         logo: IMG_ASSETS.pubgLogo,
         note: "PUBG MOBILE Official Top-Up",
         subTitle: "PUBG အမျိုးအစား ရွေးချယ်ရန်",
         hasZone: false,
-        groups: {
-          uc: {
+        groups: Object.freeze({
+          uc: Object.freeze({
             label: "UC",
-            items: [
+            items: Object.freeze([
               { title: "60 UC", price: 5800, best: true, art: "uc" },
               { title: "300+25 UC", price: 28800, best: true, art: "uc" },
               { title: "600+60 UC", price: 57000, best: true, art: "uc" },
@@ -973,22 +992,22 @@
               { title: "3850 UC", price: 262000, art: "uc" },
               { title: "6000+2100 UC", price: 558000, art: "uc" },
               { title: "8100 UC", price: 522000, art: "uc" }
-            ]
-          },
-          wow: {
+            ])
+          }),
+          wow: Object.freeze({
             label: "WOW Coin",
-            items: [
+            items: Object.freeze([
               { title: "60 WOW Coin", price: 5400, best: true, art: "uc" },
               { title: "325 WOW Coin", price: 27800, best: true, art: "uc" },
               { title: "660 WOW Coin", price: 55000, art: "uc" },
               { title: "1800 WOW Coin", price: 136000, art: "uc" },
               { title: "3850 WOW Coin", price: 270000, art: "uc" },
               { title: "8100 WOW Coin", price: 535000, art: "uc" }
-            ]
-          },
-          pass_risk: {
+            ])
+          }),
+          pass_risk: Object.freeze({
             label: "Pass / Prime / Risk ID",
-            items: [
+            items: Object.freeze([
               { title: "Prime (1 Month)", price: 5400, best: true, art: "uc" },
               { title: "Prime (3 Months)", price: 16500, art: "uc" },
               { title: "Prime (6 Months)", price: 31800, art: "uc" },
@@ -1000,11 +1019,28 @@
               { title: "Risk ID — 325 UC", price: 27500, art: "uc" },
               { title: "Risk ID — 660 UC", price: 54500, art: "uc" },
               { title: "Risk ID — 1800 UC", price: 134500, art: "uc" }
-            ]
-          }
-        }
+            ])
+          })
+        })
+      })
+    });
+
+    // Basic deterrent against casual right-click / inspect shortcuts
+    document.addEventListener("contextmenu", (e) => {
+      if (!e.target.closest("input, textarea")) {
+        e.preventDefault();
       }
-    };
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === "U")
+      ) {
+        e.preventDefault();
+      }
+    });
 
     document.addEventListener("DOMContentLoaded", () => {
       const state = {
@@ -1041,7 +1077,8 @@
       }
 
       function currentGroup() {
-        return STORE[state.game].groups[state.sub] || Object.values(STORE[state.game].groups)[0];
+        const g = STORE[state.game] || STORE.mlbb;
+        return g.groups[state.sub] || Object.values(g.groups)[0];
       }
 
       function currentPkg() {
@@ -1050,13 +1087,13 @@
       }
 
       function renderGameBanner() {
-        const g = STORE[state.game];
+        const g = STORE[state.game] || STORE.mlbb;
         gameShowcaseImg.src = g.logo;
         gameShowcaseNote.textContent = g.note;
       }
 
       function renderSub() {
-        const g = STORE[state.game];
+        const g = STORE[state.game] || STORE.mlbb;
         subRowWrap.style.display = "block";
         subLabel.textContent = g.subTitle;
         zidField.style.display = g.hasZone ? "flex" : "none";
@@ -1079,7 +1116,7 @@
       }
 
       function renderPkg() {
-        const g = STORE[state.game];
+        const g = STORE[state.game] || STORE.mlbb;
         const grp = currentGroup();
         const items = grp.items;
 
@@ -1106,7 +1143,7 @@
       }
 
       function renderBottom() {
-        const g = STORE[state.game];
+        const g = STORE[state.game] || STORE.mlbb;
         const grp = currentGroup();
         const p = currentPkg();
         bSub.textContent = `${g.name} [${grp.label}] — ${p.title}`;
@@ -1116,10 +1153,13 @@
       gameRow.addEventListener("click", (e) => {
         const btn = e.target.closest(".tab-btn");
         if (!btn) return;
+        const targetGame = btn.dataset.game;
+        if (!STORE[targetGame]) return;
+
         document.querySelectorAll("#gameRow .tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
-        state.game = btn.dataset.game;
+        state.game = targetGame;
         state.sub = Object.keys(STORE[state.game].groups)[0];
         state.idx = 0;
 
@@ -1150,12 +1190,12 @@
       });
 
       function buildOrderMsg() {
-        const g = STORE[state.game];
+        const g = STORE[state.game] || STORE.mlbb;
         const grp = currentGroup();
         const p = currentPkg();
-        const pid = pidInput.value.trim() || "-";
-        const zid = zidInput.value.trim();
-        const ign = ignManual.value.trim() || "Admin စစ်ဆေးပေးရန်";
+        const pid = pidInput.value.trim().replace(/[^\w-]/g, "") || "-";
+        const zid = zidInput.value.trim().replace(/[^\w-]/g, "");
+        const ign = ignManual.value.trim().slice(0, 40) || "Admin စစ်ဆေးပေးရန်";
 
         return [
           "SafeZone Gaming Store — Order",
