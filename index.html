@@ -18,6 +18,8 @@
       --muted: #5c5368;
       --pink-price: #e91e8c;
       --green-cta: #16a34a;
+      --kbz-blue: #2563eb;
+      --wave-yellow: #ca8a04;
     }
 
     * {
@@ -220,6 +222,10 @@
       margin-bottom: 12px;
     }
 
+    .id-row.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .id-input {
       width: 100%;
       padding: 12px 13px;
@@ -406,7 +412,7 @@
 
     .wallet-box {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-top: 8px;
     }
@@ -418,9 +424,19 @@
       padding: 12px;
     }
 
+    .w-card.kpay {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .w-card.wave {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+
     .w-label {
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 900;
       color: var(--purple-dark);
     }
 
@@ -442,15 +458,23 @@
       font-weight: 800;
     }
 
-    .copy-mini-btn {
+    .copy-app-btn {
       background: var(--purple-btn);
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .copy-app-btn.kpay-btn {
+      background: var(--kbz-blue);
+    }
+
+    .copy-app-btn.wave-btn {
+      background: var(--wave-yellow);
     }
 
     .info-article {
@@ -741,7 +765,7 @@
         <div class="step-title">အသုံးပြုသူ ID ထည့်သွင်းပါ</div>
       </div>
 
-      <div class="id-row">
+      <div class="id-row" id="idRowBox">
         <input type="text" id="playerId" class="id-input" placeholder="Player ID (ဥပမာ - 29306623)" inputmode="numeric" />
         <input type="text" id="zoneId" class="id-input" placeholder="Server ID (2041)" inputmode="numeric" />
       </div>
@@ -755,7 +779,7 @@
         <option value="Indonesia Server">Indonesia Server</option>
       </select>
 
-      <div class="help-box">
+      <div class="help-box" id="idHelpText">
         သင်၏ အသုံးပြုသူ ID ကို ကြည့်ရှုနိုင်ရန်အတွက် ဂိမ်းအတွင်း ပင်မမျက်နှာပြင်၏ အပေါ်ဘက် ဘယ်ဘက်ထောင့်ရှိ ကိုယ်စားပြုပုံကို နှိပ်လိုက်ပါ။ ထို့နောက် "အခြေခံအချက်အလက်" သို့ သွားပါ။ ဥပမာ- <strong>12345678(1234)</strong>။ (Game Name မထည့်နိုင်လည်း Order ပို့နိုင်ပါသည်)။
       </div>
     </section>
@@ -778,20 +802,20 @@
         <div class="step-title">ငွေပေးချေရန် Wallet (KBZ Pay / Wave Pay)</div>
       </div>
       <div class="wallet-box">
-        <div class="w-card">
+        <div class="w-card kpay">
           <div class="w-label">KBZ Pay</div>
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
             <span>09779877940</span>
-            <button type="button" class="copy-mini-btn" data-cp="09779877940">Copy</button>
+            <button type="button" class="copy-app-btn kpay-btn" data-cp="09779877940" data-app="kpay">Copy &amp; ဖွင့်မည်</button>
           </div>
         </div>
-        <div class="w-card">
+        <div class="w-card wave">
           <div class="w-label">Wave Pay</div>
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
             <span>09779877940</span>
-            <button type="button" class="copy-mini-btn" data-cp="09779877940">Copy</button>
+            <button type="button" class="copy-app-btn wave-btn" data-cp="09779877940" data-app="wave">Copy &amp; ဖွင့်မည်</button>
           </div>
         </div>
       </div>
@@ -830,7 +854,7 @@
         <span>⌄</span>
       </button>
       <div class="faq-content">
-        Weekly Diamond Pass နှင့် Bundle အချို့သည် အပတ်စဉ် သို့မဟုတ် လစဉ် ကန့်သတ်အရေအတွက်အတိုင်း ဝယ်ယူဖြည့်သွင်းနိုင်ပါသည်။
+        Weekly Pass နှင့် Bundle အချို့သည် အပတ်စဉ် သို့မဟုတ် လစဉ် ကန့်သတ်အရေအတွက်အတိုင်း ဝယ်ယူဖြည့်သွင်းနိုင်ပါသည်။
       </div>
     </div>
   </main>
@@ -895,6 +919,7 @@
       mlbb: {
         name: "Mobile Legends: Bang Bang",
         short: "MLBB",
+        hasZone: true,
         sections: [
           {
             id: "sec-2x",
@@ -918,6 +943,9 @@
             desc: "Diamond Package များ — ဝယ်ယူလိုသော ပမာဏကို ရွေးချယ်ပါ။",
             ribbon: "INSTANT",
             items: [
+              { title: "11 Diamond", sub: "11 Diamonds", price: 1500 },
+              { title: "22 Diamond", sub: "22 Diamonds", price: 3000 },
+              { title: "42 Diamond", sub: "42 Diamonds", price: 4600 },
               { title: "50+5 Diamond", sub: "55 Diamonds", price: 4200 },
               { title: "150+15 Diamond", sub: "165 Diamonds", price: 12500 },
               { title: "250+25 Diamond", sub: "275 Diamonds", price: 20000 },
@@ -966,6 +994,7 @@
       pubg: {
         name: "PUBG Mobile Official UC",
         short: "PUBG",
+        hasZone: false,
         sections: [
           {
             id: "sec-pubg-uc",
@@ -1020,19 +1049,44 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1500);
+      setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    function updateIdFieldsByGame() {
+      const g = STORE_DATA[activeGame];
+      const idRowBox = document.getElementById("idRowBox");
+      const zoneInput = document.getElementById("zoneId");
+      const serverSelect = document.getElementById("serverRegion");
+      const helpText = document.getElementById("idHelpText");
+
+      if (g.hasZone) {
+        idRowBox.classList.remove("single-col");
+        zoneInput.style.display = "block";
+        serverSelect.style.display = "block";
+        helpText.innerHTML =
+          'သင်၏ အသုံးပြုသူ ID ကို ကြည့်ရှုနိုင်ရန်အတွက် ဂိမ်းအတွင်း ပင်မမျက်နှာပြင်၏ အပေါ်ဘက် ဘယ်ဘက်ထောင့်ရှိ ကိုယ်စားပြုပုံကို နှိပ်လိုက်ပါ။ ထို့နောက် "အခြေခံအချက်အလက်" သို့ သွားပါ။ ဥပမာ- <strong>12345678(1234)</strong>။';
+      } else {
+        idRowBox.classList.add("single-col");
+        zoneInput.style.display = "none";
+        serverSelect.style.display = "none";
+        helpText.innerHTML =
+          "PUBG Mobile အတွက် သင်၏ <strong>Player ID (Character ID)</strong> ကိုသာ မှန်ကန်စွာ ထည့်သွင်းပါ။ (Server မလိုအပ်ပါ)။";
+      }
     }
 
     function updateBottomBar() {
+      const g = STORE_DATA[activeGame];
       const serverVal = document.getElementById("serverRegion").value;
-      document.getElementById("sumTitle").textContent =
-        `${STORE_DATA[activeGame].short} • ${selectedItem.title} (${serverVal})`;
+      document.getElementById("sumTitle").textContent = g.hasZone
+        ? `${g.short} • ${selectedItem.title} (${serverVal})`
+        : `${g.short} • ${selectedItem.title}`;
       document.getElementById("sumPrice").textContent = fmt(selectedItem.price);
     }
 
     function renderGameStore() {
       const g = STORE_DATA[activeGame];
       document.getElementById("heroTitle").textContent = g.name;
+      updateIdFieldsByGame();
 
       const quickGrid = document.getElementById("quickJumpGrid");
       const sectionsContainer = document.getElementById("sectionsContainer");
@@ -1126,24 +1180,51 @@
       }
     }
 
-    document.querySelectorAll(".copy-mini-btn").forEach((btn) => {
+    function openWalletApp(appType, phoneNumber) {
+      const schemeUrls = appType === "kpay"
+        ? ["kbzpay://", "intent://#Intent;scheme=kbzpay;package=com.kbzbank.kpaycustomer;end"]
+        : ["wavepay://", "intent://#Intent;scheme=wavepay;package=com.wave.wavepay;end"];
+
+      showToast(`${phoneNumber} Copy ပြီးပါပြီ — App ဖွင့်နေသည်`);
+
+      let idx = 0;
+      const tryNextScheme = () => {
+        if (idx >= schemeUrls.length) return;
+        const url = schemeUrls[idx++];
+        window.location.href = url;
+        if (idx < schemeUrls.length) {
+          setTimeout(tryNextScheme, 450);
+        }
+      };
+      tryNextScheme();
+    }
+
+    document.querySelectorAll(".copy-app-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        await copyText(btn.dataset.cp);
-        showToast(`${btn.dataset.cp} Copy ကူးပြီးပါပြီ`);
+        const num = btn.dataset.cp;
+        const app = btn.dataset.app;
+        await copyText(num);
+        openWalletApp(app, num);
       });
     });
 
     function buildOrderText() {
+      const g = STORE_DATA[activeGame];
       const pid = document.getElementById("playerId").value.trim() || "-";
       const zid = document.getElementById("zoneId").value.trim() || "-";
       const srv = document.getElementById("serverRegion").value;
-      return [
+      const lines = [
         "SafeZone Gaming Store — Order",
-        `Game: ${STORE_DATA[activeGame].name}`,
-        `Server Region: ${srv}`,
-        `Package: ${selectedItem.title} (${fmt(selectedItem.price)})`,
-        `ID: ${pid} (${zid})`
-      ].join("\n");
+        `Game: ${g.name}`,
+        `Package: ${selectedItem.title} (${fmt(selectedItem.price)})`
+      ];
+      if (g.hasZone) {
+        lines.push(`Server Region: ${srv}`);
+        lines.push(`ID: ${pid} (${zid})`);
+      } else {
+        lines.push(`Player ID: ${pid}`);
+      }
+      return lines.join("\n");
     }
 
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
