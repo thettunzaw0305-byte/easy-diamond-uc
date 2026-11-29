@@ -6,14 +6,15 @@
   <title>SafeZone Gaming Store | MLBB & PUBG Top-Up</title>
   <style>
     :root {
-      --bg-main: #090d16;
+      --bg-main: #070b14;
       --bg-card: #111827;
-      --bg-card-hover: #1a2438;
-      --bg-input: #0f172a;
+      --bg-card-hover: #192338;
+      --bg-input: #0b1220;
       --primary: #3b82f6;
       --primary-glow: rgba(59, 130, 246, 0.35);
       --accent: #06b6d4;
       --success: #10b981;
+      --warning: #f59e0b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
@@ -29,24 +30,25 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      padding-bottom: 110px;
-      line-height: 1.5;
+      padding-bottom: 120px;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* Header */
+    /* Top Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0 18px;
+      gap: 10px;
+      padding: 12px 0 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .brand {
@@ -56,51 +58,70 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 17px;
       color: #fff;
-      box-shadow: 0 4px 14px var(--primary-glow);
+      box-shadow: 0 4px 16px var(--primary-glow);
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      color: #fff;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-share {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .badge-fast {
       background: rgba(16, 185, 129, 0.14);
       color: var(--success);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     /* Hero Banner */
     .hero-card {
-      background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
-      border: 1px solid rgba(59, 130, 246, 0.25);
+      background: linear-gradient(135deg, #172554 0%, #0f172a 70%, #091326 100%);
+      border: 1px solid rgba(59, 130, 246, 0.28);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       margin-bottom: 4px;
       color: #fff;
@@ -121,6 +142,7 @@
       border-radius: 10px;
       font-size: 12px;
       color: #e2e8f0;
+      margin-bottom: 12px;
     }
 
     .status-dot {
@@ -132,12 +154,43 @@
       flex-shrink: 0;
     }
 
-    /* Game Switcher */
+    .tg-links-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tg-quick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+
+    .tg-quick-btn.admin {
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #fff;
+    }
+
+    .tg-quick-btn.channel {
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #cffafe;
+    }
+
+    /* Game Tabs */
     .game-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .game-tab {
@@ -154,7 +207,7 @@
     }
 
     .game-tab.active {
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(59, 130, 246, 0.15);
       border-color: var(--primary);
       color: #fff;
       box-shadow: 0 0 16px var(--primary-glow);
@@ -172,11 +225,18 @@
     .section-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 12px;
       color: #fff;
+    }
+
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .step-num {
@@ -190,6 +250,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .form-grid {
@@ -221,7 +282,6 @@
       color: #fff;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     input:focus, select:focus {
@@ -242,7 +302,6 @@
       padding: 12px;
       cursor: pointer;
       transition: all 0.18s ease;
-      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -255,7 +314,7 @@
 
     .pkg-card.selected {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.15);
+      background: rgba(59, 130, 246, 0.16);
       box-shadow: 0 0 14px var(--primary-glow);
     }
 
@@ -280,7 +339,7 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 24px 12px;
+      padding: 22px 12px;
       color: var(--text-muted);
       font-size: 13px;
       background: var(--bg-input);
@@ -288,28 +347,80 @@
       border: 1px dashed var(--border);
     }
 
-    /* Payment Info */
-    .pay-methods {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    /* Payment Cards */
+    .pay-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
       margin-top: 8px;
     }
 
-    .pay-pill {
-      background: rgba(255, 255, 255, 0.05);
+    .pay-box {
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pay-label {
       font-size: 12px;
-      font-weight: 600;
-      color: #e2e8f0;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pay-num {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .pay-holder {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-mini-copy {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* How to Buy Guide */
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .guide-list li {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .guide-list strong {
+      color: #fff;
     }
 
     /* Footer */
     .footer {
       text-align: center;
-      padding: 20px 10px 10px;
+      padding: 18px 10px 8px;
       color: var(--text-muted);
       font-size: 12px;
     }
@@ -326,15 +437,15 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(11, 18, 32, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 16px;
+      padding: 11px 16px;
       z-index: 100;
     }
 
     .checkout-inner {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
     }
 
@@ -355,23 +466,23 @@
     }
 
     .final-price {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       color: #fff;
     }
 
     .checkout-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn-copy-order {
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -380,13 +491,13 @@
       background: linear-gradient(135deg, #2563eb, #0284c7);
       color: #fff;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
     }
 
@@ -402,7 +513,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       transition: transform 0.25s ease;
       z-index: 999;
     }
@@ -414,7 +525,7 @@
 </head>
 <body>
 
-  <div id="toast" class="toast">အော်ဒါစာသား Copy ကူးပြီးပါပြီ!</div>
+  <div id="toast" class="toast">Copy ကူးပြီးပါပြီ!</div>
 
   <div class="container">
     <!-- Header -->
@@ -423,23 +534,34 @@
         <div class="brand-icon">SZ</div>
         <div>
           <div class="brand-title">SafeZone Gaming Store</div>
-          <div class="brand-sub">ယုံကြည်စိတ်ချရသော Game Top-Up ဝန်ဆောင်မှု</div>
+          <div class="brand-sub">MLBB & PUBG Top-Up Service</div>
         </div>
       </div>
-      <span class="badge-fast">⚡ Instant Top-Up</span>
+      <div class="header-actions">
+        <button type="button" class="btn-share" onclick="shareStore()">🔗 Share</button>
+        <span class="badge-fast">⚡ Instant</span>
+      </div>
     </header>
 
     <!-- Hero Banner -->
     <div class="hero-card">
       <div class="hero-title" id="heroGameTitle">Mobile Legends: Bang Bang</div>
-      <div class="hero-desc">Game ID နှင့် Server မှန်ကန်စွာ ဖြည့်သွင်းပြီး Package ရွေးချယ်ကာ Telegram မှတစ်ဆင့် အမြန်ဆုံး မှာယူနိုင်ပါသည်။</div>
+      <div class="hero-desc">Game ID နဲ့ Server မှန်အောင်ဖြည့်၊ Package ရွေးပြီး Telegram မှတစ်ဆင့် အမြန်ဆုံး ဝယ်ယူနိုင်ပါတယ်။</div>
       <div class="status-bar">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">ဈေးနှုန်းစာရင်းများ ချိတ်ဆက်နေပါသည်...</span>
       </div>
+      <div class="tg-links-row">
+        <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgAdminLink" class="tg-quick-btn admin">
+          ✈️ Telegram Admin
+        </a>
+        <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgChannelLink" class="tg-quick-btn channel">
+          📢 Telegram Channel
+        </a>
+      </div>
     </div>
 
-    <!-- Game Tabs -->
+    <!-- Game Switcher -->
     <div class="game-tabs">
       <div class="game-tab active" data-game="MLBB" onclick="switchGame('MLBB')">
         💎 Mobile Legends
@@ -452,8 +574,10 @@
     <!-- Step 1: Account Info -->
     <div class="section-card">
       <div class="section-header">
-        <span class="step-num">1</span>
-        <span>အကောင့်အချက်အလက် ဖြည့်သွင်းပါ</span>
+        <div class="section-title-left">
+          <span class="step-num">1</span>
+          <span>အကောင့်အချက်အလက် ဖြည့်ပါ</span>
+        </div>
       </div>
       <div class="form-grid">
         <div class="form-row-2" id="mlbbInputs">
@@ -479,30 +603,47 @@
       </div>
     </div>
 
-    <!-- Step 2: Select Package -->
+    <!-- Step 2: Packages -->
     <div class="section-card">
       <div class="section-header">
-        <span class="step-num">2</span>
-        <span>Package နှင့် ဈေးနှုန်း ရွေးချယ်ပါ</span>
+        <div class="section-title-left">
+          <span class="step-num">2</span>
+          <span>Package ရွေးချယ်ပါ</span>
+        </div>
       </div>
       <div class="pkg-grid" id="packageGrid">
         <div class="empty-state">Google Sheet မှ ဈေးနှုန်းများ ရယူနေပါသည်...</div>
       </div>
     </div>
 
-    <!-- Step 3: Payment -->
+    <!-- Step 3: Payment Info -->
     <div class="section-card">
       <div class="section-header">
-        <span class="step-num">3</span>
-        <span>ငွေပေးချေမှု စနစ်များ</span>
+        <div class="section-title-left">
+          <span class="step-num">3</span>
+          <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
+        </div>
       </div>
-      <p style="font-size: 12.5px; color: var(--text-muted);">
-        အောက်ပါ ငွေပေးချေမှုများဖြင့် ငွေလွှဲပြီး Telegram Admin ထံ ပြေစာပို့၍ အော်ဒါတင်နိုင်ပါသည်။
+      <p style="font-size: 12px; color: var(--text-muted);">
+        အောက်ပါ ဖုန်းနံပါတ်များသို့ ငွေလွှဲပြီး ပြေစာ Screenshot နှင့်အတူ Telegram Admin ထံ ပို့ပေးပါ။
       </p>
-      <div class="pay-methods">
-        <span class="pay-pill">💙 KBZPay (KPay)</span>
-        <span class="pay-pill">💛 WavePay</span>
+      <div class="pay-cards" id="paymentCards"></div>
+    </div>
+
+    <!-- Step 4: How to Buy Guide -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title-left">
+          <span class="step-num">4</span>
+          <span>ဝယ်ယူနည်း လမ်းညွှန်</span>
+        </div>
       </div>
+      <ul class="guide-list">
+        <li><strong>၁။</strong> ဂိမ်း (MLBB / PUBG) ရွေးပြီး Game ID၊ Zone ID နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
+        <li><strong>၂။</strong> ဝယ်လိုသော Package (သို့မဟုတ် 2x Pack) ကို နှိပ်ရွေးပါ။</li>
+        <li><strong>၃။</strong> KPay / WavePay နံပါတ်သို့ ကျသင့်ငွေ လွှဲပြီး ပြေစာ Screenshot ယူထားပါ။</li>
+        <li><strong>၄။</strong> အောက်ခြေက <strong>Telegram မှာဝယ်မယ်</strong> ခလုတ် (သို့မဟုတ် Copy) နှိပ်ပြီး အော်ဒါစာသားနှင့် ပြေစာကို Admin ထံ ပို့လိုက်ပါ။</li>
+      </ul>
     </div>
 
     <!-- Footer -->
@@ -512,7 +653,7 @@
     </footer>
   </div>
 
-  <!-- Fixed Bottom Checkout Bar -->
+  <!-- Bottom Checkout Bar -->
   <div class="bottom-checkout">
     <div class="checkout-inner">
       <div class="checkout-summary" id="sumTitle">Package တစ်ခု ရွေးချယ်ပါ</div>
@@ -529,12 +670,39 @@
   </div>
 
   <script>
+    // ====== STORE SETTINGS (လိုအပ်သလို ကိုယ်တိုင် ပြင်နိုင်သည်) ======
     const TG_USERNAME = "safezonegamingofficial";
+    const TG_CHANNEL_USERNAME = "safezonegamingofficial"; // Channel username ရှိရင် ပြောင်းထည့်ပါ
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
+
+    const PAY_ACCOUNTS = [
+      { method: "💙 KBZPay (KPay)", number: "09-XXXXXXXXX", holder: "SafeZone Gaming Store" },
+      { method: "💛 WavePay", number: "09-XXXXXXXXX", holder: "SafeZone Gaming Store" }
+    ];
+    // ================================================================
 
     let allItems = [];
     let currentGame = "MLBB";
     let selectedItem = null;
+
+    function renderPaymentCards() {
+      const container = document.getElementById("paymentCards");
+      container.innerHTML = PAY_ACCOUNTS.map((acc, index) => `
+        <div class="pay-box">
+          <div>
+            <div class="pay-label">${acc.method}</div>
+            <div class="pay-num">${acc.number}</div>
+            <div class="pay-holder">အမည်: ${acc.holder}</div>
+          </div>
+          <button type="button" class="btn-mini-copy" onclick="copyText('${acc.number}', 'ဖုန်းနံပါတ် Copy ကူးပြီးပါပြီ!')">
+            Copy
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("tgAdminLink").href = `https://t.me/${TG_USERNAME}`;
+      document.getElementById("tgChannelLink").href = `https://t.me/${TG_CHANNEL_USERNAME}`;
+    }
 
     function calcProfit(cost) {
       if (cost < 5000) return 350;
@@ -569,7 +737,6 @@
       const rows = [];
       for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
-        // Handle basic comma separation cleanly
         const cols = lines[i].split(",").map(c => c.trim().replace(/^"|"$/g, ""));
 
         const rawGame = (cols[gameIdx] || "").toUpperCase();
@@ -581,7 +748,7 @@
         const server = cols[serverIdx] || "Global";
         const pkg = cols[pkgIdx] || "";
         const cost = parseFloat((cols[costIdx] || "0").replace(/,/g, "")) || 0;
-        const rawProfit = cols[profitIdx] !== undefined && cols[profitIdx] !== ""
+        const rawProfit = profitIdx >= 0 && cols[profitIdx] !== undefined && cols[profitIdx] !== ""
           ? parseFloat(cols[profitIdx].replace(/,/g, ""))
           : NaN;
 
@@ -702,7 +869,6 @@
         </div>
       `).join("");
 
-      // Auto select first package if none selected
       if (!selectedItem && filtered.length > 0) {
         selectedItem = filtered[0];
         grid.children[0].classList.add("selected");
@@ -773,14 +939,18 @@
       setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      });
+    }
+
     function copyOrderText() {
       if (!selectedItem) {
         showToast("Package အရင် ရွေးချယ်ပေးပါ!");
         return;
       }
-      navigator.clipboard.writeText(getOrderText()).then(() => {
-        showToast("အော်ဒါစာသား Copy ကူးပြီးပါပြီ!");
-      });
+      copyText(getOrderText(), "အော်ဒါစာသား Copy ကူးပြီးပါပြီ!");
     }
 
     function handleOrderClick(e) {
@@ -790,6 +960,23 @@
       }
     }
 
+    function shareStore() {
+      const shareUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : `https://t.me/${TG_USERNAME}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "SafeZone Gaming Store",
+          text: "MLBB & PUBG Top-Up ဈေးနှုန်းများ ကြည့်ရန် - SafeZone Gaming Store",
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        copyText(shareUrl, "Link Copy ကူးပြီးပါပြီ!");
+      }
+    }
+
+    renderPaymentCards();
     loadSheetData();
   </script>
 </body>
