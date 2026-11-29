@@ -458,23 +458,30 @@
       font-weight: 800;
     }
 
-    .copy-app-btn {
+    .copy-mini-btn {
       background: var(--purple-btn);
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .copy-app-btn.kpay-btn {
+    .copy-mini-btn.kpay-btn {
       background: var(--kbz-blue);
     }
 
-    .copy-app-btn.wave-btn {
+    .copy-mini-btn.wave-btn {
       background: var(--wave-yellow);
+    }
+
+    .wallet-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
     .info-article {
@@ -801,7 +808,7 @@
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
             <span>09779877940</span>
-            <button type="button" class="copy-app-btn kpay-btn" data-cp="09779877940" data-app="kpay">Copy &amp; ဖွင့်မည်</button>
+            <button type="button" class="copy-mini-btn kpay-btn" data-cp="09779877940" data-label="KBZ Pay">Copy</button>
           </div>
         </div>
         <div class="w-card wave">
@@ -809,16 +816,19 @@
           <div class="w-acc">Thet Tun Zaw</div>
           <div class="w-line">
             <span>09779877940</span>
-            <button type="button" class="copy-app-btn wave-btn" data-cp="09779877940" data-app="wave">Copy &amp; ဖွင့်မည်</button>
+            <button type="button" class="copy-mini-btn wave-btn" data-cp="09779877940" data-label="Wave Pay">Copy</button>
           </div>
         </div>
+      </div>
+      <div class="wallet-note">
+        Copy နှိပ်ပြီး ဖုန်းထဲက KBZ Pay / Wave Pay App ကို ဖွင့်၍ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးပါ။
       </div>
     </section>
 
     <article class="info-article">
       <h2>SafeZone Store - မြန်မာနိုင်ငံတွင် ဂိမ်း Diamond / UC ဝယ်ယူရန် အကောင်းဆုံး နည်းလမ်း။</h2>
       <p>
-        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond / UC / Pass များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ဝယ်ယူနိုင်ပါသည်။
+        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond / UC / Weekly Pass များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ဝယ်ယူနိုင်ပါသည်။
       </p>
       <p>
         ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။ Package မှားဝယ်မိပါက Top-up မဖြည့်ခင် Admin ထံ ချက်ချင်း ဆက်သွယ် ပြောင်းလဲနိုင်ပါသည်။
@@ -902,9 +912,7 @@
       global: {
         label: "Global Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 8550 },
-          { title: "Weekly Elite", sub: "Pass", cost: 4360 },
-          { title: "Monthly Epic", sub: "Pass", cost: 21920 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 8550 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 4360 },
@@ -955,9 +963,7 @@
       malaysia: {
         label: "Malaysia Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 11200 },
-          { title: "Weekly Elite", sub: "Pass", cost: 5100 },
-          { title: "Monthly Epic", sub: "Pass", cost: 24970 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 11200 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -983,9 +989,7 @@
       philippine: {
         label: "Philippine Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 9520 },
-          { title: "Weekly Elite", sub: "Pass", cost: 4590 },
-          { title: "Monthly Epic", sub: "Pass", cost: 22620 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 9520 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 4650 },
@@ -1009,9 +1013,7 @@
       singapore: {
         label: "Singapore Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 11200 },
-          { title: "Weekly Elite", sub: "Pass", cost: 5100 },
-          { title: "Monthly Epic", sub: "Pass", cost: 24970 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 11200 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -1036,9 +1038,7 @@
       indonesia: {
         label: "Indonesia Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 9300 },
-          { title: "Weekly Elite", sub: "Pass", cost: 4990 },
-          { title: "Monthly Epic", sub: "Pass", cost: 24520 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 9300 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 4990 },
@@ -1067,7 +1067,7 @@
       russia: {
         label: "Russia Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 10690 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 10690 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5320 },
@@ -1086,9 +1086,7 @@
       turkey: {
         label: "Turkey Server",
         pass: [
-          { title: "Weekly Pass", sub: "Pass", cost: 10140 },
-          { title: "Weekly Elite", sub: "Pass", cost: 4480 },
-          { title: "Monthly Epic", sub: "Pass", cost: 22110 }
+          { title: "Weekly Pass", sub: "7 Days Pass", cost: 10140 }
         ],
         double2x: [
           { title: "50 + 50 Diamond", sub: "2x Diamond", cost: 5100 },
@@ -1201,11 +1199,11 @@
       if (srvObj.pass && srvObj.pass.length) {
         secs.push({
           id: "sec-pass",
-          jumpLabel: "Pass",
+          jumpLabel: "Weekly Pass",
           jumpIcon: "🎟️",
-          title: `Pass (${srvObj.label})`,
-          desc: "Weekly Pass / Weekly Elite / Monthly Epic Package များ။",
-          ribbon: "PASS",
+          title: `Weekly Pass (${srvObj.label})`,
+          desc: "၇ ရက်တာ Diamond နှင့် ဘောနပ်စ်များ ရရှိမည့် Weekly Pass။",
+          ribbon: "WEEKLY PASS",
           items: srvObj.pass
         });
       }
@@ -1352,31 +1350,12 @@
       }
     }
 
-    function openWalletApp(appType, phoneNumber) {
-      const schemeUrls = appType === "kpay"
-        ? ["kbzpay://", "intent://#Intent;scheme=kbzpay;package=com.kbzbank.kpaycustomer;end"]
-        : ["wavepay://", "intent://#Intent;scheme=wavepay;package=com.wave.wavepay;end"];
-
-      showToast(`${phoneNumber} Copy ပြီးပါပြီ — App ဖွင့်နေသည်`);
-
-      let idx = 0;
-      const tryNextScheme = () => {
-        if (idx >= schemeUrls.length) return;
-        const url = schemeUrls[idx++];
-        window.location.href = url;
-        if (idx < schemeUrls.length) {
-          setTimeout(tryNextScheme, 450);
-        }
-      };
-      tryNextScheme();
-    }
-
-    document.querySelectorAll(".copy-app-btn").forEach((btn) => {
+    document.querySelectorAll(".copy-mini-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const num = btn.dataset.cp;
-        const app = btn.dataset.app;
+        const label = btn.dataset.label || "Wallet";
         await copyText(num);
-        openWalletApp(app, num);
+        showToast(`${label} (${num}) Copy ပြီးပါပြီ`);
       });
     });
 
