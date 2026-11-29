@@ -6,18 +6,20 @@
   <title>SafeZone Gaming Store</title>
   <style>
     :root {
-      --bg: #0a121e;
-      --panel: #122033;
-      --panel-2: #182b45;
-      --line: rgba(226, 232, 240, 0.15);
-      --text: #f8fafc;
-      --muted: #a3b5cd;
-      --green: #22c55e;
-      --green-dark: #15803d;
-      --kbz-blue: #2563eb;
-      --wave-yellow: #eab308;
+      --bg: #f6f3fa;
+      --purple-dark: #280a4c;
+      --purple-mid: #43147a;
+      --purple-btn: #6d28d9;
+      --lime-footer: #c7f464;
+      --lime-border: #9ad82e;
+      --card-bg: #ffffff;
+      --line: #e2dce8;
+      --text: #1e152b;
+      --muted: #5c5368;
+      --pink-price: #e91e8c;
+      --green-cta: #16a34a;
+      --green-cta-dark: #15803d;
       --gold-badge: #facc15;
-      --amber-rule: #f59e0b;
     }
 
     * {
@@ -27,523 +29,726 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: radial-gradient(circle at top, #182c47 0%, var(--bg) 65%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 105px;
-      -webkit-user-select: none;
-      user-select: none;
+      padding-bottom: 132px;
     }
 
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 14px 12px;
-    }
-
-    .top {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
+    .top-nav {
+      background: linear-gradient(90deg, var(--purple-dark) 0%, var(--purple-mid) 100%);
+      color: #ffffff;
+      padding: 12px 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(40, 10, 76, 0.25);
+    }
+
+    .nav-left {
+      display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .store-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       object-fit: cover;
-      border: 1.5px solid rgba(74, 222, 128, 0.55);
-      background: #091320;
-      flex: 0 0 auto;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
 
-    .top h1 {
-      font-size: 18px;
-      font-weight: 800;
+    .nav-brand {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
     }
 
-    .top p {
+    .nav-sub {
+      font-size: 11px;
+      color: #e9d5ff;
+    }
+
+    .nav-pill {
+      background: #ffffff;
+      color: var(--purple-dark);
+      text-decoration: none;
       font-size: 12px;
-      color: var(--muted);
-    }
-
-    .admin-pill {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border: 1.5px solid var(--green);
+      font-weight: 800;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: none;
       white-space: nowrap;
     }
 
-    .sec {
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #2b0b52 0%, #581c87 60%, #7e22ce 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(40, 10, 76, 0.16);
+    }
+
+    .hero-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid #facc15;
+      flex: 0 0 auto;
+      background: #1a0633;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #f97316;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .hero-stat {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #f3e8ff;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .game-switch-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .game-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .game-btn.active {
+      background: var(--purple-dark);
+      color: #ffffff;
+      border-color: var(--purple-dark);
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(30, 21, 43, 0.05);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--purple-btn);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .id-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .id-input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .id-input:focus {
+      border-color: var(--purple-btn);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+    }
+
+    .server-select {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .help-box {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      background: #faf7ff;
+      border: 1px solid #ede9fe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .quick-filter-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .jump-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jump-chip:hover,
+    .jump-chip.selected {
+      border-color: var(--purple-btn);
+      background: #f3e8ff;
+      color: var(--purple-dark);
+    }
+
+    .jump-icon {
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+
+    .cat-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #ece6f2;
+      border-radius: 12px;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cat-section.flash-focus {
+      background: #f5f3ff;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.25);
+      padding: 10px;
+    }
+
+    .cat-heading {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .cat-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pkg-card {
       position: relative;
-      background: var(--panel);
+      background: #ffffff;
+      border: 1.5px solid #e2dce8;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .pkg-card.active {
+      border: 2px solid var(--purple-btn);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+    }
+
+    .top-ribbon {
+      background: #a855f7;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 6px;
+    }
+
+    .pkg-body {
+      padding: 12px 10px 8px;
+      text-align: center;
+    }
+
+    .pkg-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .pkg-bonus {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pkg-art {
+      width: 48px;
+      height: 42px;
+      margin: 8px auto 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pkg-price-box {
+      background: #fff7ed;
+      border-top: 1px solid #ffedd5;
+      padding: 8px 10px;
+      text-align: right;
+    }
+
+    .pkg-from {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .pkg-price {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--pink-price);
+    }
+
+    .pkg-strike-row {
+      margin-top: 2px;
+      font-size: 10.5px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pkg-save {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .pkg-old {
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .wallet-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .w-card {
+      background: #faf7ff;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .w-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .w-acc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 2px 0 8px;
+    }
+
+    .w-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .copy-mini-btn {
+      background: var(--purple-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .info-article {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      line-height: 1.75;
+      font-size: 13.5px;
+      color: #271c36;
+    }
+
+    .info-article h2 {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .info-article h3 {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      margin: 16px 0 8px;
+      color: var(--text);
+    }
+
+    .info-article p {
+      margin-bottom: 10px;
+    }
+
+    .faq-item {
+      background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
       margin-bottom: 12px;
       overflow: hidden;
     }
 
-    .sec.rules-card {
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
-      background: linear-gradient(180deg, #1b2232 0%, #121a28 100%);
-    }
-
-    .game-showcase {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .game-showcase-logo {
-      height: 44px;
-      max-width: 175px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .game-showcase-text {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    .sec-head {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sec-head span.hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .h-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 5px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .tab-btn {
-      flex: 0 0 auto;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1.5px solid var(--line);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      background: #dc2626;
-      border-color: #fca5a5;
-      color: #ffffff;
-    }
-
-    .sub-row {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(226, 232, 240, 0.16);
-    }
-
-    .sub-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 7px;
-      display: block;
-    }
-
-    .cards-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .cards-3col {
-        gap: 8px;
-      }
-    }
-
-    .pkg-box {
-      position: relative;
-      background: linear-gradient(180deg, #1d304b 0%, #0f1a29 100%);
-      border: 1.5px solid #ef4444;
-      border-radius: 14px;
-      padding: 12px 8px 9px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 7px;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .pkg-box:hover {
-      transform: translateY(-2px);
-      border-color: #f87171;
-    }
-
-    .pkg-box.active {
-      border: 2px solid var(--green);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
-    }
-
-    .best-badge {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: var(--gold-badge);
-      color: #0f172a;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 5px;
-      letter-spacing: 0.3px;
-    }
-
-    .pkg-art {
-      width: 54px;
-      height: 44px;
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pkg-art img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .pkg-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      min-height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .price-btn-pill {
+    .faq-trigger {
       width: 100%;
-      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-      border: 1px solid #fca5a5;
-      color: #ffffff;
-      font-size: 11.5px;
+      background: #ffffff;
+      border: none;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-content {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      border-top: 1px solid #f1ecf7;
+    }
+
+    .faq-item.open .faq-content {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .lime-footer {
+      background: var(--lime-footer);
+      color: #161813;
+      padding: 24px 16px 20px;
+      border-top: 2px solid var(--lime-border);
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .footer-block {
+      margin-bottom: 20px;
+    }
+
+    .footer-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #161813;
+    }
+
+    .contact-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #d9f99d;
+      color: #14532d;
+      border: 1.5px solid #65a30d;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 6px 6px;
-      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .country-box {
+      background: #b7eb4e;
+      border: 1px solid #84cc16;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .coda-bottom-brand {
+      background: #f5effb;
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-top: 1px solid #e2dce8;
+    }
+
+    .coda-bottom-brand p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .coda-legal-line {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 640px;
+      margin: 0 auto 14px;
+    }
+
+    .bottom-checkout {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #ddd6fe;
+      box-shadow: 0 -6px 20px rgba(30, 21, 43, 0.14);
+      padding: 10px 14px 12px;
+      z-index: 50;
+    }
+
+    .checkout-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .checkout-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .pkg-box.active .price-btn-pill {
-      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-      border-color: #86efac;
-      color: #052e16;
-    }
-
-    .id-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 9px;
-      align-items: end;
-    }
-
-    .field {
+    .checkout-savings {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 4px;
     }
 
-    .field label {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
+    .strike-total {
+      color: #94a3b8;
+      text-decoration: line-through;
     }
 
-    .field input {
-      background: var(--panel-2);
-      border: 1.5px solid var(--line);
-      color: var(--text);
-      padding: 10px 11px;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
+    .save-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    .field input:focus {
-      border-color: var(--green);
-    }
-
-    .ign-note {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #bbf7d0;
-    }
-
-    .wallet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    .checkout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .w-box.kbz {
-      background: linear-gradient(180deg, #13294b 0%, #0e1c33 100%);
-      border: 2px solid var(--kbz-blue);
-      border-radius: 12px;
-      padding: 12px;
+    .final-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--pink-price);
     }
 
-    .w-box.wave {
-      background: linear-gradient(180deg, #2d2611 0%, #191812 100%);
-      border: 2px solid var(--wave-yellow);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .w-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .w-name {
-      font-size: 13px;
-      color: var(--text);
-      margin: 3px 0 8px;
-    }
-
-    .w-num-box {
+    .checkout-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      background: rgba(10, 18, 30, 0.85);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 10px;
+      gap: 7px;
+      flex: 1;
+      justify-content: flex-end;
     }
 
-    .w-num {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-
-    .w-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-call {
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-      border: 1px solid #60a5fa;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn-cp {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      border: 1px solid var(--green);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .guide-list,
-    .rules-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .guide-item {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    .guide-step {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      border: 1px solid var(--green);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 1px 8px;
+    .btn-copy-order {
+      background: #f3e8ff;
+      color: var(--purple-dark);
+      border: 1.5px solid #c084fc;
       border-radius: 999px;
-      margin-right: 6px;
-    }
-
-    .rule-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-left: 4px solid var(--amber-rule);
-      border-radius: 10px;
       padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #fef08a;
-    }
-
-    .rule-item.highlight-rule {
-      background: rgba(34, 197, 94, 0.18);
-      border: 1.5px solid #4ade80;
-      border-left: 5px solid #22c55e;
-      color: #ffffff;
-      font-weight: 800;
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.18);
-    }
-
-    .rule-sign {
-      flex: 0 0 auto;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-
-    .bottom {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(10, 18, 30, 0.97);
-      border-top: 1px solid var(--line);
-      padding: 10px 12px;
-      z-index: 50;
-    }
-
-    .bottom-in {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .b-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .b-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: #4ade80;
-    }
-
-    .b-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-ord-cp {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      padding: 9px 12px;
-      border-radius: 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .btn-ord-tg {
-      background: var(--green);
-      color: #052e16;
+    .btn-pay-now {
+      background: var(--green-cta);
+      color: #ffffff;
       text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
     }
 
     .toast {
       position: fixed;
-      top: 14px;
+      top: 64px;
       right: 14px;
-      background: var(--green-dark);
-      color: #f0fdf4;
-      border: 1.5px solid #4ade80;
+      background: var(--purple-dark);
+      color: #ffffff;
       padding: 8px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 800;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s ease;
       z-index: 100;
     }
 
@@ -555,166 +760,188 @@
 <body>
   <div class="toast" id="toast">Copy ကူးပြီးပါပြီ</div>
 
-  <div class="wrap">
-    <div class="top">
-      <div class="brand-left">
-        <img id="storeLogoImg" src="" alt="SafeZone Gaming Store Logo" class="store-logo" />
-        <div>
-          <h1>SafeZone Gaming Store</h1>
-          <p>MLBB & PUBG Mobile Top-Up</p>
+  <header class="top-nav">
+    <div class="nav-left">
+      <img id="navLogo" alt="SafeZone Logo" class="nav-logo" />
+      <div>
+        <div class="nav-brand">SafeZone Store</div>
+        <div class="nav-sub">Instant Top-Up Myanmar</div>
+      </div>
+    </div>
+    <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="nav-pill">@safezonegamingofficial</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-card">
+      <img id="heroThumb" alt="Game Banner" class="hero-thumb" />
+      <div>
+        <span class="hero-tag">TRENDING</span>
+        <div class="hero-title" id="heroTitle">Mobile Legends: Bang Bang</div>
+        <div class="hero-stat">
+          <span class="dot-live"></span>
+          <span>လွန်ခဲ့သောတစ်နာရီတွင် ဝယ်ယူမှုများ ပုံမှန်ဝင်နေပါသည်။</span>
         </div>
       </div>
-      <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="admin-pill">@safezonegamingofficial</a>
     </div>
 
-    <div class="sec" id="howToUseSection">
-      <div class="sec-head">
-        <span>ဝယ်ယူနည်း (How to Use)</span>
-        <span class="hint">အဆင့်လိုက် လုပ်ဆောင်ပါ</span>
-      </div>
-      <ul class="guide-list">
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၁</span>
-          MLBB သို့မဟုတ် PUBG ကို ရွေးပြီး Server / အမျိုးအစား နှင့် ဝယ်ယူလိုသော Package ကို နှိပ်ပါ။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၂</span>
-          MLBB ဖြစ်ပါက ( Server / ID) ကို မှန်ကန်စွာ ရိုက်ထည့်ပါ။ Game Name မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၃</span>
-          အောက်ခြေမှာ ပြထားသော ဈေးနှုန်းအတိုင်း KBZ Pay သို့မဟုတ် Wave Pay နံပါတ်ဘေးက Copy ကို နှိပ်ပြီး ငွေလွှဲနိုင်ပါသည်။
-        </li>
-        <li class="guide-item">
-          <span class="guide-step">အဆင့် ၄</span>
-          ငွေလွှဲပီးပါက Copy Order စာကို နှိပ်၊ Order ပို့မည် ကို နှိပ်ပြီး Telegram Admin (@safezonegamingofficial) ကို Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
-        </li>
-      </ul>
+    <div class="game-switch-bar" id="gameSwitch">
+      <button type="button" class="game-btn active" data-game="mlbb">Mobile Legends (MLBB)</button>
+      <button type="button" class="game-btn" data-game="pubg">PUBG Mobile (UC)</button>
     </div>
 
-    <div class="sec">
-      <div class="sec-head">
-        <span>ဂိမ်းရွေးချယ်ရန်</span>
-        <span class="hint">MLBB / PUBG ရွေးပါ</span>
-      </div>
-      <div class="h-scroll" id="gameRow">
-        <button type="button" class="tab-btn active" data-game="mlbb">MLBB</button>
-        <button type="button" class="tab-btn" data-game="pubg">PUBG</button>
+    <section class="step-card">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <div class="step-title">အသုံးပြုသူ ID ထည့်သွင်းပါ</div>
       </div>
 
-      <div class="game-showcase">
-        <img id="gameShowcaseImg" class="game-showcase-logo" alt="Game Logo" />
-        <div class="game-showcase-text" id="gameShowcaseNote">Mobile Legends: Bang Bang</div>
+      <div class="id-row">
+        <input type="text" id="playerId" class="id-input" placeholder="Player ID (ဥပမာ - 29306623)" inputmode="numeric" />
+        <input type="text" id="zoneId" class="id-input" placeholder="Server ID (2041)" inputmode="numeric" />
       </div>
 
-      <div class="sub-row" id="subRowWrap">
-        <span class="sub-label" id="subLabel">Server ခွဲများ (ဘေးသို့ ဆွဲရွှေ့ကြည့်ပါ)</span>
-        <div class="h-scroll" id="subRow"></div>
-      </div>
-    </div>
+      <select id="serverRegion" class="server-select">
+        <option value="Main Server">Main Server (Global / Standard)</option>
+        <option value="Myanmar Server">Myanmar Server</option>
+        <option value="Malaysia Server">Malaysia Server</option>
+        <option value="Philippine Server">Philippine Server</option>
+        <option value="Singapore Server">Singapore Server</option>
+        <option value="Indonesia Server">Indonesia Server</option>
+      </select>
 
-    <div class="sec">
-      <div class="sec-head">
-        <span id="pkgTitle">ဝယ်ယူလိုသည့် ပမာဏကို နှိပ်ပါ</span>
-        <span class="hint" id="pkgCount"></span>
+      <div class="help-box">
+        သင်၏ အသုံးပြုသူ ID ကို ကြည့်ရှုနိုင်ရန်အတွက် ဂိမ်းအတွင်း ပင်မမျက်နှာပြင်၏ အပေါ်ဘက် ဘယ်ဘက်ထောင့်ရှိ ကိုယ်စားပြုပုံကို နှိပ်လိုက်ပါ။ ထို့နောက် "အခြေခံအချက်အလက်" သို့ သွားပါ။ ဥပမာ- <strong>12345678(1234)</strong>။ (Game Name မထည့်နိုင်လည်း Order ပို့နိုင်ပါသည်)။
       </div>
-      <div class="cards-3col" id="pkgGrid"></div>
-    </div>
+    </section>
 
-    <div class="sec">
-      <div class="sec-head">
-        <span>အကောင့် ID ဖြည့်သွင်းရန်</span>
-        <span class="hint">Game Name မထည့်နိုင်လည်း Order ပို့နိုင်ပါသည်</span>
+    <section class="step-card">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <div class="step-title">ငွေဖြည့်သွင်းမည် ကိုရွေးချယ်ပါ</div>
       </div>
-      <div class="id-grid">
-        <div class="field">
-          <label for="pid">Player ID</label>
-          <input type="text" id="pid" placeholder="ဥပမာ - 123456789" inputmode="numeric" />
-        </div>
-        <div class="field" id="zidField">
-          <label for="zid">Server / Zone ID</label>
-          <input type="text" id="zid" placeholder="ဥပမာ - 1234" inputmode="numeric" />
-        </div>
-        <div class="field">
-          <label for="ignManual">Game Name (Optional)</label>
-          <input type="text" id="ignManual" placeholder="မရေးတတ်ပါက လွတ်ထားနိုင်ပါသည်" />
-        </div>
-      </div>
-      <div class="ign-note">
-        ဂိမ်းနာမည် မထည့်နိုင်ပါက ID သာ ဖြည့်ပြီး Order ပို့ပါ — Admin ဘက်မှ ID ဖြင့် စစ်ဆေးပေးပါမည်။
-      </div>
-    </div>
 
-    <div class="sec">
-      <div class="sec-head">
-        <span>ငွေလွှဲရန် Wallet</span>
-        <span class="hint">ခေါ်ဆိုရန် / Copy ကူးရန် နှိပ်ပါ</span>
+      <div class="quick-filter-title">အရာအားလုံးကိုအရောက်ရှာဖွေပါ</div>
+      <div class="quick-grid" id="quickJumpGrid"></div>
+
+      <div id="sectionsContainer"></div>
+    </section>
+
+    <section class="step-card">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <div class="step-title">ငွေပေးချေရန် Wallet (KBZ Pay / Wave Pay)</div>
       </div>
-      <div class="wallet-grid">
-        <div class="w-box kbz">
-          <div class="w-title">KBZ Pay</div>
-          <div class="w-name">Thet Tun Zaw</div>
-          <div class="w-num-box">
-            <span class="w-num">09779877940</span>
-            <div class="w-actions">
-              <a href="tel:09779877940" class="btn-call">ဖုန်းခေါ်</a>
-              <button type="button" class="btn-cp" data-cp="09779877940">Copy</button>
-            </div>
+      <div class="wallet-box">
+        <div class="w-card">
+          <div class="w-label">KBZ Pay</div>
+          <div class="w-acc">Thet Tun Zaw</div>
+          <div class="w-line">
+            <span>09779877940</span>
+            <button type="button" class="copy-mini-btn" data-cp="09779877940">Copy</button>
           </div>
         </div>
-        <div class="w-box wave">
-          <div class="w-title">Wave Pay</div>
-          <div class="w-name">Thet Tun Zaw</div>
-          <div class="w-num-box">
-            <span class="w-num">09779877940</span>
-            <div class="w-actions">
-              <a href="tel:09779877940" class="btn-call">ဖုန်းခေါ်</a>
-              <button type="button" class="btn-cp" data-cp="09779877940">Copy</button>
-            </div>
+        <div class="w-card">
+          <div class="w-label">Wave Pay</div>
+          <div class="w-acc">Thet Tun Zaw</div>
+          <div class="w-line">
+            <span>09779877940</span>
+            <button type="button" class="copy-mini-btn" data-cp="09779877940">Copy</button>
           </div>
         </div>
       </div>
+    </section>
+
+    <article class="info-article">
+      <h2>SafeZone Store - မြန်မာနိုင်ငံတွင် ဂိမ်း Diamond / UC ဝယ်ယူရန် အကောင်းဆုံး နည်းလမ်း။</h2>
+      <p>
+        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond / UC / Weekly Pass များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
+      </p>
+      <p>
+        ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။ Package မှားဝယ်မိပါက Top-up မဖြည့်ခင် Admin ထံ ချက်ချင်း ဆက်သွယ် ပြောင်းလဲနိုင်ပါသည်။
+      </p>
+
+      <h3>What is Mobile Legends: Bang Bang?</h3>
+      <p>
+        မိုဘိုင်း 5v5 MOBA ပြိုင်ပွဲအဖြစ် သင်၏ သူငယ်ချင်းများနှင့်အတူ ပါဝင်ကစားနိုင်သော ရေပန်းစား ဂိမ်းတစ်ခုဖြစ်ပြီး Hero Skin များ၊ Weekly Pass နှင့် Diamond များဖြင့် ပိုမိုပျော်ရွှင်စွာ ကစားနိုင်ပါသည်။
+      </p>
+    </article>
+
+    <div class="faq-item open">
+      <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>Mobile Legends မှာ စိန်ကိုဘယ်လိုဖြည့်မလဲ?</span>
+        <span>⌄</span>
+      </button>
+      <div class="faq-content">
+        ၁။ သင်၏ Player ID နှင့် Server ID ကို ထည့်ပါ။<br />
+        ၂။ ဝယ်ယူလိုသော Package (သို့မဟုတ် Weekly Pass) ကို ရွေးချယ်ပါ။<br />
+        ၃။ KBZ Pay / Wave Pay သို့ ငွေလွှဲပြီး <strong>Copy Order</strong> နှိပ်၍ Telegram (@safezonegamingofficial) သို့ Screenshot နှင့်အတူ ပို့ပေးပါ။
+      </div>
     </div>
 
-    <div class="sec rules-card" id="storeRulesSection">
-      <div class="sec-head">
-        <span>📌 စည်းကမ်းချက်များ (Store Rules)</span>
-        <span class="hint">Order မတင်မီ ဖတ်ရှုပါ</span>
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+        <span>အပတ်စဉ် နှင့် လစဉ် ကန့်သတ်အရေအတွက် စည်းကမ်းများ</span>
+        <span>⌄</span>
+      </button>
+      <div class="faq-content">
+        Weekly Diamond Pass နှင့် Bundle အချို့သည် အကောင့်တစ်ခုလျှင် အပတ်စဉ် သို့မဟုတ် လစဉ် ကန့်သတ်အရေအတွက်အတိုင်းသာ ဝယ်ယူဖြည့်သွင်းနိုင်ပါသည်။
       </div>
-      <ul class="rules-list">
-        <li class="rule-item">
-          <span class="rule-sign">⚠️</span>
-          <span>ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက SafeZone Gaming Store Official ဘက်မှ ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။</span>
-        </li>
-        <li class="rule-item">
-          <span class="rule-sign">🧾</span>
-          <span>ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာ နှစ်မျိုးလုံး ပို့ပေးပြီးမှသာ Order ကို အတည်ပြု ဖြည့်သွင်းပေးပါမည်။</span>
-        </li>
-        <li class="rule-item">
-          <span class="rule-sign">⏳</span>
-          <span>ပုံမှန်အားဖြင့် ခဏအတွင်း ဖြည့်သွင်းပေးသော်လည်း Game Server / Network အခက်အခဲရှိချိန်တွင် အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။</span>
-        </li>
-        <li class="rule-item">
-          <span class="rule-sign">💹</span>
-          <span>ဈေးနှုန်းနှင့် Package Stock များသည် ဈေးကွက်အခြေအနေအရ အပြောင်းအလဲ ရှိနိုင်ပါသည်။</span>
-        </li>
-        <li class="rule-item highlight-rule">
-          <span class="rule-sign">🔄</span>
-          <span>package မှားဝယ်မိပါက admin ထံ ဆက်သွယ် ၍ ဝယ်ယူလိုသော package အား top-up မဖြည့်ခင် ပြောင်းလဲနိုင်ပါသည်</span>
-        </li>
-      </ul>
+    </div>
+  </main>
+
+  <footer class="lime-footer">
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="footer-title">အကူညီလိုအပ်ပါသလား?</div>
+        <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="contact-pill-btn">
+          💬 ဆက်သွယ်ရန် (@safezonegamingofficial) ↗
+        </a>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-title">နိုင်ငံ</div>
+        <div class="country-box">
+          <span>🇲🇲</span>
+          <span>မြန်မာ (Myanmar)</span>
+        </div>
+      </div>
+
+      <div class="footer-block">
+        <div class="footer-title">ကျွန်ုပ်တို့နှင့်အတူ အချိန်နှင့်တပြေးညီ အချက်အလက်များ ရယူပါ။</div>
+        <div class="social-row">
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#0284c7;">✈</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#1877f2;">f</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#db2777;">◎</a>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="social-circle" style="background:#111827;">♪</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="coda-bottom-brand">
+    <p>© Copyright SafeZone Gaming Store</p>
+    <p class="coda-legal-line">
+      ဈေးကွက်နှင့် မိတ်ဖက်များ · ဂိမ်းကစားသူများအတွက် · စည်းမျဉ်းဥပဒေများ · သတင်းအချက်အလက်လုံခြုံမှု မူဝါဒ · ငွေလွှဲပြေစာနှင့်အတူ မြန်ဆန်စွာ ဝန်ဆောင်မှုပေးပါသည်။
+    </p>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:#ffffff;border:1.5px solid #cbd5e1;padding:6px 14px;border-radius:10px;">
+      <img id="footerLogoImg" alt="SafeZone Badge" style="width:26px;height:26px;border-radius:6px;" />
+      <span style="font-weight:900;font-size:15px;letter-spacing:1px;color:#280a4c;">SAFEZONE</span>
     </div>
   </div>
 
-  <div class="bottom">
-    <div class="bottom-in">
-      <div>
-        <div class="b-sub" id="bSub">Package မရွေးရသေးပါ</div>
-        <div class="b-price" id="bPrice">0 ကျပ်</div>
+  <div class="bottom-checkout">
+    <div class="checkout-inner">
+      <div class="checkout-summary" id="sumTitle">Weekly Diamond Pass • KBZ / Wave Pay</div>
+      <div class="checkout-savings">
+        <span class="strike-total" id="sumOld">9,500 ကျပ်</span>
+        <span class="save-badge" id="sumSave">အထူးဈေးနှုန်း</span>
       </div>
-      <div class="b-btns">
-        <button type="button" class="btn-ord-cp" id="copyOrderBtn">Copy Order</button>
-        <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="btn-ord-tg" id="tgLink">Order ပို့မည်</a>
+      <div class="checkout-row">
+        <div class="final-price" id="sumPrice">8,100 ကျပ်</div>
+        <div class="checkout-actions">
+          <button type="button" class="btn-copy-order" id="copyOrderBtn">Copy Order</button>
+          <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="btn-pay-now" id="tgOrderBtn">Order ပို့မည်</a>
+        </div>
       </div>
     </div>
   </div>
@@ -722,525 +949,283 @@
   <script>
     const TG_USERNAME = "safezonegamingofficial";
 
-    const STORE_LOGO_DATA = `data:image/svg+xml;utf8,${encodeURIComponent(`
+    // =========================================================================
+    // နေ့စဉ် Smile Coin / MMA ဈေးပြောင်းလဲမှုအလိုက် ဤနေရာတွင် ဈေးနှုန်းများ ပြင်ပါ
+    // =========================================================================
+    const STORE_DATA = {
+      mlbb: {
+        name: "Mobile Legends: Bang Bang",
+        short: "MLBB",
+        sections: [
+          {
+            id: "sec-2x",
+            jumpLabel: "2x Recharge Bonus",
+            jumpIcon: "💎",
+            title: "2x Recharge Bonus",
+            desc: "ပထမဆုံး Recharge Bonus Pack များ — 50 / 150 / 250 / 500 စသည်ဖြင့် ရွေးချယ်နိုင်ပါသည်။",
+            ribbon: "2X BONUS",
+            items: [
+              { title: "50+50 Diamond (2x)", sub: "First Recharge", price: 5500, old: 6500 },
+              { title: "150+150 Diamond (2x)", sub: "First Recharge", price: 16100, old: 18500 },
+              { title: "250+250 Diamond (2x)", sub: "First Recharge", price: 26800, old: 30000 },
+              { title: "500+500 Diamond (2x)", sub: "First Recharge", price: 54000, old: 60000 }
+            ]
+          },
+          {
+            id: "sec-diamonds",
+            jumpLabel: "Diamonds",
+            jumpIcon: "💠",
+            title: "Diamonds",
+            desc: "အဓိက Diamond Package များ — ဈေးနှုန်းများကို နေ့စဉ် အပ်ဒိတ်လုပ်ပေးပါသည်။",
+            ribbon: "INSTANT",
+            items: [
+              { title: "50+5 Diamond", sub: "55 Diamonds", price: 4200, old: 4800 },
+              { title: "150+15 Diamond", sub: "165 Diamonds", price: 12500, old: 14000 },
+              { title: "250+25 Diamond", sub: "275 Diamonds", price: 20000, old: 22500 },
+              { title: "500+65 Diamond", sub: "565 Diamonds", price: 40800, old: 45000 },
+              { title: "1860+335 Diamond", sub: "2195 Diamonds", price: 150000, old: 165000 },
+              { title: "3099+589 Diamond", sub: "3688 Diamonds", price: 250000, old: 275000 }
+            ]
+          },
+          {
+            id: "sec-weekly",
+            jumpLabel: "Weekly Diamond Pass",
+            jumpIcon: "🎟️",
+            title: "Weekly Diamond Pass",
+            desc: "၇ ရက်တာ Diamond နှင့် ဘောနပ်စ်များ ရရှိမည့် Weekly Pass။",
+            ribbon: "POPULAR",
+            items: [
+              { title: "Weekly Pass (1x)", sub: "7 Days Pass", price: 8100, old: 9500 },
+              { title: "Weekly Pass (2x)", sub: "14 Days Pass", price: 16200, old: 19000 },
+              { title: "Twilight Pass", sub: "Special Pass", price: 49800, old: 55000 }
+            ]
+          },
+          {
+            id: "sec-weekly-limit",
+            jumpLabel: "အပတ်စဉ် ကန့်သတ်အရေအတွက်",
+            jumpIcon: "📦",
+            title: "အပတ်စဉ် ကန့်သတ်အရေအတွက် (Weekly Limit Bundle)",
+            desc: "အပတ်စဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Bundle Pack များ။",
+            ribbon: "WEEKLY LIMIT",
+            items: [
+              { title: "Weekly Elite Bundle", sub: "Weekly Limit Pack", price: 5500, old: 6500 },
+              { title: "Weekly Combo 2x Pass", sub: "Limited Weekly", price: 16000, old: 18500 }
+            ]
+          },
+          {
+            id: "sec-monthly-limit",
+            jumpLabel: "လစဉ် ကန့်သတ်အရေအတွက်",
+            jumpIcon: "🗓️",
+            title: "လစဉ် ကန့်သတ်အရေအတွက် (Monthly Limit Bundle)",
+            desc: "လစဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Special Pack များ။",
+            ribbon: "MONTHLY LIMIT",
+            items: [
+              { title: "Monthly Epic Bundle", sub: "Monthly Limit Pack", price: 26800, old: 30000 },
+              { title: "Monthly Mega Diamond", sub: "Monthly Special", price: 84500, old: 92000 }
+            ]
+          }
+        ]
+      },
+      pubg: {
+        name: "PUBG Mobile Official UC",
+        short: "PUBG",
+        sections: [
+          {
+            id: "sec-pubg-uc",
+            jumpLabel: "UC Packs",
+            jumpIcon: "🪙",
+            title: "UC Packs",
+            desc: "PUBG Mobile အတွက် ID ဖြင့် တိုက်ရိုက် ဖြည့်သွင်းနိုင်သော UC Pack များ။",
+            ribbon: "OFFICIAL UC",
+            items: [
+              { title: "60 UC", sub: "Standard Pack", price: 5800, old: 6500 },
+              { title: "300+25 UC", sub: "325 UC Total", price: 28800, old: 32000 },
+              { title: "600+60 UC", sub: "660 UC Total", price: 57000, old: 63000 },
+              { title: "1500+300 UC", sub: "1800 UC Total", price: 141000, old: 155000 }
+            ]
+          },
+          {
+            id: "sec-pubg-prime",
+            jumpLabel: "Prime & Royale",
+            jumpIcon: "👑",
+            title: "Prime & Royale Pass",
+            desc: "Prime / Prime Plus Subscription များ။",
+            ribbon: "PRIME",
+            items: [
+              { title: "Prime (1 Month)", sub: "Monthly Prime", price: 5400, old: 6200 },
+              { title: "Prime Plus (1 Month)", sub: "Monthly Prime Plus", price: 52800, old: 58000 }
+            ]
+          }
+        ]
+      }
+    };
+
+    const LOGO_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#22c55e"/>
-            <stop offset="55%" stop-color="#0ea5e9"/>
-            <stop offset="100%" stop-color="#eab308"/>
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" rx="22" fill="#0d1b2a"/>
-        <circle cx="50" cy="50" r="34" fill="none" stroke="url(#g)" stroke-width="5"/>
-        <polygon points="50,24 72,46 50,76 28,46" fill="#38bdf8" stroke="#f8fafc" stroke-width="2.5"/>
-        <text x="50" y="55" text-anchor="middle" fill="#08121e" font-size="16" font-weight="900" font-family="Arial, sans-serif">SZ</text>
+        <rect width="100" height="100" rx="22" fill="#280a4c"/>
+        <polygon points="50,18 78,46 50,82 22,46" fill="#c7f464" stroke="#ffffff" stroke-width="3"/>
+        <text x="50" y="54" text-anchor="middle" fill="#280a4c" font-size="18" font-weight="900" font-family="Arial, sans-serif">SZ</text>
       </svg>
     `)}`;
 
-    const IMG_ASSETS = {
-      diamond: `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70">
-          <polygon points="18,8 62,8 75,26 40,64 5,26" fill="#1d4ed8"/>
-          <polygon points="18,8 40,8 28,26 5,26" fill="#7dd3fc"/>
-          <polygon points="40,8 62,8 75,26 52,26" fill="#38bdf8"/>
-          <polygon points="28,26 52,26 40,8" fill="#bae6fd"/>
-          <polygon points="5,26 28,26 40,64" fill="#2563eb"/>
-          <polygon points="28,26 52,26 40,64" fill="#60a5fa"/>
-          <polygon points="52,26 75,26 40,64" fill="#1e3a8a"/>
-          <polygon points="18,8 62,8 75,26 40,64 5,26" fill="none" stroke="#e0f2fe" stroke-width="2"/>
-        </svg>
-      `)}`,
-      uc: `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 58">
-          <polygon points="16,6 84,6 89,13 89,45 79,53 10,53 5,45 5,15" fill="#d6c4a1"/>
-          <polygon points="10,11 76,11 81,18 81,42 71,50 4,50 1,42 1,18" fill="#111317" stroke="#f5ebd6" stroke-width="3"/>
-          <text x="41" y="37" text-anchor="middle" fill="#fff8e7" font-size="22" font-weight="900" font-family="Arial, sans-serif" letter-spacing="2">UC</text>
-        </svg>
-      `)}`,
-      weekly: `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70">
-          <rect x="12" y="36" width="56" height="20" rx="4" fill="#18181b" stroke="#eab308" stroke-width="2"/>
-          <polygon points="16,10 60,5 68,34 24,42" fill="#7e22ce" stroke="#f3e8ff" stroke-width="2"/>
-          <polygon points="16,10 60,5 63,16 19,21" fill="#faf5ff"/>
-          <text x="42" y="15" fill="#3b0764" font-size="8" font-weight="900" font-family="Arial, sans-serif">WEEK</text>
-          <polygon points="34,20 48,20 52,27 41,38 30,27" fill="#38bdf8" stroke="#fef08a" stroke-width="1.5"/>
-          <polygon points="21,46 28,51 25,59 18,54 16,46" fill="#60a5fa"/>
-          <polygon points="56,47 63,52 60,60 53,55 51,47" fill="#93c5fd"/>
-        </svg>
-      `)}`,
-      pubgLogo: `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
-          <rect x="0" y="0" width="360" height="120" rx="10" fill="#09090b"/>
-          <rect x="28" y="14" width="304" height="64" rx="4" fill="none" stroke="#eab308" stroke-width="7"/>
-          <rect x="16" y="32" width="12" height="28" fill="#eab308"/>
-          <rect x="332" y="32" width="12" height="28" fill="#eab308"/>
-          <text x="180" y="58" text-anchor="middle" fill="#facc15" font-size="40" font-weight="900" font-family="Arial, sans-serif" letter-spacing="3">PUBG</text>
-          <text x="180" y="106" text-anchor="middle" fill="#eab308" font-size="24" font-weight="900" font-family="Arial, sans-serif" letter-spacing="7">MOBILE</text>
-        </svg>
-      `)}`,
-      mlbbLogo: `data:image/svg+xml;utf8,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
-          <rect x="0" y="0" width="360" height="120" rx="10" fill="#ffffff"/>
-          <polygon points="26,20 78,20 52,60 78,100 26,100 8,60" fill="#f97316"/>
-          <polygon points="38,34 60,34 44,60 60,86 38,86 24,60" fill="#ffffff"/>
-          <text x="92" y="54" fill="#ea580c" font-size="26" font-weight="900" font-family="Arial, sans-serif">MOBILE</text>
-          <text x="92" y="80" fill="#f97316" font-size="24" font-weight="900" font-family="Arial, sans-serif">LEGENDS</text>
-          <text x="94" y="101" fill="#c2410c" font-size="13" font-weight="800" font-family="Arial, sans-serif" letter-spacing="4">BANG BANG</text>
-        </svg>
-      `)}`
-    };
+    document.getElementById("navLogo").src = LOGO_SVG;
+    document.getElementById("heroThumb").src = LOGO_SVG;
+    document.getElementById("footerLogoImg").src = LOGO_SVG;
 
-    const STORE = Object.freeze({
-      mlbb: Object.freeze({
-        name: "MLBB",
-        logo: IMG_ASSETS.mlbbLogo,
-        note: "Mobile Legends: Bang Bang",
-        subTitle: "Server ခွဲများ (ဘေးသို့ ဆွဲရွှေ့ကြည့်ပါ)",
-        hasZone: true,
-        groups: Object.freeze({
-          main: Object.freeze({
-            label: "Main",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 8100, best: true, art: "weekly" },
-              { title: "50+5 Diamond", price: 4200, best: true, art: "diamond" },
-              { title: "150+15 Diamond", price: 12500, best: true, art: "diamond" },
-              { title: "250+25 Diamond", price: 20000, best: true, art: "diamond" },
-              { title: "500+65 Diamond", price: 40800, art: "diamond" },
-              { title: "78+8 Diamond", price: 6600, art: "diamond" },
-              { title: "156+16 Diamond", price: 13000, art: "diamond" },
-              { title: "234+23 Diamond", price: 18800, art: "diamond" },
-              { title: "625+81 Diamond", price: 50500, art: "diamond" },
-              { title: "1860+335 Diamond", price: 150000, art: "diamond" },
-              { title: "3099+589 Diamond", price: 250000, art: "diamond" },
-              { title: "4649+883 Diamond", price: 377000, art: "diamond" },
-              { title: "7740+1548 Diamond", price: 625000, art: "diamond" },
-              { title: "11 Diamond", price: 1500, art: "diamond" },
-              { title: "22 Diamond", price: 3000, art: "diamond" },
-              { title: "42 Diamond", price: 4600, art: "diamond" },
-              { title: "343 Diamond", price: 29000, art: "diamond" },
-              { title: "429 Diamond", price: 35800, art: "diamond" },
-              { title: "515 Diamond", price: 44500, art: "diamond" },
-              { title: "600 Diamond", price: 50000, art: "diamond" },
-              { title: "706 Diamond", price: 57000, art: "diamond" },
-              { title: "878 Diamond", price: 71500, art: "diamond" },
-              { title: "1049 Diamond", price: 84500, art: "diamond" },
-              { title: "1412 Diamond", price: 112500, art: "diamond" },
-              { title: "2195 Diamond", price: 170000, art: "diamond" },
-              { title: "2901 Diamond", price: 225000, art: "diamond" },
-              { title: "3688 Diamond", price: 279000, art: "diamond" },
-              { title: "4394 Diamond", price: 337000, art: "diamond" },
-              { title: "5532 Diamond", price: 425000, art: "diamond" },
-              { title: "9288 Diamond", price: 705000, art: "diamond" }
-            ])
-          }),
-          myanmar: Object.freeze({
-            label: "Myanmar",
-            items: Object.freeze([
-              { title: "202 Diamond", price: 16000, best: true, art: "diamond" },
-              { title: "404 Diamond", price: 31700, art: "diamond" },
-              { title: "829 Diamond", price: 63000, best: true, art: "diamond" },
-              { title: "2157 Diamond", price: 156000, art: "diamond" },
-              { title: "3489 Diamond", price: 239000, art: "diamond" },
-              { title: "4362 Diamond", price: 310000, art: "diamond" },
-              { title: "6598 Diamond", price: 462000, art: "diamond" },
-              { title: "8796 Diamond", price: 618000, art: "diamond" }
-            ])
-          }),
-          malaysia: Object.freeze({
-            label: "Malaysia",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 12000, best: true, art: "weekly" },
-              { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
-              { title: "150+150 (2x)", price: 16100, art: "diamond" },
-              { title: "250+250 (2x)", price: 26800, art: "diamond" },
-              { title: "500+500 (2x)", price: 54000, art: "diamond" },
-              { title: "Twilight Pass", price: 50000, art: "weekly" },
-              { title: "Weekly Elite", price: 5500, art: "weekly" },
-              { title: "Monthly Epic", price: 26800, art: "weekly" },
-              { title: "14 Diamond", price: 1450, art: "diamond" },
-              { title: "42 Diamond", price: 4200, art: "diamond" },
-              { title: "70 Diamond", price: 6900, art: "diamond" },
-              { title: "140 Diamond", price: 13700, art: "diamond" },
-              { title: "284 Diamond", price: 27400, art: "diamond" },
-              { title: "355 Diamond", price: 34000, art: "diamond" },
-              { title: "429 Diamond", price: 40800, art: "diamond" },
-              { title: "716 Diamond", price: 69000, art: "diamond" },
-              { title: "1085 Diamond", price: 101000, art: "diamond" },
-              { title: "1446 Diamond", price: 129000, art: "diamond" },
-              { title: "2976 Diamond", price: 267500, art: "diamond" },
-              { title: "7502 Diamond", price: 655000, art: "diamond" }
-            ])
-          }),
-          philippine: Object.freeze({
-            label: "Philippine",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 10300, best: true, art: "weekly" },
-              { title: "50+50 (2x)", price: 5000, best: true, art: "diamond" },
-              { title: "150+150 (2x)", price: 14600, art: "diamond" },
-              { title: "250+250 (2x)", price: 24300, art: "diamond" },
-              { title: "500+500 (2x)", price: 49000, art: "diamond" },
-              { title: "Twilight Pass", price: 49800, art: "weekly" },
-              { title: "Weekly Elite", price: 5000, art: "weekly" },
-              { title: "Monthly Epic", price: 24300, art: "weekly" },
-              { title: "11 Diamond", price: 1100, art: "diamond" },
-              { title: "22 Diamond", price: 2100, art: "diamond" },
-              { title: "56 Diamond", price: 4900, art: "diamond" },
-              { title: "112 Diamond", price: 9700, art: "diamond" },
-              { title: "223 Diamond", price: 19400, art: "diamond" },
-              { title: "336 Diamond", price: 29000, art: "diamond" },
-              { title: "570 Diamond", price: 48000, art: "diamond" },
-              { title: "1163 Diamond", price: 95500, art: "diamond" },
-              { title: "2398 Diamond", price: 189000, art: "diamond" },
-              { title: "6042 Diamond", price: 471000, art: "diamond" }
-            ])
-          }),
-          singapore: Object.freeze({
-            label: "Singapore",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 12000, best: true, art: "weekly" },
-              { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
-              { title: "150+150 (2x)", price: 16100, art: "diamond" },
-              { title: "250+250 (2x)", price: 26800, art: "diamond" },
-              { title: "500+500 (2x)", price: 54000, art: "diamond" },
-              { title: "Weekly Elite", price: 5500, art: "weekly" },
-              { title: "Monthly Epic", price: 26800, art: "weekly" },
-              { title: "14 Diamond", price: 1450, art: "diamond" },
-              { title: "42 Diamond", price: 4200, art: "diamond" },
-              { title: "70 Diamond", price: 6900, art: "diamond" },
-              { title: "140 Diamond", price: 13700, art: "diamond" },
-              { title: "355 Diamond", price: 34000, art: "diamond" },
-              { title: "429 Diamond", price: 40800, art: "diamond" },
-              { title: "716 Diamond", price: 67800, art: "diamond" },
-              { title: "1085 Diamond", price: 102000, art: "diamond" },
-              { title: "1446 Diamond", price: 134500, art: "diamond" },
-              { title: "2976 Diamond", price: 267500, art: "diamond" },
-              { title: "7502 Diamond", price: 655000, art: "diamond" }
-            ])
-          }),
-          indonesia: Object.freeze({
-            label: "Indonesia",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 10000, best: true, art: "weekly" },
-              { title: "50+50 (2x)", price: 5400, best: true, art: "diamond" },
-              { title: "150+150 (2x)", price: 16000, art: "diamond" },
-              { title: "250+250 (2x)", price: 26500, art: "diamond" },
-              { title: "500+500 (2x)", price: 53000, art: "diamond" },
-              { title: "Twilight Pass", price: 52500, art: "weekly" },
-              { title: "Weekly Elite", price: 5300, art: "weekly" },
-              { title: "Monthly Epic", price: 26200, art: "weekly" },
-              { title: "5 Diamond", price: 600, art: "diamond" },
-              { title: "12 Diamond", price: 1300, art: "diamond" },
-              { title: "19 Diamond", price: 2000, art: "diamond" },
-              { title: "28 Diamond", price: 2850, art: "diamond" },
-              { title: "44 Diamond", price: 4200, art: "diamond" },
-              { title: "59 Diamond", price: 5600, art: "diamond" },
-              { title: "85 Diamond", price: 8000, art: "diamond" },
-              { title: "170 Diamond", price: 16000, art: "diamond" },
-              { title: "240 Diamond", price: 22500, art: "diamond" },
-              { title: "296 Diamond", price: 27800, art: "diamond" },
-              { title: "408 Diamond", price: 38000, art: "diamond" },
-              { title: "568 Diamond", price: 51800, art: "diamond" },
-              { title: "875 Diamond", price: 79000, art: "diamond" },
-              { title: "2010 Diamond", price: 170500, art: "diamond" },
-              { title: "4830 Diamond", price: 408000, art: "diamond" }
-            ])
-          }),
-          russia: Object.freeze({
-            label: "Russia",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 11600, best: true, art: "weekly" },
-              { title: "50+50 (2x)", price: 5750, art: "diamond" },
-              { title: "150+150 (2x)", price: 17200, art: "diamond" },
-              { title: "250+250 (2x)", price: 28600, art: "diamond" },
-              { title: "500+500 (2x)", price: 57000, art: "diamond" },
-              { title: "35 Diamond", price: 3750, art: "diamond" },
-              { title: "1155 Diamond", price: 113500, art: "diamond" },
-              { title: "1765 Diamond", price: 169500, art: "diamond" },
-              { title: "2975 Diamond", price: 282000, art: "diamond" },
-              { title: "6000 Diamond", price: 562000, art: "diamond" }
-            ])
-          }),
-          turkey: Object.freeze({
-            label: "Turkey",
-            items: Object.freeze([
-              { title: "Weekly Pass", price: 10900, best: true, art: "weekly" },
-              { title: "Twilight Pass", price: 45400, art: "weekly" },
-              { title: "Weekly Elite", price: 4900, art: "weekly" },
-              { title: "Monthly Epic", price: 23700, art: "weekly" }
-            ])
-          }),
-          region: Object.freeze({
-            label: "Region Pack",
-            items: Object.freeze([
-              { title: "50+50 (2x)", price: 5500, best: true, art: "diamond" },
-              { title: "150+150 (2x)", price: 16300, art: "diamond" },
-              { title: "250+250 (2x)", price: 27100, art: "diamond" },
-              { title: "500+500 (2x)", price: 55000, art: "diamond" },
-              { title: "16 Diamond", price: 1450, art: "diamond" },
-              { title: "44 Diamond", price: 3800, art: "diamond" },
-              { title: "88 Diamond", price: 7400, art: "diamond" },
-              { title: "133 Diamond", price: 11100, art: "diamond" },
-              { title: "221 Diamond", price: 18400, art: "diamond" },
-              { title: "494 Diamond", price: 40500, art: "diamond" },
-              { title: "1041 Diamond", price: 80800, art: "diamond" },
-              { title: "2645 Diamond", price: 200000, art: "diamond" },
-              { title: "6146 Diamond", price: 455000, art: "diamond" }
-            ])
-          })
-        })
-      }),
-      pubg: Object.freeze({
-        name: "PUBG",
-        logo: IMG_ASSETS.pubgLogo,
-        note: "PUBG MOBILE Official Top-Up",
-        subTitle: "PUBG အမျိုးအစား ရွေးချယ်ရန်",
-        hasZone: false,
-        groups: Object.freeze({
-          uc: Object.freeze({
-            label: "UC",
-            items: Object.freeze([
-              { title: "60 UC", price: 5800, best: true, art: "uc" },
-              { title: "300+25 UC", price: 28800, best: true, art: "uc" },
-              { title: "600+60 UC", price: 57000, best: true, art: "uc" },
-              { title: "1500+300 UC", price: 141000, art: "uc" },
-              { title: "3000+850 UC", price: 280000, art: "uc" },
-              { title: "3850 UC", price: 262000, art: "uc" },
-              { title: "6000+2100 UC", price: 558000, art: "uc" },
-              { title: "8100 UC", price: 522000, art: "uc" }
-            ])
-          }),
-          wow: Object.freeze({
-            label: "WOW Coin",
-            items: Object.freeze([
-              { title: "60 WOW Coin", price: 5400, best: true, art: "uc" },
-              { title: "325 WOW Coin", price: 27800, best: true, art: "uc" },
-              { title: "660 WOW Coin", price: 55000, art: "uc" },
-              { title: "1800 WOW Coin", price: 136000, art: "uc" },
-              { title: "3850 WOW Coin", price: 270000, art: "uc" },
-              { title: "8100 WOW Coin", price: 535000, art: "uc" }
-            ])
-          }),
-          pass_risk: Object.freeze({
-            label: "Pass / Prime / Risk ID",
-            items: Object.freeze([
-              { title: "Prime (1 Month)", price: 5400, best: true, art: "uc" },
-              { title: "Prime (3 Months)", price: 16500, art: "uc" },
-              { title: "Prime (6 Months)", price: 31800, art: "uc" },
-              { title: "Prime (12 Months)", price: 63000, art: "uc" },
-              { title: "Prime Plus (1 Month)", price: 52800, art: "uc" },
-              { title: "Prime Plus (3 Months)", price: 156000, art: "uc" },
-              { title: "Prime Plus (6 Months)", price: 304000, art: "uc" },
-              { title: "Risk ID — 60 UC", price: 5500, best: true, art: "uc" },
-              { title: "Risk ID — 325 UC", price: 27500, art: "uc" },
-              { title: "Risk ID — 660 UC", price: 54500, art: "uc" },
-              { title: "Risk ID — 1800 UC", price: 134500, art: "uc" }
-            ])
-          })
-        })
-      })
-    });
+    let activeGame = "mlbb";
+    let selectedItem = STORE_DATA.mlbb.sections[2].items[0];
 
-    document.addEventListener("contextmenu", (e) => {
-      if (!e.target.closest("input, textarea")) {
-        e.preventDefault();
-      }
-    });
+    function fmt(n) {
+      return Number(n).toLocaleString("en-US") + " ကျပ်";
+    }
 
-    document.addEventListener("keydown", (e) => {
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === "U")
-      ) {
-        e.preventDefault();
-      }
-    });
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1500);
+    }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const storeLogoImg = document.getElementById("storeLogoImg");
-      if (storeLogoImg) {
-        storeLogoImg.src = STORE_LOGO_DATA;
-      }
+    function updateBottomBar() {
+      const serverVal = document.getElementById("serverRegion").value;
+      document.getElementById("sumTitle").textContent =
+        `${STORE_DATA[activeGame].short} • ${selectedItem.title} (${serverVal})`;
+      document.getElementById("sumPrice").textContent = fmt(selectedItem.price);
+      document.getElementById("sumOld").textContent = fmt(selectedItem.old || Math.round(selectedItem.price * 1.12));
+      document.getElementById("sumSave").textContent = "သက်သာသော ဈေးနှုန်း";
+    }
 
-      const state = {
-        game: "mlbb",
-        sub: "main",
-        idx: 0
-      };
+    function renderGameStore() {
+      const g = STORE_DATA[activeGame];
+      document.getElementById("heroTitle").textContent = g.name;
 
-      const gameRow = document.getElementById("gameRow");
-      const gameShowcaseImg = document.getElementById("gameShowcaseImg");
-      const gameShowcaseNote = document.getElementById("gameShowcaseNote");
-      const subRowWrap = document.getElementById("subRowWrap");
-      const subLabel = document.getElementById("subLabel");
-      const subRow = document.getElementById("subRow");
-      const pidInput = document.getElementById("pid");
-      const zidInput = document.getElementById("zid");
-      const zidField = document.getElementById("zidField");
-      const ignManual = document.getElementById("ignManual");
-      const pkgTitle = document.getElementById("pkgTitle");
-      const pkgCount = document.getElementById("pkgCount");
-      const pkgGrid = document.getElementById("pkgGrid");
-      const bSub = document.getElementById("bSub");
-      const bPrice = document.getElementById("bPrice");
-      const toast = document.getElementById("toast");
+      const quickGrid = document.getElementById("quickJumpGrid");
+      const sectionsContainer = document.getElementById("sectionsContainer");
+      quickGrid.innerHTML = "";
+      sectionsContainer.innerHTML = "";
 
-      function fmtKyat(n) {
-        return Number(n).toLocaleString("en-US") + " ကျပ်";
-      }
-
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 1500);
-      }
-
-      function currentGroup() {
-        const g = STORE[state.game] || STORE.mlbb;
-        return g.groups[state.sub] || Object.values(g.groups)[0];
-      }
-
-      function currentPkg() {
-        const items = currentGroup().items;
-        return items[state.idx] || items[0];
-      }
-
-      function renderGameBanner() {
-        const g = STORE[state.game] || STORE.mlbb;
-        gameShowcaseImg.src = g.logo;
-        gameShowcaseNote.textContent = g.note;
-      }
-
-      function renderSub() {
-        const g = STORE[state.game] || STORE.mlbb;
-        subRowWrap.style.display = "block";
-        subLabel.textContent = g.subTitle;
-        zidField.style.display = g.hasZone ? "flex" : "none";
-        subRow.innerHTML = "";
-
-        Object.entries(g.groups).forEach(([key, grp]) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tab-btn" + (state.sub === key ? " active" : "");
-          btn.textContent = grp.label;
-          btn.addEventListener("click", () => {
-            state.sub = key;
-            state.idx = 0;
-            renderSub();
-            renderPkg();
-            renderBottom();
-          });
-          subRow.appendChild(btn);
+      g.sections.forEach((sec, sIdx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "jump-chip" + (sIdx === 0 ? " selected" : "");
+        chip.innerHTML = `<span class="jump-icon">${sec.jumpIcon}</span><span>${sec.jumpLabel}</span>`;
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".jump-chip").forEach((c) => c.classList.remove("selected"));
+          chip.classList.add("selected");
+          const targetEl = document.getElementById(sec.id);
+          if (targetEl) {
+            const y = targetEl.getBoundingClientRect().top + window.scrollY - 72;
+            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+            targetEl.classList.remove("flash-focus");
+            void targetEl.offsetWidth;
+            targetEl.classList.add("flash-focus");
+            setTimeout(() => targetEl.classList.remove("flash-focus"), 1100);
+          }
         });
-      }
+        quickGrid.appendChild(chip);
 
-      function renderPkg() {
-        const g = STORE[state.game] || STORE.mlbb;
-        const grp = currentGroup();
-        const items = grp.items;
+        const secDiv = document.createElement("div");
+        secDiv.className = "cat-section";
+        secDiv.id = sec.id;
+        secDiv.innerHTML = `
+          <div class="cat-heading">${sec.title}</div>
+          <div class="cat-desc">${sec.desc}</div>
+          <div class="pkg-grid" id="grid-${sec.id}"></div>
+        `;
+        sectionsContainer.appendChild(secDiv);
 
-        pkgTitle.textContent = `${g.name} (${grp.label}) — ဝယ်ယူလိုသည့် ပမာဏကို နှိပ်ပါ`;
-        pkgCount.textContent = `${items.length} items`;
-        pkgGrid.innerHTML = "";
-
-        items.forEach((p, i) => {
+        const gridEl = secDiv.querySelector(".pkg-grid");
+        sec.items.forEach((item) => {
           const card = document.createElement("div");
-          card.className = "pkg-box" + (state.idx === i ? " active" : "");
+          card.className = "pkg-card" + (selectedItem && selectedItem.title === item.title ? " active" : "");
           card.innerHTML = `
-            ${p.best ? '<span class="best-badge">BEST</span>' : ""}
-            <div class="pkg-art"><img src="${IMG_ASSETS[p.art] || IMG_ASSETS.diamond}" alt="${p.title}" /></div>
-            <div class="pkg-label">${p.title}</div>
-            <div class="price-btn-pill">${fmtKyat(p.price)}</div>
+            <div class="top-ribbon">${sec.ribbon}</div>
+            <div class="pkg-body">
+              <div class="pkg-name">${item.title}</div>
+              <div class="pkg-bonus">${item.sub}</div>
+              <div class="pkg-art">💎</div>
+            </div>
+            <div class="pkg-price-box">
+              <span class="pkg-from">From</span>
+              <div class="pkg-price">${fmt(item.price)}</div>
+              <div class="pkg-strike-row">
+                <span class="pkg-save">SAVE</span>
+                <span class="pkg-old">${fmt(item.old || Math.round(item.price * 1.12))}</span>
+              </div>
+            </div>
           `;
           card.addEventListener("click", () => {
-            state.idx = i;
-            renderPkg();
-            renderBottom();
+            selectedItem = item;
+            document.querySelectorAll(".pkg-card").forEach((el) => el.classList.remove("active"));
+            card.classList.add("active");
+            updateBottomBar();
+            showToast(`${item.title} ရွေးချယ်ပြီးပါပြီ`);
           });
-          pkgGrid.appendChild(card);
-        });
-      }
-
-      function renderBottom() {
-        const g = STORE[state.game] || STORE.mlbb;
-        const grp = currentGroup();
-        const p = currentPkg();
-        bSub.textContent = `${g.name} [${grp.label}] — ${p.title}`;
-        bPrice.textContent = fmtKyat(p.price);
-      }
-
-      gameRow.addEventListener("click", (e) => {
-        const btn = e.target.closest(".tab-btn");
-        if (!btn) return;
-        const targetGame = btn.dataset.game;
-        if (!STORE[targetGame]) return;
-
-        document.querySelectorAll("#gameRow .tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        state.game = targetGame;
-        state.sub = Object.keys(STORE[state.game].groups)[0];
-        state.idx = 0;
-
-        renderGameBanner();
-        renderSub();
-        renderPkg();
-        renderBottom();
-      });
-
-      async function copyText(val) {
-        try {
-          await navigator.clipboard.writeText(val);
-        } catch {
-          const ta = document.createElement("textarea");
-          ta.value = val;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-      }
-
-      document.querySelectorAll(".btn-cp").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await copyText(btn.dataset.cp);
-          showToast(`${btn.dataset.cp} Copy ကူးပြီးပါပြီ`);
+          gridEl.appendChild(card);
         });
       });
 
-      function buildOrderMsg() {
-        const g = STORE[state.game] || STORE.mlbb;
-        const grp = currentGroup();
-        const p = currentPkg();
-        const pid = pidInput.value.trim().replace(/[^\w-]/g, "") || "-";
-        const zid = zidInput.value.trim().replace(/[^\w-]/g, "");
-        const ign = ignManual.value.trim().slice(0, 40) || "Admin စစ်ဆေးပေးရန်";
-
-        return [
-          "SafeZone Gaming Store — Order",
-          `Game: ${g.name}`,
-          `Category/Server: ${grp.label}`,
-          `Package: ${p.title} (${fmtKyat(p.price)})`,
-          `ID: ${pid}${g.hasZone ? ` (${zid || "-"})` : ""}`,
-          `Game Name: ${ign}`
-        ].filter(Boolean).join("\n");
+      if (!selectedItem || !g.sections.some((s) => s.items.some((i) => i.title === selectedItem.title))) {
+        selectedItem = g.sections[0].items[0];
       }
+      updateBottomBar();
+    }
 
-      document.getElementById("copyOrderBtn").addEventListener("click", async () => {
-        await copyText(buildOrderMsg());
-        showToast("Order Copy ကူးပြီးပါပြီ");
-      });
-
-      document.getElementById("tgLink").addEventListener("click", (e) => {
-        e.currentTarget.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderMsg())}`;
-      });
-
-      renderGameBanner();
-      renderSub();
-      renderPkg();
-      renderBottom();
+    document.getElementById("gameSwitch").addEventListener("click", (e) => {
+      const btn = e.target.closest(".game-btn");
+      if (!btn) return;
+      activeGame = btn.dataset.game;
+      document.querySelectorAll(".game-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedItem = STORE_DATA[activeGame].sections[0].items[0];
+      renderGameStore();
     });
+
+    document.getElementById("serverRegion").addEventListener("change", updateBottomBar);
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    document.querySelectorAll(".copy-mini-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await copyText(btn.dataset.cp);
+        showToast(`${btn.dataset.cp} Copy ကူးပြီးပါပြီ`);
+      });
+    });
+
+    function buildOrderText() {
+      const pid = document.getElementById("playerId").value.trim() || "-";
+      const zid = document.getElementById("zoneId").value.trim() || "-";
+      const srv = document.getElementById("serverRegion").value;
+      return [
+        "SafeZone Gaming Store — Order",
+        `Game: ${STORE_DATA[activeGame].name}`,
+        `Server Region: ${srv}`,
+        `Package: ${selectedItem.title} (${fmt(selectedItem.price)})`,
+        `ID: ${pid} (${zid})`
+      ].join("\n");
+    }
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      await copyText(buildOrderText());
+      showToast("Order စာ Copy ကူးပြီးပါပြီ");
+    });
+
+    document.getElementById("tgOrderBtn").addEventListener("click", (e) => {
+      e.currentTarget.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderText())}`;
+    });
+
+    renderGameStore();
   </script>
 </body>
 </html>
