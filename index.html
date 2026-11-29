@@ -50,6 +50,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .top h1 {
@@ -66,10 +67,12 @@
       background: rgba(34, 197, 94, 0.18);
       color: #86efac;
       border: 1.5px solid var(--green);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .sec {
@@ -345,6 +348,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       background: rgba(10, 18, 30, 0.85);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -356,6 +360,24 @@
       font-weight: 800;
     }
 
+    .w-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-call {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid #60a5fa;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     .btn-cp {
       background: rgba(34, 197, 94, 0.2);
       color: #86efac;
@@ -365,6 +387,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Guide & Rules */
@@ -410,6 +433,15 @@
       font-size: 12.5px;
       line-height: 1.55;
       color: #fef08a;
+    }
+
+    .rule-item.highlight-rule {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1.5px solid #4ade80;
+      border-left: 5px solid #22c55e;
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.18);
     }
 
     .rule-sign {
@@ -507,10 +539,10 @@
         <h1>SafeZone Gaming Store</h1>
         <p>MLBB & PUBG Mobile Top-Up</p>
       </div>
-      <div class="admin-pill">@Thargyee35</div>
+      <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="admin-pill">@safezonegamingofficial</a>
     </div>
 
-    <!-- How to Use (Placed above Game Selector) -->
+    <!-- How to Use -->
     <div class="sec" id="howToUseSection">
       <div class="sec-head">
         <span>ဝယ်ယူနည်း (How to Use)</span>
@@ -531,7 +563,7 @@
         </li>
         <li class="guide-item">
           <span class="guide-step">အဆင့် ၄</span>
-          ငွေလွှဲပီးပါက Order ပို့မည် ကို နှိပ်ပြီး Telegram Admin (@Thargyee35) ကို Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
+          ငွေလွှဲပီးပါက Copy Order စာကို နှိပ်၊ Order ပို့မည် ကို နှိပ်ပြီး Telegram Admin (@safezonegamingofficial) ကို Order စာနှင့် ငွေလွှဲပြေစာ (Screenshot) ကို တစ်ခါတည်း ပို့ပေးပါ။
         </li>
       </ul>
     </div>
@@ -596,7 +628,7 @@
     <div class="sec">
       <div class="sec-head">
         <span>ငွေလွှဲရန် Wallet</span>
-        <span class="hint">နံပါတ်ဘေးမှ Copy နှိပ်ပါ</span>
+        <span class="hint">ခေါ်ဆိုရန် / Copy ကူးရန် နှိပ်ပါ</span>
       </div>
       <div class="wallet-grid">
         <div class="w-box kbz">
@@ -604,15 +636,21 @@
           <div class="w-name">Thet Tun Zaw</div>
           <div class="w-num-box">
             <span class="w-num">09779877940</span>
-            <button type="button" class="btn-cp" data-cp="09779877940">Copy</button>
+            <div class="w-actions">
+              <a href="tel:09779877940" class="btn-call">ဖုန်းခေါ်</a>
+              <button type="button" class="btn-cp" data-cp="09779877940">Copy</button>
+            </div>
           </div>
         </div>
         <div class="w-box wave">
           <div class="w-title">Wave Pay</div>
-          <div class="w-name">May Thazin Cho</div>
+          <div class="w-name">Thet Tun Zaw</div>
           <div class="w-num-box">
-            <span class="w-num">09669598119</span>
-            <button type="button" class="btn-cp" data-cp="09669598119">Copy</button>
+            <span class="w-num">09779877940</span>
+            <div class="w-actions">
+              <a href="tel:09779877940" class="btn-call">ဖုန်းခေါ်</a>
+              <button type="button" class="btn-cp" data-cp="09779877940">Copy</button>
+            </div>
           </div>
         </div>
       </div>
@@ -641,6 +679,10 @@
           <span class="rule-sign">💹</span>
           <span>ဈေးနှုန်းနှင့် Package Stock များသည် ဈေးကွက်အခြေအနေအရ အပြောင်းအလဲ ရှိနိုင်ပါသည်။</span>
         </li>
+        <li class="rule-item highlight-rule">
+          <span class="rule-sign">🔄</span>
+          <span>package မှားဝယ်မိပါက admin ထံ ဆက်သွယ် ၍ ဝယ်ယူလိုသော package အား top-up မဖြည့်ခင် ပြောင်းလဲနိုင်ပါသည်</span>
+        </li>
       </ul>
     </div>
   </div>
@@ -653,12 +695,14 @@
       </div>
       <div class="b-btns">
         <button type="button" class="btn-ord-cp" id="copyOrderBtn">Copy Order</button>
-        <a href="https://t.me/Thargyee35" target="_blank" rel="noopener" class="btn-ord-tg" id="tgLink">Order ပို့မည်</a>
+        <a href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener noreferrer" class="btn-ord-tg" id="tgLink">Order ပို့မည်</a>
       </div>
     </div>
   </div>
 
   <script>
+    const TG_USERNAME = "safezonegamingofficial";
+
     const IMG_ASSETS = {
       diamond: `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70">
@@ -1129,7 +1173,7 @@
       });
 
       document.getElementById("tgLink").addEventListener("click", (e) => {
-        e.currentTarget.href = `https://t.me/Thargyee35?text=${encodeURIComponent(buildOrderMsg())}`;
+        e.currentTarget.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderMsg())}`;
       });
 
       renderGameBanner();
