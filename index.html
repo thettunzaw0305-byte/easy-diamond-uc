@@ -27,6 +27,10 @@
       --brand-soft: #f5effb;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -176,7 +180,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .game-btn {
@@ -198,6 +202,31 @@
       box-shadow: 0 4px 14px rgba(109, 40, 217, 0.14);
     }
 
+    /* Quick Jump Bar (Weekly Pass / Package) */
+    .jump-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .jump-btn {
+      background: var(--card-bg);
+      color: var(--purple-dark);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jump-btn:hover {
+      background: var(--brand-soft);
+      border-color: var(--purple-btn);
+    }
+
     /* Cards */
     .card {
       background: var(--card-bg);
@@ -206,6 +235,7 @@
       padding: 16px;
       margin-bottom: 16px;
       box-shadow: 0 4px 16px rgba(40, 10, 76, 0.05);
+      scroll-margin-top: 16px;
     }
 
     .card-title {
@@ -324,38 +354,47 @@
       color: var(--muted);
     }
 
-    /* Payment Info */
+    /* Payment Info (Distinct Full Border Per Method) */
     .pay-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     .pay-row {
       background: var(--sub-box);
-      border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 12px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
+    .pay-row.kbz-card {
+      border: 2px solid var(--kbz-blue);
+      background: #eff6ff;
+    }
+
+    .pay-row.wave-card {
+      border: 2px solid var(--wave-yellow);
+      background: #fefce8;
+    }
+
     .pay-method.kbz {
       color: var(--kbz-blue);
-      font-weight: 800;
-      font-size: 12.5px;
+      font-weight: 900;
+      font-size: 13px;
     }
 
     .pay-method.wave {
-      color: var(--wave-yellow);
-      font-weight: 800;
-      font-size: 12.5px;
+      color: #a16207;
+      font-weight: 900;
+      font-size: 13px;
     }
 
     .pay-number {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--text);
       margin-top: 2px;
@@ -364,6 +403,7 @@
     .pay-owner {
       font-size: 12px;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .btn-copy-num {
@@ -397,6 +437,46 @@
 
     .note-list strong {
       color: var(--purple-dark);
+    }
+
+    /* Contact & Viber Box */
+    .contact-box {
+      background: var(--sub-box);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .contact-lead {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .contact-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
     }
 
     /* Lime Footer */
@@ -544,10 +624,10 @@
       </div>
 
       <div class="tg-bar">
-        <a href="#" target="_blank" id="tgAdminLink" class="tg-link-btn primary">
+        <a href="https://t.me/safezonegamingofficial" target="_blank" id="tgAdminLink" class="tg-link-btn primary">
           ✈️ Telegram Admin
         </a>
-        <a href="#" target="_blank" id="tgChannelLink" class="tg-link-btn secondary">
+        <a href="https://t.me/safezonegamingoc" target="_blank" id="tgChannelLink" class="tg-link-btn secondary">
           📢 Telegram Channel
         </a>
       </div>
@@ -566,10 +646,34 @@
       </button>
     </div>
 
-    <!-- Step 1: Account Info -->
-    <div class="card">
+    <!-- Quick Jump: Weekly Pass / Packages -->
+    <div class="jump-bar">
+      <button type="button" class="jump-btn" onclick="jumpToSection('weeklySection')">
+        🎟️ Weekly Pass
+      </button>
+      <button type="button" class="jump-btn" onclick="jumpToSection('packageSection')">
+        📦 Packages
+      </button>
+    </div>
+
+    <!-- How to Use (Placed Above Account Info) -->
+    <div class="card" id="howToUseSection">
       <div class="card-title">
         <span class="step-badge">1</span>
+        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း</span>
+      </div>
+      <ul class="note-list">
+        <li><strong>၁။</strong> ဂိမ်း (MLBB / PUBG) ရွေးပြီး <strong>Weekly Pass</strong> သို့မဟုတ် <strong>Packages</strong> ခလုတ်ကို နှိပ်၍ ဈေးနှုန်းစာရင်းသို့ တိုက်ရိုက်သွားနိုင်ပါသည်။</li>
+        <li><strong>၂။</strong> အောက်ပါ အကောင့်အချက်အလက်ကွက်တွင် User ID / Zone ID (သို့မဟုတ် Player ID) နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
+        <li><strong>၃။</strong> ဝယ်လိုသော Weekly Pass သို့မဟုတ် Package Card ကို နှိပ်ရွေးပြီး KBZPay / WavePay (<strong>09779877940 - Thet Tun Zaw</strong>) သို့ ငွေလွှဲပါ။</li>
+        <li><strong>၄။</strong> အောက်ခြေက <strong>Telegram မှာဝယ်မယ်</strong> (သို့မဟုတ် <strong>Copy</strong>) နှိပ်ပြီး အော်ဒါစာသားနှင့် ငွေလွှဲပြေစာ Screenshot ကို Admin ထံ ပို့ပေးပါ။</li>
+      </ul>
+    </div>
+
+    <!-- Account Info -->
+    <div class="card" id="accountSection">
+      <div class="card-title">
+        <span class="step-badge">2</span>
         <span>အကောင့်အချက်အလက် ဖြည့်သွင်းပါ</span>
       </div>
       <div class="inputs-col">
@@ -591,49 +695,46 @@
 
         <div>
           <label for="serverSelect">Server ရွေးချယ်ပါ</label>
-          <select id="serverSelect" onchange="renderPackages()"></select>
+          <select id="serverSelect" onchange="renderAllPackages()"></select>
         </div>
       </div>
     </div>
 
-    <!-- Step 2: Packages -->
-    <div class="card">
+    <!-- Weekly Pass Section -->
+    <div class="card" id="weeklySection">
       <div class="card-title">
-        <span class="step-badge">2</span>
-        <span>Package နှင့် ဈေးနှုန်း ရွေးချယ်ပါ</span>
+        <span class="step-badge">3</span>
+        <span>Weekly Pass</span>
       </div>
-      <div class="pkg-grid" id="packageGrid">
-        <div class="empty-box">Google Sheet မှ ဈေးနှုန်းများ ရယူနေပါသည်...</div>
+      <div class="pkg-grid" id="weeklyGrid">
+        <div class="empty-box">Weekly Pass စာရင်း ရယူနေပါသည်...</div>
       </div>
     </div>
 
-    <!-- Step 3: Payment Info -->
-    <div class="card">
+    <!-- Packages Section -->
+    <div class="card" id="packageSection">
       <div class="card-title">
-        <span class="step-badge">3</span>
+        <span class="step-badge">4</span>
+        <span>Packages</span>
+      </div>
+      <div class="pkg-grid" id="packageGrid">
+        <div class="empty-box">Google Sheet မှ Package ဈေးနှုန်းများ ရယူနေပါသည်...</div>
+      </div>
+    </div>
+
+    <!-- Payment Info -->
+    <div class="card" id="paymentSection">
+      <div class="card-title">
+        <span class="step-badge">5</span>
         <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
       </div>
       <div class="pay-list" id="paymentList"></div>
     </div>
 
-    <!-- Step 4: How to Use -->
-    <div class="card">
+    <!-- Terms & Rules -->
+    <div class="card" id="rulesSection">
       <div class="card-title">
-        <span class="step-badge">4</span>
-        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း</span>
-      </div>
-      <ul class="note-list">
-        <li><strong>၁။</strong> MLBB သို့မဟုတ် PUBG ရွေးချယ်ပြီး User ID / Zone ID (သို့မဟုတ် Player ID) နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
-        <li><strong>၂။</strong> ဝယ်လိုသော Package (သို့မဟုတ် 2x Pack) ကို နှိပ်ရွေးပါ။</li>
-        <li><strong>၃။</strong> KBZPay သို့မဟုတ် WavePay နံပါတ် <strong>09779877940 (Thet Tun Zaw)</strong> သို့ ကျသင့်ငွေ လွှဲပြီး ပြေစာ Screenshot ရိုက်ထားပါ။</li>
-        <li><strong>၄။</strong> အောက်ခြေက <strong>Telegram မှာဝယ်မယ်</strong> (သို့မဟုတ် <strong>Copy</strong>) နှိပ်ပြီး အော်ဒါစာသားနှင့် ပြေစာ Screenshot ကို Admin ထံ ပို့ပေးပါ။</li>
-      </ul>
-    </div>
-
-    <!-- Step 5: Terms & Rules -->
-    <div class="card">
-      <div class="card-title">
-        <span class="step-badge">5</span>
+        <span class="step-badge">6</span>
         <span>ဝယ်ယူမှု စည်းကမ်းချက်များ</span>
       </div>
       <ul class="note-list">
@@ -642,6 +743,28 @@
         <li><strong>ကြာချိန်:</strong> ပုံမှန်အားဖြင့် မိနစ်ပိုင်းအတွင်း ထည့်သွင်းပေးပြီး Server / Network အခြေအနေအရ အနည်းငယ် ကြန့်ကြာနိုင်ပါသည်။</li>
         <li><strong>ဈေးနှုန်း:</strong> ဈေးကွက်နှင့် ငွေလဲနှုန်းအလိုက် ဈေးနှုန်းများ အပြောင်းအလဲ ရှိနိုင်ပါသည်။</li>
       </ul>
+    </div>
+
+    <!-- Bottom Contact & Viber Section -->
+    <div class="card" id="contactSection">
+      <div class="card-title">
+        <span class="step-badge">7</span>
+        <span>ဆက်သွယ်ရန် (Admin & Viber)</span>
+      </div>
+      <div class="contact-box">
+        <p class="contact-lead">
+          အော်ဒါအခြေအနေ မေးမြန်းရန် သို့မဟုတ် အရေးပေါ် အကူအညီလိုအပ်ပါက Admin ဖုန်းနံပါတ်နှင့် Viber သို့ ဆက်ရုံးချိန်အတွင်း တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။
+        </p>
+        <div class="contact-row">
+          <div>
+            <div class="contact-label">Admin Phone & Viber (Thet Tun Zaw)</div>
+            <div class="contact-val">09779877940</div>
+          </div>
+          <button type="button" class="btn-copy-num" onclick="copyText('09779877940', 'Admin / Viber နံပါတ် Copy ကူးပြီးပါပြီ!')">
+            Copy
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Lime Footer -->
@@ -669,11 +792,12 @@
 
   <script>
     const TG_USERNAME = "safezonegamingofficial";
-    const TG_CHANNEL_USERNAME = "safezonegamingofficial";
+    const TG_CHANNEL_URL = "https://t.me/safezonegamingoc";
+    const CONTACT_PHONE = "09779877940";
 
     const PAY_ACCOUNTS = [
-      { cls: "kbz", method: "💙 KBZPay (KPay)", number: "09779877940", holder: "Thet Tun Zaw" },
-      { cls: "wave", method: "💛 WavePay", number: "09779877940", holder: "Thet Tun Zaw" }
+      { cls: "kbz-card", methodCls: "kbz", method: "KBZPay (KPay)", number: CONTACT_PHONE, holder: "Thet Tun Zaw" },
+      { cls: "wave-card", methodCls: "wave", method: "WavePay", number: CONTACT_PHONE, holder: "Thet Tun Zaw" }
     ];
 
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
@@ -682,12 +806,19 @@
     let currentGame = "MLBB";
     let selectedItem = null;
 
+    function jumpToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     function renderPaymentList() {
       const listEl = document.getElementById("paymentList");
       listEl.innerHTML = PAY_ACCOUNTS.map(acc => `
-        <div class="pay-row">
+        <div class="pay-row ${acc.cls}">
           <div>
-            <div class="pay-method ${acc.cls}">${acc.method}</div>
+            <div class="pay-method ${acc.methodCls}">${acc.method}</div>
             <div class="pay-number">${acc.number}</div>
             <div class="pay-owner">အမည်: ${acc.holder}</div>
           </div>
@@ -698,7 +829,7 @@
       `).join("");
 
       document.getElementById("tgAdminLink").href = `https://t.me/${TG_USERNAME}`;
-      document.getElementById("tgChannelLink").href = `https://t.me/${TG_CHANNEL_USERNAME}`;
+      document.getElementById("tgChannelLink").href = TG_CHANNEL_URL;
     }
 
     function calcProfit(cost) {
@@ -753,6 +884,7 @@
 
         const profit = !isNaN(rawProfit) ? rawProfit : calcProfit(cost);
         const sellPrice = roundTo50(cost + profit);
+        const isWeekly = pkg.toLowerCase().includes("weekly");
 
         rows.push({
           game: normGame,
@@ -760,7 +892,8 @@
           package: pkg,
           cost: cost,
           profit: profit,
-          price: sellPrice
+          price: sellPrice,
+          isWeekly: isWeekly
         });
       }
       return rows;
@@ -791,12 +924,14 @@
         }
 
         populateServers();
-        renderPackages();
+        renderAllPackages();
       } catch (err) {
         statusText.textContent = "ဈေးနှုန်းစာရင်း ရယူရာတွင် အမှားအယွင်း ရှိနေပါသည်။";
         statusDot.style.backgroundColor = "#f87171";
+        document.getElementById("weeklyGrid").innerHTML =
+          '<div class="empty-box">အင်တာနက်လိုင်း စစ်ဆေးပြီး Refresh လုပ်ကြည့်ပါ။</div>';
         document.getElementById("packageGrid").innerHTML =
-          '<div class="empty-box">အင်တာနက်လိုင်း စစ်ဆေးပြီး စာမျက်နှာကို Refresh လုပ်ကြည့်ပါ။</div>';
+          '<div class="empty-box">အင်တာနက်လိုင်း စစ်ဆေးပြီး Refresh လုပ်ကြည့်ပါ။</div>';
       }
     }
 
@@ -823,7 +958,7 @@
       }
 
       populateServers();
-      renderPackages();
+      renderAllPackages();
       updateCheckout();
     }
 
@@ -843,47 +978,64 @@
         .join("");
     }
 
-    function renderPackages() {
-      const grid = document.getElementById("packageGrid");
-      const selectedServer = document.getElementById("serverSelect").value;
+    function isSameItem(a, b) {
+      return a && b && a.game === b.game && a.server === b.server && a.package === b.package;
+    }
 
-      const filtered = allItems.filter(
-        item => item.game === currentGame && item.server === selectedServer
-      );
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-box">${currentGame} (${selectedServer}) အတွက် Package မရှိသေးပါ။</div>`;
-        selectedItem = null;
-        updateCheckout();
+    function renderGrid(containerId, itemsList, emptyMsg) {
+      const grid = document.getElementById(containerId);
+      if (itemsList.length === 0) {
+        grid.innerHTML = `<div class="empty-box">${emptyMsg}</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((item, idx) => `
-        <div class="pkg-item ${selectedItem && selectedItem.package === item.package && selectedItem.server === item.server ? 'active' : ''}"
-             onclick="selectPackage(${idx})">
-          <div class="pkg-label">${item.package}</div>
-          <div class="pkg-cost">${formatMMK(item.price)}</div>
-        </div>
-      `).join("");
-
-      if (!selectedItem && filtered.length > 0) {
-        selectedItem = filtered[0];
-        grid.children[0].classList.add("active");
-      }
-      updateCheckout();
+      grid.innerHTML = itemsList.map(item => {
+        const activeCls = isSameItem(selectedItem, item) ? "active" : "";
+        const encodedPkg = encodeURIComponent(JSON.stringify(item));
+        return `
+          <div class="pkg-item ${activeCls}" onclick="selectItemByData('${encodedPkg}')">
+            <div class="pkg-label">${item.package}</div>
+            <div class="pkg-cost">${formatMMK(item.price)}</div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function selectPackage(index) {
+    function renderAllPackages() {
       const selectedServer = document.getElementById("serverSelect").value;
-      const filtered = allItems.filter(
+      const serverItems = allItems.filter(
         item => item.game === currentGame && item.server === selectedServer
       );
 
-      selectedItem = filtered[index] || null;
-      document.querySelectorAll(".pkg-item").forEach((card, i) => {
-        card.classList.toggle("active", i === index);
-      });
+      const weeklyItems = serverItems.filter(item => item.isWeekly);
+      const normalItems = serverItems.filter(item => !item.isWeekly);
+
+      renderGrid(
+        "weeklyGrid",
+        weeklyItems,
+        `${currentGame} (${selectedServer}) အတွက် Weekly Pass မရှိသေးပါ။`
+      );
+
+      renderGrid(
+        "packageGrid",
+        normalItems,
+        `${currentGame} (${selectedServer}) အတွက် Package မရှိသေးပါ။`
+      );
+
+      if (!selectedItem && serverItems.length > 0) {
+        selectedItem = serverItems[0];
+        renderGrid("weeklyGrid", weeklyItems, `${currentGame} (${selectedServer}) အတွက် Weekly Pass မရှိသေးပါ။`);
+        renderGrid("packageGrid", normalItems, `${currentGame} (${selectedServer}) အတွက် Package မရှိသေးပါ။`);
+      }
+
       updateCheckout();
+    }
+
+    function selectItemByData(encodedStr) {
+      try {
+        selectedItem = JSON.parse(decodeURIComponent(encodedStr));
+        renderAllPackages();
+      } catch (e) {}
     }
 
     function getOrderText() {
@@ -960,7 +1112,7 @@
     function shareStore() {
       const shareUrl = window.location.href.startsWith("http")
         ? window.location.href
-        : `https://t.me/${TG_USERNAME}`;
+        : TG_CHANNEL_URL;
 
       if (navigator.share) {
         navigator.share({
