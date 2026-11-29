@@ -18,8 +18,6 @@
       --muted: #5c5368;
       --pink-price: #e91e8c;
       --green-cta: #16a34a;
-      --green-cta-dark: #15803d;
-      --gold-badge: #facc15;
     }
 
     * {
@@ -37,7 +35,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 132px;
+      padding-bottom: 126px;
     }
 
     .top-nav {
@@ -109,8 +107,8 @@
     }
 
     .hero-thumb {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 14px;
       object-fit: cover;
       border: 2px solid #facc15;
@@ -388,12 +386,9 @@
     }
 
     .pkg-art {
-      width: 48px;
-      height: 42px;
+      font-size: 28px;
       margin: 8px auto 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      line-height: 1;
     }
 
     .pkg-price-box {
@@ -403,38 +398,10 @@
       text-align: right;
     }
 
-    .pkg-from {
-      font-size: 10px;
-      color: var(--muted);
-      display: block;
-    }
-
     .pkg-price {
       font-size: 15px;
       font-weight: 900;
       color: var(--pink-price);
-    }
-
-    .pkg-strike-row {
-      margin-top: 2px;
-      font-size: 10.5px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .pkg-save {
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .pkg-old {
-      color: #94a3b8;
-      text-decoration: line-through;
     }
 
     .wallet-box {
@@ -535,7 +502,7 @@
       justify-content: space-between;
       align-items: center;
       text-align: left;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--text);
       cursor: pointer;
@@ -665,31 +632,10 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .checkout-savings {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      margin-bottom: 4px;
-    }
-
-    .strike-total {
-      color: #94a3b8;
-      text-decoration: line-through;
-    }
-
-    .save-badge {
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
     }
 
     .checkout-row {
@@ -801,7 +747,7 @@
       </div>
 
       <select id="serverRegion" class="server-select">
-        <option value="Main Server">Main Server (Global / Standard)</option>
+        <option value="Main Server">Main Server</option>
         <option value="Myanmar Server">Myanmar Server</option>
         <option value="Malaysia Server">Malaysia Server</option>
         <option value="Philippine Server">Philippine Server</option>
@@ -854,7 +800,7 @@
     <article class="info-article">
       <h2>SafeZone Store - မြန်မာနိုင်ငံတွင် ဂိမ်း Diamond / UC ဝယ်ယူရန် အကောင်းဆုံး နည်းလမ်း။</h2>
       <p>
-        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond / UC / Weekly Pass များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ယုံကြည်စိတ်ချစွာ ဝယ်ယူနိုင်ပါသည်။
+        Mobile Legends နှင့် PUBG Mobile အတွက် Diamond / UC / Weekly Pass များကို လွယ်ကူမြန်ဆန်စွာ ဝယ်ယူနိုင်ပါသည်။ ငွေလွှဲပြေစာ (Screenshot) နှင့် Order စာကို Telegram Admin (@safezonegamingofficial) ထံ ပို့ပေးခြင်းဖြင့် ဝယ်ယူနိုင်ပါသည်။
       </p>
       <p>
         ဝယ်သူဘက်မှ Player ID / Server ID မှားယွင်းဖြည့်သွင်းပြီး Top-up ဝင်သွားပါက ပြန်လည်အစားထိုးခြင်း / ငွေပြန်အမ်းခြင်း မပြုလုပ်နိုင်ပါ။ Package မှားဝယ်မိပါက Top-up မဖြည့်ခင် Admin ထံ ချက်ချင်း ဆက်သွယ် ပြောင်းလဲနိုင်ပါသည်။
@@ -862,7 +808,7 @@
 
       <h3>What is Mobile Legends: Bang Bang?</h3>
       <p>
-        မိုဘိုင်း 5v5 MOBA ပြိုင်ပွဲအဖြစ် သင်၏ သူငယ်ချင်းများနှင့်အတူ ပါဝင်ကစားနိုင်သော ရေပန်းစား ဂိမ်းတစ်ခုဖြစ်ပြီး Hero Skin များ၊ Weekly Pass နှင့် Diamond များဖြင့် ပိုမိုပျော်ရွှင်စွာ ကစားနိုင်ပါသည်။
+        မိုဘိုင်း 5v5 MOBA ပြိုင်ပွဲအဖြစ် သင်၏ သူငယ်ချင်းများနှင့်အတူ ပါဝင်ကစားနိုင်သော ဂိမ်းဖြစ်ပြီး Hero Skin များ၊ Weekly Pass နှင့် Diamond များဖြင့် ကစားနိုင်ပါသည်။
       </p>
     </article>
 
@@ -884,7 +830,7 @@
         <span>⌄</span>
       </button>
       <div class="faq-content">
-        Weekly Diamond Pass နှင့် Bundle အချို့သည် အကောင့်တစ်ခုလျှင် အပတ်စဉ် သို့မဟုတ် လစဉ် ကန့်သတ်အရေအတွက်အတိုင်းသာ ဝယ်ယူဖြည့်သွင်းနိုင်ပါသည်။
+        Weekly Diamond Pass နှင့် Bundle အချို့သည် အပတ်စဉ် သို့မဟုတ် လစဉ် ကန့်သတ်အရေအတွက်အတိုင်း ဝယ်ယူဖြည့်သွင်းနိုင်ပါသည်။
       </div>
     </div>
   </main>
@@ -921,7 +867,7 @@
   <div class="coda-bottom-brand">
     <p>© Copyright SafeZone Gaming Store</p>
     <p class="coda-legal-line">
-      ဈေးကွက်နှင့် မိတ်ဖက်များ · ဂိမ်းကစားသူများအတွက် · စည်းမျဉ်းဥပဒေများ · သတင်းအချက်အလက်လုံခြုံမှု မူဝါဒ · ငွေလွှဲပြေစာနှင့်အတူ မြန်ဆန်စွာ ဝန်ဆောင်မှုပေးပါသည်။
+      ဈေးကွက်နှင့် မိတ်ဖက်များ · ဂိမ်းကစားသူများအတွက် · စည်းမျဉ်းဥပဒေများ · သတင်းအချက်အလက်လုံခြုံမှု မူဝါဒ · ငွေလွှဲပြေစာနှင့်အတူ ဝန်ဆောင်မှုပေးပါသည်။
     </p>
     <div style="display:inline-flex;align-items:center;gap:8px;background:#ffffff;border:1.5px solid #cbd5e1;padding:6px 14px;border-radius:10px;">
       <img id="footerLogoImg" alt="SafeZone Badge" style="width:26px;height:26px;border-radius:6px;" />
@@ -931,11 +877,7 @@
 
   <div class="bottom-checkout">
     <div class="checkout-inner">
-      <div class="checkout-summary" id="sumTitle">Weekly Diamond Pass • KBZ / Wave Pay</div>
-      <div class="checkout-savings">
-        <span class="strike-total" id="sumOld">9,500 ကျပ်</span>
-        <span class="save-badge" id="sumSave">အထူးဈေးနှုန်း</span>
-      </div>
+      <div class="checkout-summary" id="sumTitle">Weekly Pass • KBZ / Wave Pay</div>
       <div class="checkout-row">
         <div class="final-price" id="sumPrice">8,100 ကျပ်</div>
         <div class="checkout-actions">
@@ -949,9 +891,6 @@
   <script>
     const TG_USERNAME = "safezonegamingofficial";
 
-    // =========================================================================
-    // နေ့စဉ် Smile Coin / MMA ဈေးပြောင်းလဲမှုအလိုက် ဤနေရာတွင် ဈေးနှုန်းများ ပြင်ပါ
-    // =========================================================================
     const STORE_DATA = {
       mlbb: {
         name: "Mobile Legends: Bang Bang",
@@ -965,10 +904,10 @@
             desc: "ပထမဆုံး Recharge Bonus Pack များ — 50 / 150 / 250 / 500 စသည်ဖြင့် ရွေးချယ်နိုင်ပါသည်။",
             ribbon: "2X BONUS",
             items: [
-              { title: "50+50 Diamond (2x)", sub: "First Recharge", price: 5500, old: 6500 },
-              { title: "150+150 Diamond (2x)", sub: "First Recharge", price: 16100, old: 18500 },
-              { title: "250+250 Diamond (2x)", sub: "First Recharge", price: 26800, old: 30000 },
-              { title: "500+500 Diamond (2x)", sub: "First Recharge", price: 54000, old: 60000 }
+              { title: "50+50 (2x)", sub: "First Recharge", price: 5500 },
+              { title: "150+150 (2x)", sub: "First Recharge", price: 16100 },
+              { title: "250+250 (2x)", sub: "First Recharge", price: 26800 },
+              { title: "500+500 (2x)", sub: "First Recharge", price: 54000 }
             ]
           },
           {
@@ -976,15 +915,15 @@
             jumpLabel: "Diamonds",
             jumpIcon: "💠",
             title: "Diamonds",
-            desc: "အဓိက Diamond Package များ — ဈေးနှုန်းများကို နေ့စဉ် အပ်ဒိတ်လုပ်ပေးပါသည်။",
+            desc: "Diamond Package များ — ဝယ်ယူလိုသော ပမာဏကို ရွေးချယ်ပါ။",
             ribbon: "INSTANT",
             items: [
-              { title: "50+5 Diamond", sub: "55 Diamonds", price: 4200, old: 4800 },
-              { title: "150+15 Diamond", sub: "165 Diamonds", price: 12500, old: 14000 },
-              { title: "250+25 Diamond", sub: "275 Diamonds", price: 20000, old: 22500 },
-              { title: "500+65 Diamond", sub: "565 Diamonds", price: 40800, old: 45000 },
-              { title: "1860+335 Diamond", sub: "2195 Diamonds", price: 150000, old: 165000 },
-              { title: "3099+589 Diamond", sub: "3688 Diamonds", price: 250000, old: 275000 }
+              { title: "50+5 Diamond", sub: "55 Diamonds", price: 4200 },
+              { title: "150+15 Diamond", sub: "165 Diamonds", price: 12500 },
+              { title: "250+25 Diamond", sub: "275 Diamonds", price: 20000 },
+              { title: "500+65 Diamond", sub: "565 Diamonds", price: 40800 },
+              { title: "1860+335 Diamond", sub: "2195 Diamonds", price: 150000 },
+              { title: "3099+589 Diamond", sub: "3688 Diamonds", price: 250000 }
             ]
           },
           {
@@ -995,33 +934,31 @@
             desc: "၇ ရက်တာ Diamond နှင့် ဘောနပ်စ်များ ရရှိမည့် Weekly Pass။",
             ribbon: "POPULAR",
             items: [
-              { title: "Weekly Pass (1x)", sub: "7 Days Pass", price: 8100, old: 9500 },
-              { title: "Weekly Pass (2x)", sub: "14 Days Pass", price: 16200, old: 19000 },
-              { title: "Twilight Pass", sub: "Special Pass", price: 49800, old: 55000 }
+              { title: "Weekly Pass", sub: "7 Days Pass", price: 8100 },
+              { title: "Weekly Elite", sub: "Weekly Pack", price: 5500 }
             ]
           },
           {
             id: "sec-weekly-limit",
             jumpLabel: "အပတ်စဉ် ကန့်သတ်အရေအတွက်",
             jumpIcon: "📦",
-            title: "အပတ်စဉ် ကန့်သတ်အရေအတွက် (Weekly Limit Bundle)",
-            desc: "အပတ်စဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Bundle Pack များ။",
+            title: "အပတ်စဉ် ကန့်သတ်အရေအတွက်",
+            desc: "အပတ်စဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Pack များ။",
             ribbon: "WEEKLY LIMIT",
             items: [
-              { title: "Weekly Elite Bundle", sub: "Weekly Limit Pack", price: 5500, old: 6500 },
-              { title: "Weekly Combo 2x Pass", sub: "Limited Weekly", price: 16000, old: 18500 }
+              { title: "Weekly Pass", sub: "Weekly Limit", price: 8100 },
+              { title: "Weekly Elite", sub: "Weekly Limit", price: 5500 }
             ]
           },
           {
             id: "sec-monthly-limit",
             jumpLabel: "လစဉ် ကန့်သတ်အရေအတွက်",
             jumpIcon: "🗓️",
-            title: "လစဉ် ကန့်သတ်အရေအတွက် (Monthly Limit Bundle)",
-            desc: "လစဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Special Pack များ။",
+            title: "လစဉ် ကန့်သတ်အရေအတွက်",
+            desc: "လစဉ် ကန့်သတ်အရေအတွက်အတွင်း ဝယ်ယူနိုင်သော Pack များ။",
             ribbon: "MONTHLY LIMIT",
             items: [
-              { title: "Monthly Epic Bundle", sub: "Monthly Limit Pack", price: 26800, old: 30000 },
-              { title: "Monthly Mega Diamond", sub: "Monthly Special", price: 84500, old: 92000 }
+              { title: "Monthly Epic", sub: "Monthly Limit", price: 26800 }
             ]
           }
         ]
@@ -1035,13 +972,13 @@
             jumpLabel: "UC Packs",
             jumpIcon: "🪙",
             title: "UC Packs",
-            desc: "PUBG Mobile အတွက် ID ဖြင့် တိုက်ရိုက် ဖြည့်သွင်းနိုင်သော UC Pack များ။",
+            desc: "PUBG Mobile UC Pack များ။",
             ribbon: "OFFICIAL UC",
             items: [
-              { title: "60 UC", sub: "Standard Pack", price: 5800, old: 6500 },
-              { title: "300+25 UC", sub: "325 UC Total", price: 28800, old: 32000 },
-              { title: "600+60 UC", sub: "660 UC Total", price: 57000, old: 63000 },
-              { title: "1500+300 UC", sub: "1800 UC Total", price: 141000, old: 155000 }
+              { title: "60 UC", sub: "Standard Pack", price: 5800 },
+              { title: "300+25 UC", sub: "325 UC Total", price: 28800 },
+              { title: "600+60 UC", sub: "660 UC Total", price: 57000 },
+              { title: "1500+300 UC", sub: "1800 UC Total", price: 141000 }
             ]
           },
           {
@@ -1052,8 +989,8 @@
             desc: "Prime / Prime Plus Subscription များ။",
             ribbon: "PRIME",
             items: [
-              { title: "Prime (1 Month)", sub: "Monthly Prime", price: 5400, old: 6200 },
-              { title: "Prime Plus (1 Month)", sub: "Monthly Prime Plus", price: 52800, old: 58000 }
+              { title: "Prime (1 Month)", sub: "Monthly Prime", price: 5400 },
+              { title: "Prime Plus (1 Month)", sub: "Monthly Prime Plus", price: 52800 }
             ]
           }
         ]
@@ -1091,8 +1028,6 @@
       document.getElementById("sumTitle").textContent =
         `${STORE_DATA[activeGame].short} • ${selectedItem.title} (${serverVal})`;
       document.getElementById("sumPrice").textContent = fmt(selectedItem.price);
-      document.getElementById("sumOld").textContent = fmt(selectedItem.old || Math.round(selectedItem.price * 1.12));
-      document.getElementById("sumSave").textContent = "သက်သာသော ဈေးနှုန်း";
     }
 
     function renderGameStore() {
@@ -1137,7 +1072,7 @@
         const gridEl = secDiv.querySelector(".pkg-grid");
         sec.items.forEach((item) => {
           const card = document.createElement("div");
-          card.className = "pkg-card" + (selectedItem && selectedItem.title === item.title ? " active" : "");
+          card.className = "pkg-card" + (selectedItem && selectedItem.title === item.title && selectedItem.price === item.price ? " active" : "");
           card.innerHTML = `
             <div class="top-ribbon">${sec.ribbon}</div>
             <div class="pkg-body">
@@ -1146,12 +1081,7 @@
               <div class="pkg-art">💎</div>
             </div>
             <div class="pkg-price-box">
-              <span class="pkg-from">From</span>
               <div class="pkg-price">${fmt(item.price)}</div>
-              <div class="pkg-strike-row">
-                <span class="pkg-save">SAVE</span>
-                <span class="pkg-old">${fmt(item.old || Math.round(item.price * 1.12))}</span>
-              </div>
             </div>
           `;
           card.addEventListener("click", () => {
@@ -1165,7 +1095,7 @@
         });
       });
 
-      if (!selectedItem || !g.sections.some((s) => s.items.some((i) => i.title === selectedItem.title))) {
+      if (!selectedItem || !g.sections.some((s) => s.items.some((i) => i.title === selectedItem.title && i.price === selectedItem.price))) {
         selectedItem = g.sections[0].items[0];
       }
       updateBottomBar();
