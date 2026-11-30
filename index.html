@@ -1184,8 +1184,14 @@
         const pid = document.getElementById("pubgId").value.trim() || "(မဖြည့်ရသေး)";
         acct = `Player ID: ${pid}`;
       }
-
-      return [
+        selectedItem = null;
+const uInput = document.getElementById("userIdInput");
+const zInput = document.getElementById("zoneIdInput");
+if (uInput) uInput.value = "";
+if (zInput) zInput.value = "";
+if (typeof updateCheckout === "function") updateCheckout();
+      
+return [
         "🛒 SafeZone Gaming Store Order",
         `🎮 Game: ${currentGame} (${srv})`,
         `🆔 ${acct}`,
@@ -1194,10 +1200,86 @@
       ].join("\n");
     }
 
-    function updateCheckout() {
-      const sumTitle = document.getElementById("sumTitle");
-      const sumPrice = document.getElementById("sumPrice");
-      const tgBtn = document.getElementById("tgOrderBtn");
+  function createOrderCode() {
+  const d = new Date();
+  const z = (n) => String(n).padStart(2, "0");
+  return `SZ-${d.getFullYear().toString().slice(-2)}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+}
+
+function updateCheckout() {
+  const sumTitle = document.getElementById("sumTitle");
+  const sumPrice = document.getElementById("sumPrice");
+  const tgBtn = document.getElementById("tgBtn");
+
+  const userIdVal = document.getElementById("userIdInput")?.value.trim() || "";
+  const zoneIdVal = document.getElementById("zoneIdInput")?.value.trim() || "";
+
+  if (!selectedItem) {
+    if (sumTitle) sumTitle.textContent = "Package တစ်ခု ရွေးပါ";
+    if (sumPrice) sumPrice.textContent = "0 ကျပ်";
+    if (tgBtn) {
+      tgBtn.href = `https://t.me/${TG_USERNAME}`;
+    }
+    return;
+  }
+
+  const pkgName = selectedItem.name || selectedItem.title || selectedItem.label || String(selectedItem);
+  const rawPrice = selectedItem.price ?? selectedItem.mmk ?? 0;
+  const orderCode = createOrderCode();
+  const timeText = new Date().toLocaleString("en-GB", { timeZone: "Asia/Yangon" });
+
+  if (sumTitle) {
+    const idPreview = userIdVal
+      ? ` | ID: ${userIdVal}${zoneIdVal ? ` (${zoneIdVal})` : ""}`
+      : "";
+    sumTitle.textContent = `${currentGame} - ${pkgName}${idPreview}`;
+  }
+
+  if (sumPrice) {
+    sumPrice.textContent = typeof formatMMK === "function" ? formatMMK(rawPrice) : `${Number(rawPrice).toLocaleString()} ကျပ်`;
+  }
+
+  const lines = [
+    "🛒 SafeZone Gaming Store - Order",
+    `• Order ID: ${orderCode}`,
+    `• Game: ${currentGame}`,
+    `• Package: ${pkgName}`,
+    `• Price: ${Number(rawPrice).toLocaleString()} MMK`,
+    `• User ID: ${userIdVal || "(မဖြည့်ရသေးပါ)"}`,
+    zoneIdVal ? `• Zone/Server: ${zoneIdVal}` : "",
+    `• Time (MMT): ${timeText}`,
+    "ငွေလွှဲပြီးသား Screenshot ကို ဤ Chat တွင် ပူးတွဲပို့ပေးပါ။"
+  ].filter(Boolean);
+
+  if (tgBtn) {
+    const msg = encodeURIComponent(lines.join("\n"));
+    tgBtn.href = `https://t.me/${TG_USERNAME}?text=${msg}`;
+  }
+}
+    document.addEventListener("click", function (e) {
+  const btn = e.target.closest("#tgBtn");
+  if (!btn) return;
+
+  const userIdVal = document.getElementById("userIdInput")?.value.trim() || "";
+  const zoneIdVal = document.getElementById("zoneIdInput")?.value.trim() || "";
+  const isMlbb = String(currentGame || "").toUpperCase().includes("MLBB") || String(currentGame || "").includes("Legends");
+
+  if (!selectedItem) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("Package တစ်ခုကို အရင်ရွေးချယ်ပါ။");
+    return;
+  }
+  if (!userIdVal) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("User ID ဖြည့်သွင်းပေးပါ။");
+    return;
+  }
+  if (isMlbb && !zoneIdVal) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("MLBB အတွက် Zone ID ထည့်သွင်းပေးပါ။");
+  }
+});
+    
 
       if (!selectedItem) {
         sumTitle.textContent = "Package တစ်ခု ရွေးချယ်ပါ";
@@ -1211,12 +1293,36 @@
       tgBtn.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderMessage())}`;
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
+    function copyText(text, msg = "Copied!") {
+  const done = () => {
+    if (typeof showToast === "function") {
+      showToast(msg);
     }
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      fallbackCopy(text);
+      done();
+    });
+  } else {
+    fallbackCopy(text);
+    done();
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+}
+    
 
     function copyText(text, msg) {
       navigator.clipboard.writeText(text).then(() => showToast(msg));
