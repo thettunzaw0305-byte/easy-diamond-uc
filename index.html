@@ -877,11 +877,15 @@
       { key: "packages", id: "sec-packages", label: "Packages" }
     ];
 
-    const PUBG_CATS = [
+    const PUBG_GLOBAL_CATS = [
       { key: "uc_packages", id: "sec-uc-packages", label: "UC Packages" },
       { key: "wow_coin", id: "sec-wow-coin", label: "WOW Coin" },
       { key: "pass", id: "sec-pubg-pass", label: "Pass" },
       { key: "risk_id", id: "sec-risk-id", label: "Risk ID" }
+    ];
+
+    const PUBG_TAIWAN_CATS = [
+      { key: "uc_packages", id: "sec-uc-packages", label: "UC Packages" }
     ];
 
     const PUBG_SERVERS = ["Global Server", "Taiwan Server"];
@@ -916,6 +920,7 @@
         if (s.includes("epic")) return "monthly_epic";
         return "packages";
       } else {
+        if (normalizePubgServer(rawServer) === "Taiwan Server") return "uc_packages";
         if (s.includes("wow") || srv.includes("wow")) return "wow_coin";
         if (s.includes("risk") || srv.includes("risk")) return "risk_id";
         if (
@@ -1098,8 +1103,13 @@
       return a && b && a.game === b.game && a.server === b.server && a.package === b.package;
     }
 
+    function getActiveCategories() {
+      if (currentGame === "MLBB") return MLBB_CATS;
+      return currentServer === "Taiwan Server" ? PUBG_TAIWAN_CATS : PUBG_GLOBAL_CATS;
+    }
+
     function renderSections() {
-      const cats = currentGame === "MLBB" ? MLBB_CATS : PUBG_CATS;
+      const cats = getActiveCategories();
       const jumpRow = document.getElementById("jumpRow");
       const container = document.getElementById("sectionsContainer");
 
@@ -1120,8 +1130,15 @@
       container.innerHTML = cats.map((cat, index) => {
         let items = serverItems.filter(i => i.category === cat.key);
 
-        if (currentGame === "PUBG" && items.length === 0 && cat.key !== "uc_packages") {
-          items = allItems.filter(i => i.game === "PUBG" && i.category === cat.key);
+        if (
+          currentGame === "PUBG" &&
+          currentServer === "Global Server" &&
+          items.length === 0 &&
+          cat.key !== "uc_packages"
+        ) {
+          items = allItems.filter(
+            i => i.game === "PUBG" && i.server === "Global Server" && i.category === cat.key
+          );
         }
 
         const cards = items.length > 0
