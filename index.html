@@ -708,7 +708,7 @@
     <div class="card" id="howToUseCard">
       <div class="card-title">
         <span class="badge">📘</span>
-        <span>ဝဘ်ဆိုက် အသုံးပြုနည်း</span>
+        <span> Website အသုံးပြုနည်း</span>
       </div>
       <ul class="info-list">
         <li><strong>၁။</strong> အောက်ပါ <strong>Mobile Legends</strong> သို့မဟုတ် <strong>PUBG Mobile</strong> ကို ရွေးချယ်ပြီး User ID / Zone ID (သို့မဟုတ် Player ID) နဲ့ Server ကို မှန်ကန်စွာ ဖြည့်ပါ။</li>
@@ -738,11 +738,32 @@
         <div class="input-pair" id="mlbbFields">
           <div>
             <label for="userId">User ID</label>
-            <input type="text" id="userId" placeholder="ဥပမာ - 123456789" oninput="updateCheckout()" />
+            <input
+  type="text"
+  id="userIdInput"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  placeholder="User ID ထည့်ပါ"
+/>
+<input
+  type="text"
+  id="userIdInput"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  placeholder="User ID ထည့်ပါ"
+/>
+
           </div>
           <div>
             <label for="zoneId">Zone ID</label>
-            <input type="text" id="zoneId" placeholder="ဥပမာ - 1234" oninput="updateCheckout()" />
+<input
+  type="text"
+  id="zoneIdInput"
+  inputmode="numeric"
+  pattern="[0-9]*"
+  placeholder="Zone ID ထည့်ပါ"
+/>
+
           </div>
         </div>
 
@@ -1299,6 +1320,39 @@ function updateCheckout() {
       showToast(msg);
     }
   };
+      document.addEventListener("click", function (e) {
+  const tgLink = e.target.closest("#tgBtn");
+  if (!tgLink) return;
+
+  const uidEl = document.getElementById("userIdInput");
+  const zidEl = document.getElementById("zoneIdInput");
+
+  const uidVal = uidEl ? uidEl.value.trim() : "";
+  const zidVal = zidEl ? zidEl.value.trim() : "";
+
+  const gameText = String(typeof currentGame !== "undefined" ? currentGame : "").toUpperCase();
+  const isMlbb = gameText.includes("MLBB") || gameText.includes("MOBILE LEGENDS");
+
+  if (typeof selectedItem === "undefined" || !selectedItem) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("Package တစ်ခုကို အရင်ရွေးချယ်ပါ။");
+    return;
+  }
+
+  if (!uidVal) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("User ID ဖြည့်သွင်းပေးပါ။");
+    if (uidEl) uidEl.focus();
+    return;
+  }
+
+  if (isMlbb && !zidVal) {
+    e.preventDefault();
+    if (typeof showToast === "function") showToast("MLBB အတွက် Zone ID ဖြည့်သွင်းပေးပါ။");
+    if (zidEl) zidEl.focus();
+  }
+});
+
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => {
