@@ -1277,31 +1277,6 @@ function updateCheckout() {
     tgBtn.href = `https://t.me/${TG_USERNAME}?text=${msg}`;
   }
 }
-    document.addEventListener("click", function (e) {
-  const btn = e.target.closest("#tgBtn");
-  if (!btn) return;
-
-  const userIdVal = document.getElementById("userIdInput")?.value.trim() || "";
-  const zoneIdVal = document.getElementById("zoneIdInput")?.value.trim() || "";
-  const isMlbb = String(currentGame || "").toUpperCase().includes("MLBB") || String(currentGame || "").includes("Legends");
-
-  if (!selectedItem) {
-    e.preventDefault();
-    if (typeof showToast === "function") showToast("Package တစ်ခုကို အရင်ရွေးချယ်ပါ။");
-    return;
-  }
-  if (!userIdVal) {
-    e.preventDefault();
-    if (typeof showToast === "function") showToast("User ID ဖြည့်သွင်းပေးပါ။");
-    return;
-  }
-  if (isMlbb && !zoneIdVal) {
-    e.preventDefault();
-    if (typeof showToast === "function") showToast("MLBB အတွက် Zone ID ထည့်သွင်းပေးပါ။");
-  }
-});
-    
-
       if (!selectedItem) {
         sumTitle.textContent = "Package တစ်ခု ရွေးချယ်ပါ";
         sumPrice.textContent = "0 ကျပ်";
