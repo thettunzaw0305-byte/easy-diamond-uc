@@ -26,6 +26,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     * {
@@ -40,6 +41,8 @@
       color: var(--text);
       padding-bottom: 118px;
       line-height: 1.55;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     /* Top Banner */
@@ -68,6 +71,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .logo-box {
@@ -104,6 +108,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .status-pill {
@@ -160,6 +165,7 @@
     /* Main Container */
     .main-wrap {
       max-width: 680px;
+      width: 100%;
       margin: 0 auto;
       padding: 16px;
     }
@@ -171,6 +177,7 @@
       padding: 16px;
       margin-bottom: 16px;
       scroll-margin-top: 16px;
+      max-width: 100%;
     }
 
     .card-title {
@@ -232,8 +239,12 @@
 
     .input-pair {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 10px;
+    }
+
+    .input-pair > div {
+      min-width: 0;
     }
 
     label {
@@ -246,6 +257,7 @@
 
     input {
       width: 100%;
+      min-width: 0;
       background: var(--box);
       border: 1.5px solid var(--line);
       border-radius: 12px;
@@ -259,26 +271,27 @@
       border-color: var(--teal);
     }
 
-    /* Horizontal Swipe Server Row */
+    /* Contained Server Selector */
     .server-swipe {
       display: flex;
       flex-direction: row;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding: 6px 2px 8px;
-      -webkit-overflow-scrolling: touch;
+      padding: 8px;
+      background: var(--box);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      max-width: 100%;
     }
 
     .server-pill {
-      background: var(--box);
+      background: var(--card);
       color: var(--muted);
       border: 1.5px solid var(--line);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-size: 12.5px;
       font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
       cursor: pointer;
     }
 
@@ -314,7 +327,7 @@
     /* Packages Grid */
     .pkg-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -328,6 +341,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 78px;
+      min-width: 0;
     }
 
     .pkg-card:hover {
@@ -564,6 +578,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .send-tg-btn:hover {
@@ -676,7 +691,7 @@
         </div>
 
         <div>
-          <label>Server ရွေးချယ်ပါ (ဘေးတိုက်ရွေ့၍ ရွေးပါ)</label>
+          <label>Server ရွေးချယ်ပါ</label>
           <div class="server-swipe" id="serverSwipeBox"></div>
         </div>
       </div>
