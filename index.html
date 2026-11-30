@@ -867,15 +867,17 @@
     const TG_USERNAME = "safezonegamingofficial";
     const TG_CHANNEL_URL = "https://t.me/safezonegamingoc";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
-    const MLBB_CATS = [
-      { key: "weekly_pass", id: "sec-weekly-pass", label: "Weekly Pass" },
-      { key: "twilight_pass", id: "sec-twilight-pass", label: "Twilight Pass" },
-      { key: "monthly_epic", id: "sec-monthly-epic", label: "Monthly Epic" },
-      { key: "weekly_elite", id: "sec-weekly-elite", label: "Weekly Elite" },
-      { key: "diamond_2x", id: "sec-2x-diamond", label: "2x Diamond 💎" },
-      { key: "packages", id: "sec-packages", label: "Packages" }
-    ];
 
+    const MLBB_CATS = [
+  { key: "weekly_pass", id: "sec-weekly", note: "၇ ရက်အတွင်း နေ့စဉ် Diamond နဲ့ Starlight point ရရှိရန် (အများဆုံး ၁၀ ကြိမ်အထိ Stack ဝယ်နိုင်ပါသည်)" },
+  { key: "twilight_pass", id: "sec-twilight", note: "တစ်ကြိမ်သာ ဝယ်ယူနိုင်သော Pass ဖြစ်ပြီး Level အလိုက် Diamond နဲ့ ဆုများ ရရှိပါမည်" },
+  { key: "monthly_epic", id: "sec-monthly", note: "တစ်လစာ အကျိုးခံစားခွင့်နှင့် Diamond package ဖြစ်ပါသည်" },
+  { key: "weekly_elite", id: "sec-weekly-elite", note: "၇ ရက်တာ အပတ်စဉ် Elite package ဖြစ်ပါသည်" },
+  { key: "diamond_2x", id: "sec-2x-diamond", note: "ပထမဆုံးအကြိမ် ဝယ်ယူသူများအတွက် နှစ်ဆ Bonus ရရှိနိုင်သော Package များ ဖြစ်ပါသည်" },
+  { key: "packages", id: "sec-packages", note: "ပုံမှန် Diamond package များဖြစ်ပြီး User ID နှင့် Zone ID မှန်ကန်စွာ ဖြည့်သွင်း၍ ဝယ်ယူနိုင်ပါသည်" }
+];
+
+    
     const PUBG_GLOBAL_CATS = [
       { key: "uc_packages", id: "sec-uc-packages", label: "UC Packages" },
       { key: "wow_coin", id: "sec-wow-coin", label: "WOW Coin" },
