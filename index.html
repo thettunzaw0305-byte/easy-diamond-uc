@@ -920,7 +920,9 @@
         if (s.includes("epic")) return "monthly_epic";
         return "packages";
       } else {
-        if (normalizePubgServer(rawServer) === "Taiwan Server") return "uc_packages";
+        if (normalizePubgServer(rawServer) === "Taiwan Server") {
+          return "uc_packages";
+        }
         if (s.includes("wow") || srv.includes("wow")) return "wow_coin";
         if (s.includes("risk") || srv.includes("risk")) return "risk_id";
         if (
@@ -1128,18 +1130,9 @@
       }
 
       container.innerHTML = cats.map((cat, index) => {
-        let items = serverItems.filter(i => i.category === cat.key);
-
-        if (
-          currentGame === "PUBG" &&
-          currentServer === "Global Server" &&
-          items.length === 0 &&
-          cat.key !== "uc_packages"
-        ) {
-          items = allItems.filter(
-            i => i.game === "PUBG" && i.server === "Global Server" && i.category === cat.key
-          );
-        }
+        const items = currentGame === "PUBG" && currentServer === "Taiwan Server"
+          ? serverItems
+          : serverItems.filter(i => i.category === cat.key);
 
         const cards = items.length > 0
           ? items.map(item => {
