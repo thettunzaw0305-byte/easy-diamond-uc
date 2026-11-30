@@ -289,7 +289,7 @@
       color: var(--muted);
       border: 1.5px solid var(--line);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -378,67 +378,128 @@
       color: var(--muted);
     }
 
-    /* Payment Cards (Separate Full Color Border) */
+    /* Professional E-Wallet Payment Cards */
     .pay-stack {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
 
-    .pay-card {
-      border-radius: 14px;
-      padding: 12px 14px;
+    .wallet-card {
+      border-radius: 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .pay-card.kbz {
-      background: rgba(56, 189, 248, 0.08);
-      border: 2px solid var(--kbz-border);
+    .wallet-card.kbz {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(14, 116, 144, 0.08) 100%);
+      border: 1.5px solid var(--kbz-border);
     }
 
-    .pay-card.wave {
-      background: rgba(250, 204, 21, 0.08);
-      border: 2px solid var(--wave-border);
+    .wallet-card.wave {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.15) 0%, rgba(161, 98, 7, 0.08) 100%);
+      border: 1.5px solid var(--wave-border);
     }
 
-    .pay-title-kbz {
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .wallet-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .wallet-badge.kbz {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--kbz-border);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .wallet-badge.wave {
+      background: rgba(250, 204, 21, 0.2);
+      color: var(--wave-border);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .wallet-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-provider-kbz {
       color: var(--kbz-border);
       font-weight: 900;
       font-size: 13px;
     }
 
-    .pay-title-wave {
+    .wallet-provider-wave {
       color: var(--wave-border);
       font-weight: 900;
       font-size: 13px;
     }
 
-    .pay-num {
-      font-size: 15.5px;
+    .verified-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .wallet-num {
+      font-size: 16.5px;
       font-weight: 900;
       color: #ffffff;
+      letter-spacing: 0.6px;
       margin-top: 2px;
     }
 
-    .pay-name {
+    .wallet-holder {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
+      color: #cfe7e4;
+      margin-top: 2px;
     }
 
     .copy-btn {
-      background: var(--teal-dark);
-      color: #ffffff;
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      padding: 7px 12px;
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--teal-dark);
+      color: #ffffff;
     }
 
     /* Info Lists */
@@ -703,29 +764,41 @@
     <!-- Dynamic Sections -->
     <div id="sectionsContainer"></div>
 
-    <!-- Payment Info -->
+    <!-- Payment Info (Professional E-Wallet Cards) -->
     <div class="card" id="paymentCard">
       <div class="card-title">
         <span class="badge">💳</span>
-        <span>ငွေပေးချေမှု အချက်အလက် (KPay / WavePay)</span>
+        <span>ငွေပေးချေမှု အချက်အလက် (Official E-Wallets)</span>
       </div>
       <div class="pay-stack">
-        <div class="pay-card kbz">
-          <div>
-            <div class="pay-title-kbz">KBZPay (KPay)</div>
-            <div class="pay-num">09779877940</div>
-            <div class="pay-name">အမည်: Thet Tun Zaw</div>
+        <div class="wallet-card kbz">
+          <div class="wallet-info">
+            <div class="wallet-badge kbz">KBZ</div>
+            <div>
+              <div class="wallet-header">
+                <span class="wallet-provider-kbz">KBZPay</span>
+                <span class="verified-chip">✓ Official</span>
+              </div>
+              <div class="wallet-num">09779877940</div>
+              <div class="wallet-holder">👤 Thet Tun Zaw</div>
+            </div>
           </div>
-          <button type="button" class="copy-btn" onclick="copyText('09779877940', 'KPay နံပါတ် Copy ကူးပြီးပါပြီ!')">
+          <button type="button" class="copy-btn" onclick="copyText('09779877940', 'KBZPay နံပါတ် Copy ကူးပြီးပါပြီ!')">
             Copy
           </button>
         </div>
 
-        <div class="pay-card wave">
-          <div>
-            <div class="pay-title-wave">WavePay</div>
-            <div class="pay-num">09779877940</div>
-            <div class="pay-name">အမည်: Thet Tun Zaw</div>
+        <div class="wallet-card wave">
+          <div class="wallet-info">
+            <div class="wallet-badge wave">WAVE</div>
+            <div>
+              <div class="wallet-header">
+                <span class="wallet-provider-wave">WavePay</span>
+                <span class="verified-chip">✓ Official</span>
+              </div>
+              <div class="wallet-num">09779877940</div>
+              <div class="wallet-holder">👤 Thet Tun Zaw</div>
+            </div>
           </div>
           <button type="button" class="copy-btn" onclick="copyText('09779877940', 'WavePay နံပါတ် Copy ကူးပြီးပါပြီ!')">
             Copy
@@ -760,7 +833,7 @@
         </p>
         <div class="contact-box">
           <div>
-            <div class="contact-label">Admin Phone & Viber (Thet Tun Zaw)</div>
+            <div class="contact-label">Admin Phone & Viber · Thet Tun Zaw</div>
             <div class="contact-num">09779877940</div>
           </div>
           <button type="button" class="copy-btn" onclick="copyText('09779877940', 'Admin / Viber နံပါတ် Copy ကူးပြီးပါပြီ!')">
@@ -794,6 +867,7 @@
     const TG_USERNAME = "safezonegamingofficial";
     const TG_CHANNEL_URL = "https://t.me/safezonegamingoc";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQAL9DumQgDmBf0uenqhLsSIQ_5ISk_Ysxm0lw941uB_1OyRC59BIQ8a4Y7AMVT0sTNNk3HOYMyysTo/pub?gid=0&single=true&output=csv";
+
     const MLBB_CATS = [
       { key: "weekly_pass", id: "sec-weekly-pass", label: "Weekly Pass" },
       { key: "twilight_pass", id: "sec-twilight-pass", label: "Twilight Pass" },
@@ -804,14 +878,17 @@
     ];
 
     const PUBG_CATS = [
+      { key: "uc_packages", id: "sec-uc-packages", label: "UC Packages" },
       { key: "wow_coin", id: "sec-wow-coin", label: "WOW Coin" },
       { key: "pass", id: "sec-pubg-pass", label: "Pass" },
       { key: "risk_id", id: "sec-risk-id", label: "Risk ID" }
     ];
 
+    const PUBG_SERVERS = ["Global Server", "Taiwan Server"];
+
     let allItems = [];
     let currentGame = "MLBB";
-    let currentServer = "Global";
+    let currentServer = "Global Server";
     let selectedItem = null;
 
     function scrollToId(id) {
@@ -821,8 +898,16 @@
       }
     }
 
-    function detectCategory(game, pkgName) {
+    function normalizePubgServer(rawSrv) {
+      const s = (rawSrv || "").toLowerCase();
+      if (s.includes("taiwan") || s === "tw") return "Taiwan Server";
+      return "Global Server";
+    }
+
+    function detectCategory(game, pkgName, rawServer) {
       const s = (pkgName || "").toLowerCase();
+      const srv = (rawServer || "").toLowerCase();
+
       if (game === "MLBB") {
         if (s.includes("+") || s.includes("2x")) return "diamond_2x";
         if (s.includes("weekly") && s.includes("elite")) return "weekly_elite";
@@ -831,9 +916,19 @@
         if (s.includes("epic")) return "monthly_epic";
         return "packages";
       } else {
-        if (s.includes("wow")) return "wow_coin";
-        if (s.includes("risk")) return "risk_id";
-        return "pass";
+        if (s.includes("wow") || srv.includes("wow")) return "wow_coin";
+        if (s.includes("risk") || srv.includes("risk")) return "risk_id";
+        if (
+          s.includes("pass") ||
+          s.includes("royale") ||
+          s.includes("elite") ||
+          s.includes("prime") ||
+          s.includes("rp") ||
+          srv.includes("pass")
+        ) {
+          return "pass";
+        }
+        return "uc_packages";
       }
     }
 
@@ -856,11 +951,30 @@
       return num.toLocaleString("en-US") + " ကျပ်";
     }
 
+    function parseCSVLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
     function parseCSV(text) {
       const lines = text.trim().split(/\r?\n/);
       if (lines.length < 2) return [];
 
-      const headers = lines[0].split(",").map(h => h.trim().toLowerCase().replace(/^"|"$/g, ""));
+      const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase());
       const gameIdx = headers.indexOf("game");
       const serverIdx = headers.indexOf("server");
       const pkgIdx = headers.indexOf("package");
@@ -870,11 +984,12 @@
       const list = [];
       for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
-        const cols = lines[i].split(",").map(c => c.trim().replace(/^"|"$/g, ""));
+        const cols = parseCSVLine(lines[i]);
 
         const rawGame = (cols[gameIdx] || "").toUpperCase();
         const game = rawGame.includes("PUBG") ? "PUBG" : "MLBB";
-        const server = cols[serverIdx] || "Global";
+        const rawServer = cols[serverIdx] || "Global Server";
+        const server = game === "PUBG" ? normalizePubgServer(rawServer) : rawServer;
         const pkg = cols[pkgIdx] || "";
         const cost = parseFloat((cols[costIdx] || "0").replace(/,/g, "")) || 0;
         const rawProfit = profitIdx >= 0 && cols[profitIdx] !== undefined && cols[profitIdx] !== ""
@@ -889,11 +1004,12 @@
         list.push({
           game,
           server,
+          rawServer,
           package: pkg,
           cost,
           profit,
           price,
-          category: detectCategory(game, pkg)
+          category: detectCategory(game, pkg, rawServer)
         });
       }
       return list;
@@ -947,10 +1063,16 @@
 
     function renderServers() {
       const box = document.getElementById("serverSwipeBox");
-      const servers = [...new Set(
-        allItems.filter(item => item.game === currentGame).map(item => item.server)
-      )];
-      const list = servers.length > 0 ? servers : ["Global"];
+      let list = [];
+
+      if (currentGame === "PUBG") {
+        list = PUBG_SERVERS;
+      } else {
+        const servers = [...new Set(
+          allItems.filter(item => item.game === "MLBB").map(item => item.server)
+        )];
+        list = servers.length > 0 ? servers : ["Global Server"];
+      }
 
       if (!list.includes(currentServer)) {
         currentServer = list[0];
@@ -996,7 +1118,12 @@
       }
 
       container.innerHTML = cats.map((cat, index) => {
-        const items = serverItems.filter(i => i.category === cat.key);
+        let items = serverItems.filter(i => i.category === cat.key);
+
+        if (currentGame === "PUBG" && items.length === 0 && cat.key !== "uc_packages") {
+          items = allItems.filter(i => i.game === "PUBG" && i.category === cat.key);
+        }
+
         const cards = items.length > 0
           ? items.map(item => {
               const sel = isSame(selectedItem, item) ? "selected" : "";
