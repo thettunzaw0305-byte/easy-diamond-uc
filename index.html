@@ -1327,10 +1327,13 @@ if (/weekly pass|60 uc/i.test(pkgName)) {
         acct = `Player ID: ${pid}`;
       }
 
+        const ign = (document.getElementById("ignInput")?.value || "").trim() || "-";    
+      
       return [
         "🛒 SafeZone Gaming Store Order",
         `🎮 Game: ${currentGame} (${srv})`,
         `🆔 ${acct}`,
+        `👤 IGN: ${ign}`,
         `💎 Package: ${pkg}`,
         `💰 ကျသင့်ငွေ: ${price}`
       ].join("\n");
@@ -1347,7 +1350,9 @@ if (/weekly pass|60 uc/i.test(pkgName)) {
         tgBtn.href = `https://t.me/${TG_USERNAME}`;
         return;
       }
-
+const ignValue = (document.getElementById("ignInput")?.value || "").trim();
+      
+      
       sumTitle.textContent = `${currentGame} (${selectedItem.server}) · ${selectedItem.package}`;
       sumPrice.textContent = formatMMK(selectedItem.price);
       tgBtn.href = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(buildOrderMessage())}`;
