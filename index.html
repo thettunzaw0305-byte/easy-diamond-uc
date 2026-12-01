@@ -647,25 +647,32 @@
     }
 
     /* Toast */
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--teal-dark);
-      color: #ffffff;
-      border: 1px solid var(--teal);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.25s ease;
-      z-index: 999;
-    }
+      .toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--teal-dark);
+  color: #ffffff;
+  border: 1px solid var(--teal);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 999;
+}
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+      
     .cat-note {
   font-size: 11.5px;
   color: var(--muted);
@@ -1412,16 +1419,40 @@ function validateOrder() {
 
   return true;
 }
-    
+    let lastOrderTime = 0;
+const ORDER_COOLDOWN_MS = 3000; // 3 seconds
+
+function checkCooldown() {
+  const now = Date.now();
+  const remainingMs = ORDER_COOLDOWN_MS - (now - lastOrderTime);
+  if (remainingMs > 0) {
+    const sec = Math.ceil(remainingMs / 1000);
+    showToast(`ခဏစောင့်ပါ (${sec} စက္ကန့် ကျန်သေးသည်)`);
+    return false;
+  }
+  return true;
+}
+
     function handleOrderClick(e) {
-      if (!selectedItem) {
-        e.preventDefault();
-        showToast("Package အရင် ရွေးချယ်ပေးပါ!");
-      }
-        if (!validateOrder()) {
+  if (!selectedItem) {
+    e.preventDefault();
+    showToast("Package အရင် ရွေးချယ်ပေးပါ");
+    return;
+  }
+
+  if (!checkCooldown()) {
     e.preventDefault();
     return;
-        }
+  }
+
+  if (!validateOrder()) {
+    e.preventDefault();
+    return;
+  }
+
+  lastOrderTime = Date.now();
+}
+
       
     }
 
