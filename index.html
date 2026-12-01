@@ -1161,9 +1161,12 @@
           ? items.map(item => {
               const sel = isSame(selectedItem, item) ? "selected" : "";
               const encoded = encodeURIComponent(JSON.stringify(item));
-              return `
-              const isPopular = /weekly pass|60 uc/i.test(item.package || "");
-const badgeHtml = isPopular ? `<span class="popular-badge">Best Seller</span>` : "";
+          
+        const isPopular = /weekly pass|60 uc/i.test(item.package || "");
+        const badgeHtml = isPopular ? `<span class="popular-badge">Best Seller</span>` : "";
+
+        return `
+
                 
                 <div class="pkg-card ${sel}" onclick="pickItem('${encoded}')">
                   <div class="pkg-name">${item.package}${badgeHtml}</div>
