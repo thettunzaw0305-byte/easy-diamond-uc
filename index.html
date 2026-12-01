@@ -673,18 +673,34 @@
   margin: 4px 0 10px;
     }
 
-    .popular-badge {
+  .pkg-badge {
   display: inline-block;
   margin-left: 6px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   font-size: 10px;
   font-weight: 700;
   border-radius: 999px;
-  background: rgba(20, 184, 166, 0.18);
-  color: #5eead4;
-  border: 1px solid rgba(94, 234, 212, 0.35);
   vertical-align: middle;
-    }
+}
+
+.badge-best {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.badge-popular {
+  background: rgba(20, 184, 166, 0.22);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+}
+
+.badge-hot {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  border: 1px solid rgba(251, 113, 133, 0.45);
+}
+    
     
     
   </style>
@@ -1162,8 +1178,17 @@
               const sel = isSame(selectedItem, item) ? "selected" : "";
               const encoded = encodeURIComponent(JSON.stringify(item));
           
-        const isPopular = /weekly pass|60 uc/i.test(item.package || "");
-        const badgeHtml = isPopular ? `<span class="popular-badge">Best Seller</span>` : "";
+        const pkgName = item.package || "";
+let badgeHtml = "";
+
+if (/weekly pass|60 uc/i.test(pkgName)) {
+  badgeHtml = `<span class="pkg-badge badge-best">Best Seller</span>`;
+} else if (/twilight pass|monthly epic|weekly elite|300/i.test(pkgName)) {
+  badgeHtml = `<span class="pkg-badge badge-popular">Popular</span>`;
+} else if (/2x|86|257|600/i.test(pkgName)) {
+  badgeHtml = `<span class="pkg-badge badge-hot">Hot</span>`;
+}
+            
 
         return `
 
