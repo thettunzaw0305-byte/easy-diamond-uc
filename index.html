@@ -724,6 +724,29 @@
   color: var(--muted);
   line-height: 1.5;
 }
+  .ign-box {
+  margin: 10px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ign-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ign-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+.ign-input:focus {
+  border-color: #2dd4bf;
+}
     
     
   </style>
@@ -932,6 +955,18 @@
     </footer>
   </div>
 
+  <div class="ign-box">
+  <label for="ignInput" class="ign-label">In-Game Name (IGN)</label>
+  <input
+    type="text"
+    id="ignInput"
+    class="ign-input"
+    placeholder="ဥပမာ - SafeZonePlayer"
+    autocomplete="off"
+  />
+</div>
+
+  
   <!-- Bottom Checkout Bar -->
   <div class="bottom-bar">
     <div class="bottom-inner">
