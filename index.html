@@ -1151,9 +1151,20 @@
         return `
           <div class="card" id="${cat.id}">
             <div class="card-title">
+                  
+                    
               <span class="badge">${index + 2}</span>
               <span>${cat.label}</span>
             </div>
+                    ${cat.note ? `<div class="cat-note">${cat.note}</div>` : ""}
+                    .cat-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 4px 0 10px;
+}
+
+
             <div class="pkg-grid">
               ${cards}
             </div>
