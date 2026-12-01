@@ -1330,12 +1330,12 @@ if (/weekly pass|60 uc/i.test(pkgName)) {
         const ign = (document.getElementById("ignInput")?.value || "").trim() || "-";    
       
       return [
-        "🛒 SafeZone Gaming Store Order",
-        `🎮 Game: ${currentGame} (${srv})`,
-        `🆔 ${acct}`,
-        `👤 IGN: ${ign}`,
-        `💎 Package: ${pkg}`,
-        `💰 ကျသင့်ငွေ: ${price}`
+        " SafeZone Gaming Store Order",
+        ` Game: ${currentGame} (${srv})`,
+        ` ${acct}`,
+        ` IGN: ${ign}`,
+        ` Package: ${pkg}`,
+        ` ကျသင့်ငွေ: ${price}`
       ].join("\n");
     }
 
