@@ -1372,6 +1372,10 @@ const ignValue = (document.getElementById("ignInput")?.value || "").trim();
     function copyText(text, msg) {
       navigator.clipboard.writeText(text).then(() => showToast(msg));
     }
+    function hasSpace(val) {
+  return /\s/.test((val || "").trim());
+    }
+  
 function cleanDigits(val) {
   return (val || "").replace(/\s+/g, "").trim();
 }
@@ -1384,25 +1388,27 @@ function validateOrder() {
   }
 
   if (currentGame === "MLBB") {
-    const uid = cleanDigits(document.getElementById("userId")?.value);
-    const zid = cleanDigits(document.getElementById("zoneId")?.value);
+        const uid = (document.getElementById("userId")?.value || "").trim();
+    const zid = (document.getElementById("zoneId")?.value || "").trim();
     const ign = (document.getElementById("ignInput")?.value || "").trim();
 
-    if (!/^\d{5,12}$/.test(uid) || !/^\d{3,6}$/.test(zid)) {
-      showToast("User ID နဲ့ Zone ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
+        if (hasSpace(uid) || hasSpace(zid) || !/^\d{5,12}$/.test(uid) || !/^\d{3,6}$/.test(zid)) {
+      showToast("Space မခြားဘဲ User ID နဲ့ Zone ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
       return false;
-    }
+        }
+    
     if (!ign) {
       showToast("MLBB အတွက် In-Game Name (IGN) ထည့်ပါ");
       return false;
     }
-  } else {
-    const pid = cleanDigits(document.getElementById("pubgId")?.value);
-    if (!/^\d{7,15}$/.test(pid)) {
-      showToast("PUBG Player ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
+  } else
+        const pid = (document.getElementById("pubgId")?.value || "").trim();
+  
+        if (hasSpace(pid) || !/^\d{7,15}$/.test(pid)) {
+      showToast("Space မခြားဘဲ PUBG Player ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
       return false;
-    }
-  }
+        }
+}
 
   return true;
 }
