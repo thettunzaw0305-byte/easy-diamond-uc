@@ -839,6 +839,10 @@
     autocomplete="off"
   />
         </div>
+        <label class="confirm-check" style="display:flex;align-items:center;gap:10px;margin-top:12px;cursor:pointer;font-size:14px;">
+  <input type="checkbox" id="confirmCheck" style="width:18px;height:18px;accent-color:#e11d48;cursor:pointer;">
+  <span>အချက်အလက်များ မှန်ကန်ပါသည်</span>
+        </label>
         
         
         <div id="pubgFields" style="display: none;">
@@ -1368,12 +1372,51 @@ const ignValue = (document.getElementById("ignInput")?.value || "").trim();
     function copyText(text, msg) {
       navigator.clipboard.writeText(text).then(() => showToast(msg));
     }
+function cleanDigits(val) {
+  return (val || "").replace(/\s+/g, "").trim();
+}
 
+function validateOrder() {
+  const checked = document.getElementById("confirmCheck")?.checked;
+  if (!checked) {
+    showToast("အချက်အလက်များ မှန်ကန်ပါသည် ကို အမှန်ခြစ်ပေးပါ");
+    return false;
+  }
+
+  if (currentGame === "MLBB") {
+    const uid = cleanDigits(document.getElementById("userId")?.value);
+    const zid = cleanDigits(document.getElementById("zoneId")?.value);
+    const ign = (document.getElementById("ignInput")?.value || "").trim();
+
+    if (!/^\d{5,12}$/.test(uid) || !/^\d{3,6}$/.test(zid)) {
+      showToast("User ID နဲ့ Zone ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
+      return false;
+    }
+    if (!ign) {
+      showToast("MLBB အတွက် In-Game Name (IGN) ထည့်ပါ");
+      return false;
+    }
+  } else {
+    const pid = cleanDigits(document.getElementById("pubgId")?.value);
+    if (!/^\d{7,15}$/.test(pid)) {
+      showToast("PUBG Player ID ကို ဂဏန်းမှန်ကန်စွာ ထည့်ပါ");
+      return false;
+    }
+  }
+
+  return true;
+}
+    
     function handleOrderClick(e) {
       if (!selectedItem) {
         e.preventDefault();
         showToast("Package အရင် ရွေးချယ်ပေးပါ!");
       }
+        if (!validateOrder()) {
+    e.preventDefault();
+    return;
+        }
+      
     }
 
     function shareStore() {
