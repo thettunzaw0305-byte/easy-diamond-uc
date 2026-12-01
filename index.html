@@ -672,6 +672,20 @@
   line-height: 1.4;
   margin: 4px 0 10px;
     }
+
+    .popular-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.18);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  vertical-align: middle;
+    }
+    
     
   </style>
 </head>
@@ -1148,8 +1162,12 @@
               const sel = isSame(selectedItem, item) ? "selected" : "";
               const encoded = encodeURIComponent(JSON.stringify(item));
               return `
+              const isPopular = /weekly pass|60 uc/i.test(item.package || "");
+const badgeHtml = isPopular ? `<span class="popular-badge">Best Seller</span>` : "";
+                
                 <div class="pkg-card ${sel}" onclick="pickItem('${encoded}')">
-                  <div class="pkg-name">${item.package}</div>
+                  <div class="pkg-name">${item.package}${badgeHtml}</div>
+                      
                   <div class="pkg-price">${formatMMK(item.price)}</div>
                 </div>
               `;
